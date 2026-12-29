@@ -2,9 +2,9 @@ def grade(answer, gold):
     if type(answer) is not dict or set(answer) != {"families"}:
         return {}
     rows = answer["families"]
-    if type(rows) is not list or len(rows) != 22:
+    if type(rows) is not list or len(rows) != 62:
         return {}
-    if any(type(row) is not list or len(row) != 3 or any(type(s) is not str for s in row) for row in rows):
+    if any(type(row) is not list or len(row) not in (1, 2, 3, 5) or any(type(s) is not str for s in row) for row in rows):
         return {}
     if sorted(s for row in rows for s in row) != sorted(s for row in gold["families"] for s in row):
         return {}

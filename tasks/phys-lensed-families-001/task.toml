@@ -2,8 +2,8 @@ schema_version = "1.4"
 artifacts = [{source="/workspace/answer.json", destination="answer.json"}]
 [task]
 name = "vle/phys-lensed-families-001"
-version = "3.0.0"
-description = "Reassociate three branches of a strong gravitational lens catalogue"
+version = "5.0.0"
+description = "Resolve knots and multiple counterimages across a strong gravitational lens field"
 keywords = ["vle", "phys", "D01"]
 [metadata]
 benchmark = "Vision's Last Exam (VLE)"
@@ -17,7 +17,7 @@ face_policy = "strict_zero_face"
 audio_removed = true
 image_count = 2
 image_resolution = "2210x1030"
-reward_rule = "Exact partition into 22 unordered triples using the published spectroscopic identifications."
+reward_rule = "Exact partition into 62 unordered families of sizes one, two, three and five using the published spectroscopic identifications."
 [agent]
 timeout_sec = 7200
 [environment]
