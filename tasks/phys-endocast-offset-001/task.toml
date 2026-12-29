@@ -2,7 +2,7 @@ schema_version = "1.4"
 artifacts = [{source="/workspace/answer.json", destination="answer.json"}]
 [task]
 name = "vle/phys-endocast-offset-001"
-version = "1.0.0"
+version = "2.0.0"
 description = "Measure asymmetric labyrinth and endocranial contour distances in a dinosaur fossil"
 keywords = ["vle", "phys", "D01"]
 [metadata]
@@ -16,7 +16,7 @@ source_license = "CC0-1.0"
 face_policy = "strict_zero_face"
 audio_removed = true
 image_count = 24
-image_resolution = "768x768"
+image_resolution = "832x720"
 reward_rule = "All listed integers must match the indicated measurements exactly."
 [agent]
 timeout_sec = 7200

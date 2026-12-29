@@ -7,3 +7,4 @@ Sinovenator_Inner_ear_1221.stl  (res/model10081227.3) SHA256 e3b51f688418767c78c
 Sinovenator_Brain_1221.stl  (res/model10081227.4) SHA256 76c0a2fbd5755290bc484477d2a1453f0c799d3620cb649ff28e6d17148d0bbe
 Changes: intersected the two reconstructions with shared planes and rendered separate channels in shuffled section order.
 No endorsement is implied.
+Converted contour lengths to simulated parallel-beam projection records.
