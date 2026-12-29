@@ -1,0 +1,15 @@
+Giorgio Angelotti, Stephen Parsons, Sean Johnson, Elian Rafael Dal Prà, Johannes Rudolph, Paul Tafforeau, Alessandro Mirone, Paul Henderson, Hendrik Schilling, Forrest McDonald, David Josey, Youssef Nader, C. Seth Parker, W. Brent Seales. Vesuvius Challenge - CT Scans of Herculaneum Papyri. Vesuvius Challenge.
+https://scrollprize.org/data
+https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/LICENSE.txt
+PHerc. 172, Scroll 5, Bodleian Libraries, University of Oxford.
+https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0172/volumes/20241024131838-7.910um-53keV-masked.zarr/
+https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/metadata.json
+Volume licence: CC BY-NC 4.0 https://creativecommons.org/licenses/by-nc/4.0/
+Changes: cropped level zero at (x,y,z) = (3997,1497,3997), size 256 cubed.
+Rearranged the averaged uint8 slices into lossless 4 by 4 plates.
+
+Reproduction uses res/ct.npy, the level-zero uint8 crop indexed in z,y,x order.
+The atlas is 2x2x2 box-averaged. The anonymous sections are independently
+resampled from the native volume at the logged offsets by trilinear interpolation.
+No skeletons, winding annotations, or ink labels were used for these measurements.
+No endorsement is implied.
