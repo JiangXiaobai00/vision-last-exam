@@ -34,22 +34,54 @@ def project(imgfile,tsv):
 def build(imgfile,tsv,dest):
     im,rows=project(imgfile,tsv)
     dest=P(dest);dest.mkdir(parents=True,exist_ok=True)
-    table=[];gold={};perm={}
-    rng=random.Random(3346721)
-    detections=[(k,letter)for k in sorted(rows,key=int)for letter in 'abc']
-    rng.shuffle(detections)
-    for ix,(k,letter) in enumerate(detections,1):
-        tag='S'+str(ix).zfill(2)
-        x,y,z,contrast=rows[k][letter]
-        table.append(f'{tag} {x-430} {y-790} {int(z>=3)}')
-        perm[tag]=k+letter
-        gold.setdefault(k,[]).append(tag)
-    # One continuous sky field in two overlapping plates, with a common, documented coordinate frame.
+    # Round detections once. Only singleton candidates may share a pixel.
+    singletons={}
+    for line in P(tsv).read_text().splitlines():
+        if not re.match(r'^ *\d+\t',line): continue
+        _,name,_,ra,dec,z=line.split()
+        if not name.endswith("c") or name[:-1] in rows:continue
+        x,y=skypos(ra,dec)
+        if min(x-430,y-790,2639-x,2629-y)<21:continue
+        p=np.asarray(im.crop((x-14,y-14,x+15,y+15)).convert('L'))
+        if p[12:17,12:17].mean()-np.median(p)>=15:singletons[x,y]=name
+    assert len(singletons)==30
+    rng=random.Random(534013)
+    keys=sorted(rows)
+    rng.shuffle(keys)
+    right=[]
+    allc=set(singletons)|{r['c'][:2]for r in rows.values()}
+    for line in P(tsv).read_text().splitlines():
+        if re.match(r'^ *\d+\t',line):
+            _,name,_,ra,dec,z=line.split()
+            if name.endswith('c'):
+                xy=skypos(ra,dec)
+                if xy in allc and xy not in right:right.append(xy)
+    rng.shuffle(right)
+    left=[]
+    for k in keys:
+        pair=[rows[k][l][:2] for l in ('a','b')]
+        rng.shuffle(pair)
+        left.extend(pair)
+    both=left+right
+    random.Random(20261230534).shuffle(both)
+    labels={p:f'S{i:02}'for i,p in enumerate(both,1)}
+    assert len(labels)==96
     for fn,box in [('north.png',(430,790,2640,1820)),('south.png',(430,1600,2640,2630))]:
         roi=im.crop(box);roi.info.clear();roi.save(dest/fn)
-    answer={'families':sorted(gold.values())}
-    return '\n'.join(table),answer,perm
+    print('\n'.join(f'{tag} {x-430} {y-790}' for (x,y),tag in labels.items()))
+    print(json.dumps({'families':sorted(sorted(labels[r[l][:2]]for l in 'abc')for r in rows.values())}))
+
+def skypos(ra,dec):
+    a,d=map(math.radians,(float(ra)-64.0366570303,float(dec)))
+    d0=math.radians(-24.0746335883)
+    t=math.radians(24.02)
+    h=math.sin(d)*math.sin(d0)+math.cos(d)*math.cos(d0)*math.cos(a)
+    e=math.cos(d)*math.sin(a)/h
+    n=(math.cos(d0)*math.sin(d)-math.sin(d0)*math.cos(d)*math.cos(a))/h
+    step=math.radians(1.50694182545e-5)
+    return (round(1607-(math.cos(t)*e+math.sin(t)*n)/step),
+            round(1799.5+(math.sin(t)*e-math.cos(t)*n)/step))
+
 if __name__=='__main__':
     import sys
-    tab,ans,lookup=build(*sys.argv[1:])
-    print(tab);print(json.dumps(ans));print(json.dumps(lookup))
+    build(*sys.argv[1:])

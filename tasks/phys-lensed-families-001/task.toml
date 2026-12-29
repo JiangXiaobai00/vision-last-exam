@@ -2,7 +2,7 @@ schema_version = "1.4"
 artifacts = [{source="/workspace/answer.json", destination="answer.json"}]
 [task]
 name = "vle/phys-lensed-families-001"
-version = "1.2.0"
+version = "3.0.0"
 description = "Reassociate three branches of a strong gravitational lens catalogue"
 keywords = ["vle", "phys", "D01"]
 [metadata]
