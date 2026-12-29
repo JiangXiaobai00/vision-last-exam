@@ -1,0 +1,15 @@
+ESA/Hubble, NASA, Rivera-Thorsen et al.
+https://esahubble.org/images/heic1920a/
+https://esahubble.org/copyright/
+Cropped six fields from the common mosaic, removed ancillary metadata, re-encoded as PNG.
+
+K. Sharon et al., The Cosmic Telescope That Lenses the Sunburst Arc,
+PSZ1 G311.65–18.48: Strong Gravitational Lensing Model and Source Plane Analysis,
+The Astrophysical Journal 941, 203 (2022). DOI 10.3847/1538-4357/ac927a
+https://doi.org/10.3847/1538-4357/ac927a
+https://astronavarre.github.io/files/Sharon_2022_ApJ_941_203.pdf
+Cropped the four unlabelled RGB bands from Figure 2. Projected and registered a subset
+of Table 2 positions, shuffled identifiers and converted families to smallest-ID labels.
+No annotated finding charts included. Both image sources and article are CC BY 4.0.
+https://creativecommons.org/licenses/by/4.0/
+No endorsement is implied.
