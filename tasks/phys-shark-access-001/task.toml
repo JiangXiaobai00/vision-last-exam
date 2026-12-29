@@ -2,7 +2,7 @@ schema_version = "1.4"
 artifacts = [{source="/workspace/answer.json", destination="answer.json"}]
 [task]
 name = "vle/phys-shark-access-001"
-version = "1.0.0"
+version = "2.0.0"
 description = "Trace virtual oblique paths through overlapping fossil cranial structures"
 keywords = ["vle", "phys", "D01"]
 [metadata]
