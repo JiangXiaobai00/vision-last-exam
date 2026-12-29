@@ -1,0 +1,33 @@
+schema_version = "1.4"
+artifacts = [{source="/workspace/answer.json", destination="answer.json"}]
+[task]
+name = "vle/comm-han-slip-register-001"
+version = "1.0.0"
+description = "Restore a dispersed photographic register of Han slip details across three views"
+keywords = ["vle", "comm", "D11"]
+[metadata]
+benchmark = "Vision's Last Exam (VLE)"
+domain = "D11 Human Communication"
+capability = "II. Hyper-Capacity"
+modality = "multi_image"
+source_platform = "Wikimedia Commons"
+source_id = "Tbatb, Military documents on bamboo slips scroll in Han Dynasty 06 to 08"
+source_license = "CC-BY-SA-4.0"
+face_policy = "strict_zero_face"
+audio_removed = true
+image_count = 2
+image_resolution = "1120x1716 / 2860x1160"
+reward_rule = "All listed integers must match the indicated measurements exactly."
+[agent]
+timeout_sec = 7200
+[environment]
+build_timeout_sec = 600
+cpus = 4
+memory_mb = 8192
+storage_mb = 10240
+workdir = "/workspace"
+network_mode = "public"
+[verifier]
+timeout_sec = 120
+environment_mode = "shared"
+user = "root"
