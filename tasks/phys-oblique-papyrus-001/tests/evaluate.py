@@ -1,14 +1,18 @@
 def grade(answer, gold):
     if type(answer) is not dict or set(answer) != set(gold):
         return {}
-    score = {}
-    for s, ref in gold.items():
-        a = answer[s]
-        if type(a) is not list or len(a) != len(ref) or any(type(v) is not int for v in a):
+    scores = {}
+    for key, row in gold.items():
+        pred = answer[key]
+        if type(pred) is not list or len(pred) != len(row):
             return {}
-        for j, (u, v) in enumerate(zip(a, ref), 1):
-            score[f"{s}_{j}"] = (u == v)
-    return score
+        for i, (p, q) in enumerate(zip(pred, row), 1):
+            if type(p) is not list or len(p) != 3:
+                return {}
+            if any(type(v) is not int or not 0 <= v <= 127 for v in p):
+                return {}
+            scores[f"{key}_{i}"] = sum((v-w)**2 for v,w in zip(p,q)) <= 4
+    return scores
 
 
 def unique(pairs):

@@ -2,7 +2,7 @@ schema_version = "1.4"
 artifacts = [{source="/workspace/answer.json", destination="answer.json"}]
 [task]
 name = "vle/phys-oblique-papyrus-001"
-version = "1.0.0"
+version = "2.0.0"
 description = "Recover oblique microtomography section transforms in a carbonised scroll"
 keywords = ["vle", "phys", "D01"]
 [metadata]
@@ -17,7 +17,7 @@ face_policy = "strict_zero_face"
 audio_removed = true
 image_count = 24
 image_resolution = "41x41 / 512x512"
-reward_rule = "All listed integers must match the indicated measurements exactly."
+reward_rule = "Each of 48 landmarks must lie within two atlas voxels inclusive of its rounded reference."
 [agent]
 timeout_sec = 7200
 [environment]

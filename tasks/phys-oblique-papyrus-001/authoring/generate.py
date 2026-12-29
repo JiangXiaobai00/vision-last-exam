@@ -1,25 +1,41 @@
-"""From CT level zero, provide res/ct.npy (256 cubed, zyx as in NOTICE), run this file.
-The imgs dictionary maps input names to PNG arrays, gold holds the acquisition log.
-"""
-from pack import *
-V=np.load('res/ct.npy')
-assert V.shape==(256,)*3
-coarse=np.rint(V.reshape(128,2,128,2,128,2).mean((1,3,5))).astype('uint8')
-imgs={'atlas%03d'%i:coarse[i:i+16].reshape(4,4,128,128).transpose(0,2,1,3).reshape(512,512)for i in range(0,128,16)}
-rng=np.random.default_rng(6271)
-pts=np.array([[x,y,z]for x in (36,64,92)for y in (36,64,92)for z in (36,64,92)])
-sels=rng.choice(len(pts),16,replace=False);t,s=np.mgrid[-20:21,-20:21];gold={}
-for j,index in enumerate(sels):
- axis,a,b=rng.integers(0,3),rng.integers(-2,3),rng.integers(-2,3)
- C=pts[index];xyz=np.roll(np.array([s,t,(s*a+t*b)/4]),int(axis),axis=0)
- q=xyz*2+C[:,None,None]*2+.5
- g=np.floor(q).astype(int);fraction=q-g
- im=0
- for mask in np.ndindex((2,2,2)):
-  w=np.array(mask)[:,None,None]
-  im=im+V[tuple((g+w)[::-1])]*np.where(w,fraction,1-fraction).prod(0)
- imgs['section%02d'%(j+1)]=np.rint(im).astype('uint8')
- gold['S%02d'%(j+1)]=[int(index+1),int(axis),int(a),int(b)]
+"""Regenerate from the uint8 PHerc. 172 crop described in NOTICE. Supply its path as argv[1]."""
+import numpy as np, json, sys
+from pathlib import Path
+from PIL import Image
+
+def make(volume, dest):
+    assert volume.shape == (256,256,256)
+    a = np.rint(volume.reshape(128,2,128,2,128,2).mean((1,3,5))).astype('uint8')
+    for i in range(0,128,16):
+        plate = a[i:i+16].reshape(4,4,128,128).transpose(0,2,1,3).reshape(512,512)
+        Image.fromarray(plate).save(dest/f'atlas{i:03}.png')
+    rng = np.random.default_rng(5371901)
+    y,x = np.mgrid[-20:21,-20:21]
+    xy = np.array([x,y,np.zeros_like(x)]).reshape(3,-1)
+    keys, initial, angles = {}, [], {}
+    for i in range(16):
+        rough = rng.integers(42,86,3)
+        origin = rough + rng.uniform(-6,6,3)
+        rx,ry,rz = rng.uniform(-18,18,3)
+        M = np.roll(np.eye(3), i%3, axis=0)
+        for axis,degree in ((2,rz),(1,ry),(0,rx)):
+            c,s = np.cos(np.deg2rad(degree)), np.sin(np.deg2rad(degree))
+            M = M @ np.roll(np.array([[c,-s,0],[s,c,0],[0,0,1]]),axis-2,axis=(0,1))
+        pos = origin[:,None] + M @ xy
+        native = 2*pos+.5
+        lo = np.floor(native).astype(int)
+        u = native-lo
+        assert lo.min()>=0 and lo.max()<255
+        values = 0.
+        for idx in np.ndindex(2,2,2):
+            delta=np.array(idx)[:,None]
+            values=values+volume[tuple((lo+delta)[::-1])]*np.prod(np.where(delta,u,1-u),axis=0)
+        name=f'S{i+1:02}'
+        initial.append(name+' '+' '.join(map(str,rough))+' '+str(i%3))
+        angles[name]=[origin.tolist(),[rx,ry,rz]]
+        Image.fromarray(np.rint(values.reshape(41,41)).astype('uint8')).save(dest/f'section{i+1:02}.png')
+        keys[name]=np.rint(pos[:,[4*41+4,4*41+36,36*41+20]].T).astype(int).tolist()
+    return keys, initial, angles
+
 if __name__=='__main__':
- for k,v in imgs.items():Image.fromarray(v).save(k+'.png')
- print(json.dumps(gold))
+    print(json.dumps(make(np.load(sys.argv[1]),Path('.'))))
