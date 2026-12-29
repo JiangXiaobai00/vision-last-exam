@@ -1,0 +1,33 @@
+schema_version = "1.4"
+artifacts = [{source="/workspace/answer.json", destination="answer.json"}]
+[task]
+name = "vle/phys-lensed-families-001"
+version = "1.2.0"
+description = "Reassociate three branches of a strong gravitational lens catalogue"
+keywords = ["vle", "phys", "D01"]
+[metadata]
+benchmark = "Vision's Last Exam (VLE)"
+domain = "D01 Physical Sciences"
+capability = "II. Hyper-Capacity"
+modality = "multi_image"
+source_platform = "ESA/Hubble and CDS VizieR"
+source_id = "heic1820b, Bergamini et al. 2023 Table A.1 J/A+A/674/A79"
+source_license = "CC-BY-4.0"
+face_policy = "strict_zero_face"
+audio_removed = true
+image_count = 2
+image_resolution = "2210x1030"
+reward_rule = "Exact partition into 22 unordered triples using the published spectroscopic identifications."
+[agent]
+timeout_sec = 7200
+[environment]
+build_timeout_sec = 600
+cpus = 4
+memory_mb = 8192
+storage_mb = 10240
+workdir = "/workspace"
+network_mode = "public"
+[verifier]
+timeout_sec = 120
+environment_mode = "shared"
+user = "root"
