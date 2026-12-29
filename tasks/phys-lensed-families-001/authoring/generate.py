@@ -1,4 +1,4 @@
-"""Rebuild blinded field and three catalogues from the archived ESA JPEG and the CDS TSV."""
+"""Rebuild two fields, 96 positions and the reference triples. Run python generate.py IMAGE.jpg TABLE.tsv OUT_DIR. The script prints the positions and then the unordered families."""
 from pathlib import Path as P
 import re, math, random, hashlib, json, collections
 from PIL import Image
