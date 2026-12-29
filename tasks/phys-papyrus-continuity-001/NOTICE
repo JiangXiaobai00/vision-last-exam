@@ -6,6 +6,16 @@ https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0172/volume
 https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/metadata.json
 Volume licence: CC BY-NC 4.0 https://creativecommons.org/licenses/by-nc/4.0/
 Changes: cropped level zero at (x,y,z) = (3997,1497,3997), size 256 cubed.
-Further cropped [64:192] on all three axes of res/ct.npy (z,y,x).
-Native 8-bit intensities tiled without interpolation. No human traces used.
-No endorsement is implied.
+Rearranged the original uint8 slices into lossless 4 by 2 plates. No endorsement implied.
+
+Calibration: manual WEBKNOSSOS fibre skeletons, Vesuvius Challenge, 2025.
+https://scrollprize.org/data_datasets
+https://dl.ash2txt.org/datasets/fiber-skeletons/README.txt
+https://dl.ash2txt.org/LICENSE.txt
+The scoring reference consists of rounded cross-section measurements from
+14 manually traced fibres. Candidate positions were derived from the CT and
+screened against the manual survey. No original NML files, training images
+or label masks are included. The CT licence applies to the image volume.
+The data provider lists separate terms for the manual survey, including
+written approval for redistribution of the source data. No separate licence
+for the survey is granted here. No endorsement is implied.

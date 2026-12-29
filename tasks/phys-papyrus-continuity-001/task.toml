@@ -2,8 +2,8 @@ schema_version = "1.4"
 artifacts = [{source="/workspace/answer.json", destination="answer.json"}]
 [task]
 name = "vle/phys-papyrus-continuity-001"
-version = "1.0.0"
-description = "Measure the persistence and forced sections of paths through a papyrus CT volume"
+version = "2.0.0"
+description = "Trace individual carbonised papyrus strands on both sides of a CT plane"
 keywords = ["vle", "phys", "D01"]
 [metadata]
 benchmark = "Vision's Last Exam (VLE)"
@@ -11,13 +11,13 @@ domain = "D01 Physical Sciences"
 capability = "II. Hyper-Capacity"
 modality = "multi_image"
 source_platform = "Vesuvius Challenge"
-source_id = "PHerc0172 20241024131838"
-source_license = "CC-BY-NC-4.0"
+source_id = "PHerc0172 20241024131838 and WEBKNOSSOS fibre survey"
+source_license = "CC-BY-NC-4.0 (CT). Separate manual survey terms in NOTICE."
 face_policy = "strict_zero_face"
 audio_removed = true
-image_count = 8
-image_resolution = "512x512"
-reward_rule = "All listed integers must match the indicated measurements exactly."
+image_count = 32
+image_resolution = "1024x512"
+reward_rule = "All six crossings per marker within eight voxels Euclidean inclusive."
 [agent]
 timeout_sec = 7200
 [environment]
