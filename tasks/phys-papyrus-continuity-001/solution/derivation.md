@@ -1,0 +1,1 @@
+Propagate the strongest minimum intensity reachable from the start to each pixel in each slice. At the last endpoint this gives H. Repeat from the far end and intersect the two maps at H to count singleton sections. An independent Boolean propagation from the tiled images recovers the same section sizes at H and excludes a route at H+1 for every pair.
