@@ -2,8 +2,8 @@ schema_version = "1.4"
 artifacts = [{source="/workspace/answer.json", destination="answer.json"}]
 [task]
 name = "vle/comm-han-slip-register-001"
-version = "1.0.0"
-description = "Restore a dispersed photographic register of Han slip details across three views"
+version = "2.0.0"
+description = "Reconnect separated Han slip photographs through independent oblique detail views"
 keywords = ["vle", "comm", "D11"]
 [metadata]
 benchmark = "Vision's Last Exam (VLE)"
@@ -11,13 +11,13 @@ domain = "D11 Human Communication"
 capability = "II. Hyper-Capacity"
 modality = "multi_image"
 source_platform = "Wikimedia Commons"
-source_id = "Tbatb, Military documents on bamboo slips scroll in Han Dynasty 06 to 08"
+source_id = "Tbatb Military documents 06 to 08"
 source_license = "CC-BY-SA-4.0"
 face_policy = "strict_zero_face"
 audio_removed = true
-image_count = 2
-image_resolution = "1120x1716 / 2860x1160"
-reward_rule = "All listed integers must match the indicated measurements exactly."
+image_count = 3
+image_resolution = "576x960"
+reward_rule = "All 32 three-way correspondences and half turns must be exact."
 [agent]
 timeout_sec = 7200
 [environment]
