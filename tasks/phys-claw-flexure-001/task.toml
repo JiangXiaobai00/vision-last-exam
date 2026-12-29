@@ -1,0 +1,33 @@
+schema_version = "1.4"
+artifacts = [{source="/workspace/answer.json", destination="answer.json"}]
+[task]
+name = "vle/phys-claw-flexure-001"
+version = "1.0.0"
+description = "Measure cross-sectional bending anisotropy from a restored Therizinosaurus claw"
+keywords = ["vle", "phys", "D01"]
+[metadata]
+benchmark = "Vision's Last Exam (VLE)"
+domain = "D01 Physical Sciences"
+capability = "II. Hyper-Capacity"
+modality = "multi_image"
+source_platform = "Dryad via Zenodo"
+source_id = "10.5061/dryad.f26dt, Therizinosaurus"
+source_license = "CC0-1.0"
+face_policy = "strict_zero_face"
+audio_removed = true
+image_count = 28
+image_resolution = "512x512"
+reward_rule = "All listed integers must match the indicated measurements exactly."
+[agent]
+timeout_sec = 7200
+[environment]
+build_timeout_sec = 600
+cpus = 4
+memory_mb = 8192
+storage_mb = 10240
+workdir = "/workspace"
+network_mode = "public"
+[verifier]
+timeout_sec = 120
+environment_mode = "shared"
+user = "root"
