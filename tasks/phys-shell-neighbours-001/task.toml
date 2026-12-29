@@ -2,7 +2,7 @@ schema_version = "1.4"
 artifacts = [{source="/workspace/answer.json", destination="answer.json"}]
 [task]
 name = "vle/phys-shell-neighbours-001"
-version = "1.0.0"
+version = "2.0.0"
 description = "Recover the spatial neighbours of segmented Jurassic shell debris from projected surface area"
 keywords = ["vle", "phys", "D01"]
 [metadata]
@@ -15,8 +15,8 @@ source_id = "5539406"
 source_license = "CC-BY-4.0"
 face_policy = "strict_zero_face"
 audio_removed = true
-image_count = 32
-image_resolution = "512x256"
+image_count = 64
+image_resolution = "256x256"
 reward_rule = "All listed integers must match the indicated measurements exactly."
 [agent]
 timeout_sec = 7200

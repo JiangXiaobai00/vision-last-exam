@@ -25,30 +25,33 @@ def measure(c):
  o=np.argsort(d,axis=1)
  s=np.sort(d,axis=1)
  return {'F%02d'%(i+1):[int(a+1),int(b+1)]for i,(a,b) in enumerate(o[:,1:3])},np.diff(s[:,1:4],axis=1).min()
-ans,margin=measure(pts)
-for L in [256,512,768]:
- start=np.min(lo,0)
- scale=(L-4)/np.max(np.max(hi,0)-start)
- images={};re=[]
- for i,k in enumerate(names):
-  p,a=mass(load(k));x,y,z=((p-start)*scale+1).T
-  def expose(u,v):
-   A=np.zeros((L,L),float)
-   for h in (0,1):
-    for w in (0,1):
-     r=v.astype(int)+h;c=u.astype(int)+w
-     np.add.at(A,(r,c),a*(1-abs(c-u))*(1-abs(r-v)))
-   return np.rint(np.sqrt(A/A.max())*65535).astype('uint16')
-  img=np.hstack((expose(x,y),expose(x,z)))
-  images['F%02d'%(i+1)]=img
-  def moment(q):return np.average(np.arange(L),weights=q)
-  xy,xz=np.hsplit((img.astype(float)/65535)**2,2)
-  re.append([(moment(xy.sum(0))+moment(xz.sum(0)))/2,moment(xy.sum(1)),moment(xz.sum(1))])
- re=(np.array(re)-1)/scale+start
- err=np.linalg.norm(re-pts,axis=1).max()
- print('L',L,'margin',margin,'err',err,'ratio',margin/err)
- if 4*err<margin and measure(re)[0]==ans:break
-else:raise ValueError
-print(ans)
-if __name__=='__main__':
- for k,u in images.items():Image.fromarray(u).save(k+'.png')
+"""Append to the source mesh loader; render the two oblique surveys."""
+# Shared detector horizontal directions are different. A sees x,y.
+# B sees (x+z)/sqrt(2), (x+2y-z)/sqrt(6) in the same frame.
+M=np.array([[1.,0,0],[0,1,0],[1,0,1],[1,2,-1]])
+M/=np.linalg.norm(M,axis=1)[:,None]
+# Published view origins use fixed per-camera translation.
+scale=1
+origin=(np.min(lo,0)+np.max(hi,0))/2
+scale=244/(np.linalg.norm(np.max(hi,0)-np.min(lo,0)))
+print('basis',M,'scale',scale)
+perm=np.random.default_rng(143542).permutation(N)
+def expose(u,v,a):
+    A=np.zeros((256,256),float)
+    for h in (0,1):
+        for w in (0,1):
+            r=v.astype(int)+h;c=u.astype(int)+w
+            np.add.at(A,(r,c),a*(1-abs(c-u))*(1-abs(r-v)))
+    return np.rint(np.sqrt(A/A.max())*65535).astype('uint16')
+def render():
+    from pathlib import Path
+    dest=Path('plates');dest.mkdir(exist_ok=True)
+    for i,k in enumerate(names):
+        p,a=mass(load(k));x,y,u,v=((p-origin)@M.T*scale+127.5).T
+        for tag,im in [('A%02d'%(i+1),expose(x,y,a)),('B%02d'%(perm[i]+1),expose(u,v,a))]:
+            Image.fromarray(im).save(dest/(tag+'.png'))
+    ans,margin=measure(pts)
+    for i,key in enumerate(sorted(ans)):ans[key].insert(0,int(perm[i]+1))
+    print(json.dumps(ans))
+    Path('survey.json').write_text(json.dumps([ans,(pts-origin).tolist(),scale,margin]))
+if __name__=='__main__':render()
