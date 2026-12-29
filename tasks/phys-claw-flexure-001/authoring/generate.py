@@ -36,9 +36,23 @@ def angle(p):
 def scan(p,t):
  R=np.array([[np.cos(t),np.sin(t)],[-np.sin(t),np.cos(t)]])
  a=p@R;a=255.5+(a-(a.min(0)+a.max(0))*.5)*(460/np.ptp(a,axis=0).max())
- im=np.zeros((512,512),np.uint8)
- cv2.polylines(im,[np.rint(a*256).astype(np.int32)],True,255,1,cv2.LINE_AA,8)
- return im,angle(a)
+ points=a-255.5
+ area=angle(points)
+ detector=np.arange(832)-415.5
+ rows=[]
+ for angle_deg in range(0,180,15):
+  c,s=np.cos(np.deg2rad(angle_deg)),np.sin(np.deg2rad(angle_deg))
+  x,y=(points@np.array([[c,-s],[s,c]])).T
+  u,w=np.roll(x,-1),np.roll(y,-1)
+  assert max(abs(x))<415
+  lengths=np.zeros(832)
+  for i in np.flatnonzero((detector>=x.min())&(detector<=x.max())):
+   h=detector[i]
+   m=(x>h)!=(u>h)
+   r=np.sort(y[m]+(w[m]-y[m])*(h-x[m])/(u[m]-x[m]))
+   lengths[i]=(r[1::2]-r[::2]).sum()
+  rows.append(np.rint(65535*np.exp(-lengths/100)).astype('uint16'))
+ return np.array(rows),area
 def read(Q):
  e,U=np.linalg.eigh(Q);t=np.rad2deg(np.arctan2(*U[::-1,1]))%180
  return np.array([t/10,np.log2(e[1]/e[0])*4])

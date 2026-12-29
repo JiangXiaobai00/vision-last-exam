@@ -2,7 +2,7 @@ schema_version = "1.4"
 artifacts = [{source="/workspace/answer.json", destination="answer.json"}]
 [task]
 name = "vle/phys-claw-flexure-001"
-version = "1.0.0"
+version = "2.0.0"
 description = "Measure cross-sectional bending anisotropy from a restored Therizinosaurus claw"
 keywords = ["vle", "phys", "D01"]
 [metadata]
@@ -16,7 +16,7 @@ source_license = "CC0-1.0"
 face_policy = "strict_zero_face"
 audio_removed = true
 image_count = 28
-image_resolution = "512x512"
+image_resolution = "832x12"
 reward_rule = "All listed integers must match the indicated measurements exactly."
 [agent]
 timeout_sec = 7200

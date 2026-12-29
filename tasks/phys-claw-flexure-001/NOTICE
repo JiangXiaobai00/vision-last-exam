@@ -6,3 +6,4 @@ CC0-1.0 https://creativecommons.org/publicdomain/zero/1.0/
 Therizinosaurus claw model.stl  (res/model5010412.0) SHA256 ca088c652dc531e4e30fc821265b6c6632a4dc7ed3c6fd36a26c3864ea0b149a
 Changes: sectioned the published surface, rotated each outline and rescaled isotropically.
 No endorsement is implied.
+Simulated parallel-beam transmission through the solid sections.
