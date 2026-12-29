@@ -19,7 +19,7 @@ for i in [0,2]:
  a=stl('res/model3245500.%d'%i);p.append(a-a.reshape(-1,3).mean(0))
 imgs={}
 for j,base in enumerate(p):
- imgs[['left','right'][j]]=np.vstack([np.hstack([render(base@rot(k*30,1).T@rot(t,2).T)for k in range(m,m+4)])for t in [-25,25]for m in [0,4,8]])
+ imgs[['left','right'][j]]=np.vstack([np.hstack([render(base@rot(k*30,1).T@rot(t,2).T)for k in range(m,m+4,2)])for t in [-25,25]for m in [0,4,8]])
 rng=np.random.default_rng(93501);manifest={};ans={};stack=[]
 for i in range(18):
  side=int(rng.integers(2));theta=int(rng.integers(12));sign=int(rng.integers(2));pitch=int(rng.choice([-25,25]));roll=int(rng.integers(4))

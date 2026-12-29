@@ -2,7 +2,7 @@ schema_version = "1.4"
 artifacts = [{source="/workspace/answer.json", destination="answer.json"}]
 [task]
 name = "vle/phys-periotic-views-001"
-version = "1.0.0"
+version = "3.0.0"
 description = "Recover laterality and paired viewing angles of fossil whale periotics"
 keywords = ["vle", "phys", "D01"]
 [metadata]
@@ -16,7 +16,7 @@ source_license = "CC-BY-4.0"
 face_policy = "strict_zero_face"
 audio_removed = true
 image_count = 3
-image_resolution = "1440x1440 / 1536x2304"
+image_resolution = "1440x1440 / 768x2304"
 reward_rule = "All listed integers must match the indicated measurements exactly."
 [agent]
 timeout_sec = 7200
