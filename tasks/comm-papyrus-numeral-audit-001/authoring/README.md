@@ -1,0 +1,1 @@
+Use DDD_images.zip images/full_papyri panels 095 and 096 alongside samples.json and DDD_annotations.zip from the cited record. Python 3.11, Pillow, NumPy. accounts.generate returns grayscale images for JPEG quality 96, the key, query rows with withheld last fields and the reference balance.
