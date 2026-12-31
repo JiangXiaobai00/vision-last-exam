@@ -5,14 +5,14 @@
   "docker_networks": [
     "none"
   ],
-  "instruction_sha256": "1f5b055af3cd0757c403ff98ba11ec181357e9ca1b6dd5973a4c3ecfb4a113aa",
+  "instruction_sha256": "9f13bcaa0542c38f8c3288756ced919fa1edde1ee911f7f1fc0a8e5098fdef74",
   "exit": 0,
-  "correct": 15,
+  "correct": 10,
   "total": 22,
   "reward": 0,
   "by_class": {
     "A": [
-      8,
+      4,
       12
     ],
     "C": [
@@ -20,11 +20,11 @@
       2
     ],
     "F": [
-      6,
+      4,
       6
     ],
     "P": [
-      1,
+      2,
       2
     ]
   },
@@ -36,22 +36,52 @@
       "BUL"
     ],
     [
+      "site_03",
+      "F",
+      "C",
+      "Flank wear"
+    ],
+    [
+      "site_04",
+      "F",
+      "A",
+      "Flank wear"
+    ],
+    [
       "site_05",
       "C",
-      "P",
+      "F",
       "Micro chipping"
     ],
     [
       "site_06",
       "A",
-      "C",
+      "P",
       "BUE"
     ],
     [
       "site_07",
       "A",
-      "C",
+      "P",
       "BUL"
+    ],
+    [
+      "site_09",
+      "A",
+      "P",
+      "BUL"
+    ],
+    [
+      "site_10",
+      "A",
+      "C",
+      "BUE"
+    ],
+    [
+      "site_12",
+      "A",
+      "C",
+      "Adhered material"
     ],
     [
       "site_17",
@@ -60,10 +90,10 @@
       "Micro-chipping"
     ],
     [
-      "site_19",
-      "P",
+      "site_20",
+      "A",
       "C",
-      "Peeling of coating"
+      "BUE"
     ],
     [
       "site_22",
@@ -73,10 +103,10 @@
     ]
   ],
   "comparison": {
-    "True→True": 15,
+    "True→True": 10,
     "False→False": 3,
-    "True→False": 4
+    "True→False": 9
   },
-  "tool_calls": 143,
+  "tool_calls": 100,
   "harness": "Codex CLI, ephemeral context, offline Docker tools, code and image inspection"
 }

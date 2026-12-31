@@ -3,9 +3,9 @@
   "mask_digests": 1,
   "red_or_orange_pixels": 0,
   "site_bytes": 309605,
-  "mask_pixels": 21246,
-  "direct_pixels": 43613,
-  "pooled_pixels": 38182,
+  "mask_pixels": 26594,
+  "direct_pixels": 46667,
+  "pooled_pixels": 29780,
   "substitutions": 66,
   "invalid": 220,
   "omitted": 22,
@@ -124,23 +124,23 @@
     ]
   },
   "16": [
-    318,
-    366,
+    285,
+    399,
     113
   ],
   "32": [
-    1334,
-    1727,
-    148
+    1234,
+    1834,
+    141
   ],
   "64": [
-    4675,
-    7070,
-    1108
+    4361,
+    6636,
+    1856
   ],
   "128": [
-    22545,
-    24078,
-    4810
+    23532,
+    16349,
+    11552
   ]
 }

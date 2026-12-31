@@ -6,7 +6,7 @@ Use these codes:
 - F = the flank-wear land
 - P = coating peeling or detachment
 
-The views may overlap, have different physical magnifications and be rotated or reflected. Blue areas are withheld pixels, including the central locator. The other pixels show SEM intensity or a local average of visible SEM pixels around removed annotations. No material was imaged beneath the printed markings. The optional /workspace/radius.png is a common measurement map for all views. Its pixel value is 0 for a direct sample, 1 to 18 for the half-width in pixels of a square averaging window, or 255 for withheld data. The map is not another site.
+The views may overlap, have different physical magnifications and be rotated or reflected. Blue areas are withheld pixels, including the central locator. The other pixels show SEM intensity or a local average of visible SEM pixels around removed annotations. No material was imaged beneath the printed markings. The optional /workspace/radius.png is a common measurement map for all views. Its pixel value is 0 for a direct sample, 1 to 30 for the half-width in pixels of a square averaging window, or 255 for withheld data. Each average is computed exclusively from the radius-zero samples in that window, using the same locations across all views. Averages can blur edges and are provided only for context. The map is not another site.
 
 Write /workspace/answer.json as a JSON object with the single key "fields". Its value must be an object with exactly the 22 keys "site_01" through "site_22" (no extension). For each site, give a single uppercase code as a string. Codes may recur. All sites must be correct.
 

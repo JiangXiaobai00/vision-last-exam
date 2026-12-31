@@ -49,8 +49,8 @@ for f in sorted(a.glob('site_*.png')):
     assert dist[i]==0 and dist[j]>0 and i//8 not in seen
     n=i//8;seen.add(n);op=ops[i%8]
     v,good=[trans(im,op) for im in probes[n]]
-    ci[f.stem]=integral(good)
-    h=rx.astype('int32');cnt=measure(ci[f.stem],h)
+    assert np.all(good[rx==0]);ci[f.stem]=good.copy();good=(rx==0)
+    h=rx.astype('int32');cnt=measure(integral(good),h)
     total=measure(integral(v*good),h)
     assert np.all(cnt[valid]>0)
     assert np.array_equal(((total+cnt//2)//np.maximum(1,cnt))[valid],gray[valid])
@@ -58,9 +58,11 @@ for f in sorted(a.glob('site_*.png')):
     entries[f.stem]=dict(field=row[0],origin=row[3:5],code=row[5],next_MAE=round(float(dist[j]),4),transform=op)
 assert len(seen)==len(refs)==22
 # Verify that each common footprint really is the smallest allowed scale.
-for h in (0,1,2,3,4,5,6,8,10,12,15,18):
+shared=np.logical_and.reduce(list(ci.values())) & ((xx-160)**2+(yy-160)**2>36)
+assert np.array_equal(shared,rx==0)
+for h in (0,1,2,3,4,5,6,8,10,12,15,18,22,26,30):
     area=measure(integral(np.ones(rx.shape)),h)
-    available=np.minimum.reduce([measure(mat,h) for mat in ci.values()])
+    available=measure(integral(shared),h)
     expected[(expected==255)&(available*5>=area)]=h
 expected[(xx-160)**2+(yy-160)**2<=36]=255
 assert np.array_equal(expected,rx)

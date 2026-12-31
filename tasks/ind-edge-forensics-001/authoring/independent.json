@@ -7,11 +7,11 @@
         2737
       ],
       "code": "A",
-      "next_MAE": 27.2998,
+      "next_MAE": 24.1584,
       "transform": [
         true,
         true,
-        true
+        false
       ]
     },
     "site_02": {
@@ -21,9 +21,9 @@
         777
       ],
       "code": "A",
-      "next_MAE": 22.9185,
+      "next_MAE": 21.5112,
       "transform": [
-        true,
+        false,
         true,
         true
       ]
@@ -35,9 +35,9 @@
         2527
       ],
       "code": "F",
-      "next_MAE": 16.4631,
+      "next_MAE": 15.6545,
       "transform": [
-        false,
+        true,
         true,
         true
       ]
@@ -49,11 +49,11 @@
         602
       ],
       "code": "F",
-      "next_MAE": 28.3577,
+      "next_MAE": 22.9331,
       "transform": [
-        false,
         true,
-        true
+        true,
+        false
       ]
     },
     "site_05": {
@@ -63,9 +63,9 @@
         1692
       ],
       "code": "C",
-      "next_MAE": 22.8049,
+      "next_MAE": 23.1233,
       "transform": [
-        true,
+        false,
         true,
         false
       ]
@@ -77,7 +77,7 @@
         1806
       ],
       "code": "A",
-      "next_MAE": 18.8667,
+      "next_MAE": 19.229,
       "transform": [
         false,
         false,
@@ -91,9 +91,9 @@
         1578
       ],
       "code": "A",
-      "next_MAE": 25.1509,
+      "next_MAE": 23.4155,
       "transform": [
-        false,
+        true,
         true,
         true
       ]
@@ -105,9 +105,9 @@
         524
       ],
       "code": "P",
-      "next_MAE": 15.7112,
+      "next_MAE": 14.9104,
       "transform": [
-        false,
+        true,
         true,
         false
       ]
@@ -119,11 +119,11 @@
         2860
       ],
       "code": "A",
-      "next_MAE": 13.8967,
+      "next_MAE": 12.8538,
       "transform": [
-        false,
         true,
-        true
+        true,
+        false
       ]
     },
     "site_10": {
@@ -133,9 +133,9 @@
         438
       ],
       "code": "A",
-      "next_MAE": 24.0713,
+      "next_MAE": 25.897,
       "transform": [
-        true,
+        false,
         true,
         true
       ]
@@ -147,9 +147,9 @@
         1563
       ],
       "code": "F",
-      "next_MAE": 26.7275,
+      "next_MAE": 22.0481,
       "transform": [
-        false,
+        true,
         true,
         true
       ]
@@ -161,9 +161,9 @@
         779
       ],
       "code": "A",
-      "next_MAE": 26.365,
+      "next_MAE": 23.1863,
       "transform": [
-        false,
+        true,
         true,
         true
       ]
@@ -175,9 +175,9 @@
         2633
       ],
       "code": "F",
-      "next_MAE": 9.2212,
+      "next_MAE": 9.0444,
       "transform": [
-        true,
+        false,
         true,
         true
       ]
@@ -189,7 +189,7 @@
         1598
       ],
       "code": "A",
-      "next_MAE": 34.751,
+      "next_MAE": 30.8267,
       "transform": [
         true,
         true,
@@ -203,11 +203,11 @@
         1764
       ],
       "code": "A",
-      "next_MAE": 29.3267,
+      "next_MAE": 30.354,
       "transform": [
         true,
         true,
-        true
+        false
       ]
     },
     "site_16": {
@@ -217,9 +217,9 @@
         1281
       ],
       "code": "A",
-      "next_MAE": 22.4741,
+      "next_MAE": 20.6963,
       "transform": [
-        false,
+        true,
         true,
         true
       ]
@@ -231,7 +231,7 @@
         2702
       ],
       "code": "C",
-      "next_MAE": 30.842,
+      "next_MAE": 33.7539,
       "transform": [
         false,
         true,
@@ -245,7 +245,7 @@
         232
       ],
       "code": "F",
-      "next_MAE": 28.6682,
+      "next_MAE": 31.2979,
       "transform": [
         false,
         true,
@@ -259,9 +259,9 @@
         2732
       ],
       "code": "P",
-      "next_MAE": 33.0635,
+      "next_MAE": 35.2122,
       "transform": [
-        true,
+        false,
         true,
         true
       ]
@@ -273,7 +273,7 @@
         438
       ],
       "code": "A",
-      "next_MAE": 26.4963,
+      "next_MAE": 24.0525,
       "transform": [
         true,
         true,
@@ -287,7 +287,7 @@
         1525
       ],
       "code": "F",
-      "next_MAE": 26.3689,
+      "next_MAE": 30.4895,
       "transform": [
         false,
         true,
@@ -301,29 +301,32 @@
         641
       ],
       "code": "A",
-      "next_MAE": 33.1721,
+      "next_MAE": 32.2437,
       "transform": [
-        true,
+        false,
         true,
         true
       ]
     }
   },
-  "exact_pixels": 1799490,
-  "runnerup": 9.2212,
+  "exact_pixels": 1681834,
+  "runnerup": 9.0444,
   "radius_counts": {
-    "0": 43613,
-    "1": 4252,
-    "2": 2948,
-    "3": 1740,
-    "4": 3146,
-    "5": 3964,
-    "6": 2882,
-    "8": 5577,
-    "10": 4667,
-    "12": 4717,
-    "15": 2645,
-    "18": 1644,
-    "255": 21246
+    "0": 46667,
+    "1": 3951,
+    "2": 2330,
+    "3": 1105,
+    "4": 1771,
+    "5": 1548,
+    "6": 1941,
+    "8": 3019,
+    "10": 2525,
+    "12": 2401,
+    "15": 2238,
+    "18": 1668,
+    "22": 2051,
+    "26": 1667,
+    "30": 1565,
+    "255": 26594
   }
 }

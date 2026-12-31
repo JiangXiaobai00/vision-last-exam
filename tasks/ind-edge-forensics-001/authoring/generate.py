@@ -32,12 +32,15 @@ def main(src,out):
             bad=cv.dilate(m.astype('uint8'),np.ones((3,3),np.uint8)).astype(bool)
             bank[i]=(transform(np.median(rgb,axis=2).astype(np.uint8),t),transform(~bad,t),int(t))
     assert sorted(bank)==list(range(22))
+    # All 22 consume exactly the same pixels, including inside pooled windows.
+    shared=np.logical_and.reduce([z[1] for z in bank.values()]) & (x*x+y*y>36)
+    bank={i:(z[0],shared,z[2]) for i,z in bank.items()}
     # Same measurement footprint at a given output coordinate across all sites.
     def box(z,h):
         return cv.boxFilter(z.astype(np.int32),cv.CV_32S,(2*h+1,)*2,normalize=False,borderType=cv.BORDER_CONSTANT)
     rr=np.full((321,321),255,dtype=np.uint8)
     reads=np.zeros((22,321,321),np.uint8)
-    for h in (0,1,2,3,4,5,6,8,10,12,15,18):
+    for h in (0,1,2,3,4,5,6,8,10,12,15,18,22,26,30):
         counts=np.stack([box(bank[i][1],h) for i in range(22)])
         include=(rr==255)&(counts.min(axis=0)*5 >= box(np.ones_like(rr),h))
         rr[include]=h

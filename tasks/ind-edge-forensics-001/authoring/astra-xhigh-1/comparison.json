@@ -20,7 +20,7 @@
     "probe": 2,
     "label": "Flank wear",
     "truth": "F",
-    "new": "F",
+    "new": "C",
     "old": "F"
   },
   "site_04": {
@@ -28,7 +28,7 @@
     "probe": 3,
     "label": "Flank wear",
     "truth": "F",
-    "new": "F",
+    "new": "A",
     "old": "F"
   },
   "site_05": {
@@ -36,7 +36,7 @@
     "probe": 1,
     "label": "Micro chipping",
     "truth": "C",
-    "new": "P",
+    "new": "F",
     "old": "C"
   },
   "site_06": {
@@ -44,7 +44,7 @@
     "probe": 3,
     "label": "BUE",
     "truth": "A",
-    "new": "C",
+    "new": "P",
     "old": "A"
   },
   "site_07": {
@@ -52,7 +52,7 @@
     "probe": 2,
     "label": "BUL",
     "truth": "A",
-    "new": "C",
+    "new": "P",
     "old": "P"
   },
   "site_08": {
@@ -68,7 +68,7 @@
     "probe": 1,
     "label": "BUL",
     "truth": "A",
-    "new": "A",
+    "new": "P",
     "old": "A"
   },
   "site_10": {
@@ -76,7 +76,7 @@
     "probe": 1,
     "label": "BUE",
     "truth": "A",
-    "new": "A",
+    "new": "C",
     "old": "A"
   },
   "site_11": {
@@ -92,7 +92,7 @@
     "probe": 1,
     "label": "Adhered material",
     "truth": "A",
-    "new": "A",
+    "new": "C",
     "old": "A"
   },
   "site_13": {
@@ -148,7 +148,7 @@
     "probe": 1,
     "label": "Peeling of coating",
     "truth": "P",
-    "new": "C",
+    "new": "P",
     "old": "P"
   },
   "site_20": {
@@ -156,7 +156,7 @@
     "probe": 2,
     "label": "BUE",
     "truth": "A",
-    "new": "A",
+    "new": "C",
     "old": "A"
   },
   "site_21": {
