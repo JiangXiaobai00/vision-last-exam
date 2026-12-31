@@ -688,6 +688,39 @@ class AiPrescreenTests(unittest.TestCase):
         self.assertEqual(rubric_codes, ap.SUBSTANTIVE_REJECT_CODES | ap.BOUNCE_ONLY_CODES)
         self.assertEqual(len(rubric_codes), 18)
 
+    def test_reject_needs_a_reported_model_result_not_an_incidental_number(self):
+        static = "saturated_static_classification_wrapper"
+        stacking = "near_saturated_independent_stacking"
+        for code, issue, close in (
+            (static, "Frontier accuracy is 6/12 (50%), below the 75% threshold.", False),
+            (static, "All 12/12 images decoded. Frontier accuracy is 6/12 (50%).", False),
+            (static, "Model accuracy threshold: 75%. No results yet.", False),
+            (static, "Frontier accuracy is 6/12 (80%).", False),
+            (static, "The threshold for accuracy is 75%.", False),
+            (static, "Frontier accuracy is 11/12 (50%).", False),
+            (static, "Model scored 80% coverage.", False),
+            (static, "Per-item accuracy: 749/1000 (75% rounded).", False),
+            (static, "The 2025/2026 cohort has 95% coverage.", False),
+            (static, "Per-item accuracy: 9/12 on independent images.", True),
+            (static, "Frontier accuracy is 75% on independent images.", True),
+            (static, "Frontier accuracy is 74.99% on independent images.", False),
+            (stacking, "Independent items, reward=0. Correct on 9/30. Documented 29/30 sources.", False),
+            (stacking, "Independent items, reward=0. Sources available for 29/30.", False),
+            (stacking, "Model scored 29/30 frames on independent items with reward=0.", False),
+            (stacking, "Model scored 20/20 and 19/20 on independent items, reward=0.", False),
+            (stacking, "Per-item accuracy: 18/20 on independent items with reward=0.", True),
+            (stacking, "Per-item accuracy: 89/100 on independent items with reward=0.", False),
+        ):
+            with self.subTest(issue=issue):
+                verdict = {
+                    "recommendation": "BOUNCE_FOR_FIX",
+                    "provisional_tier": "Reject",
+                    "confidence": "high",
+                    "actionable_fixes": [{"code": code, "issue": issue, "location": "PR description"}],
+                }
+                self.assertEqual(ap.should_auto_close_reject(verdict), close)
+                self.assertEqual(ap.select_ai_tier_label(verdict), "ai:reject" if close else "ai:needs-fix")
+
     def test_near_saturated_independent_stacking_enforces_numeric_guard(self):
         def _verdict(issue_text: str) -> dict:
             return {

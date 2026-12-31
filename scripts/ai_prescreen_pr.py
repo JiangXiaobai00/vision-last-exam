@@ -465,23 +465,64 @@ def render_prescreen_comment(bundle: dict, verdict: dict) -> tuple[str, bool]:
     return "\n".join(lines).strip() + "\n", is_bounce
 
 
-def _has_saturated_accuracy_evidence(text: str) -> bool:
-    """Return True if text cites an explicit per-item accuracy >= 75% (fraction X/N or percentage)."""
-    for num_s, den_s in re.findall(r"\b(\d{1,4})\s*/\s*(\d{1,4})\b", text):
-        num, den = int(num_s), int(den_s)
-        if den >= 2 and num <= den and (num / den) >= 0.75:
-            return True
-    for pct_s in re.findall(r"\b(\d{2,3}(?:\.\d+)?)\s*%", text):
-        pct = float(pct_s)
-        if 75.0 <= pct <= 100.0:
-            return True
-    return False
-
-
-_NON_ACCURACY_FRAC_UNIT_RE = re.compile(
-    r"^\s*(?:frames?|fps|px|pixels?|hz|khz|mhz|mm|cm|m|km|sec|secs|seconds?|ms|mb|mib|kb|gb|cohort|cohorts|year|years)\b",
+# Only a reported score can support automatic closure. A threshold, coverage
+# statistic or another run in the same sentence is not interchangeable with it.
+_SCORE_PREFIX = re.compile(
+    r"\b(?:(?:per[- ]item|frontier|model|observed|reported)\s+accuracy\s*(?:(?:already\s+)?(?:is|was|reaches|reached|of)\b|[:=])"
+    r"|(?:model|self[- ]eval|frontier)\s+(?:scored|passed|reached|achieved))\s*$",
     re.I,
 )
+_SCORE_FRACTION = re.compile(r"(?<![\w./])(\d{1,5})\s*/\s*(\d{1,5})\b(?!\s*/|\.\d)")
+_SCORE_PERCENT = re.compile(r"(?<![\w.])(\d{1,3}(?:\.\d+)?)\s*%")
+_NON_SCORE_UNIT = re.compile(
+    r"^\s*(?:frames?|fps|px|pixels?|hz|khz|mhz|mm|cm|m|km|sec|secs|seconds?|ms|mb|mib|kb|gb|"
+    r"cohorts?|years?|sources?|files?|coverage|threshold|cutoff|target|confidence|errors?|incorrect)\b", re.I,
+)
+
+
+def _reported_fraction(text: str) -> tuple[int, int] | None:
+    """An ambiguous rationale should go to a reviewer, not auto-close."""
+    text = text.replace("**", "").replace("`", "")
+    matches = list(_SCORE_FRACTION.finditer(text))
+    if len(matches) != 1:
+        return None
+    match = matches[0]
+    num, den = map(int, match.groups())
+    prefix, tail = text[:match.start()], text[match.end():]
+    if den < 2 or num > den or _NON_SCORE_UNIT.match(tail):
+        return None
+    # The rubric also allows "18/20 (90%) on independent items".
+    if not _SCORE_PREFIX.search(prefix) and not re.match(
+        r"^\s*(?:\(\d+(?:\.\d+)?\s*%\)\s*)?(?:correct\b|on independent (?:items|images|samples)\b)",
+        tail, re.I,
+    ):
+        return None
+    # An adjacent parenthesized percentage can round the count, not contradict it.
+    pct = re.match(r"^\s*\((\d{1,3}(?:\.\d+)?)\s*%\)", tail)
+    if pct:
+        scale = 10 ** min(6, len(pct[1].partition(".")[2]))
+        if abs(100 * num / den - float(pct[1])) > 0.5 / scale:
+            return None
+    return num, den
+
+
+def _has_saturated_accuracy_evidence(text: str) -> bool:
+    """Prefer exact counts over rounded percentages and policy thresholds."""
+    text = text.replace("**", "").replace("`", "")
+    if _SCORE_FRACTION.search(text):
+        counts = _reported_fraction(text)
+        return counts is not None and 4 * counts[0] >= 3 * counts[1]
+    percentages = list(_SCORE_PERCENT.finditer(text))
+    if len(percentages) != 1:
+        return False
+    match = percentages[0]
+    return (
+        bool(_SCORE_PREFIX.search(text[:match.start()]))
+        and not _NON_SCORE_UNIT.match(text[match.end():])
+        and 75 <= float(match[1]) <= 100
+    )
+
+
 _COUPLED_PROCESS_RE = re.compile(
     r"\b(?:coupled|shuffle|hyper[- ]?capacity|state[- ]?tracking|trajectory|trajectories)\b",
     re.I,
@@ -491,15 +532,6 @@ _STACKING_OR_AON_RE = re.compile(
     r"(?:\ball[- ]?or[- ]?nothing\b|\bstack(?:ed|ing)?\b|\bexact[- ]?match\b|\breward\s*=\s*0(?:\.0)?\b)",
     re.I,
 )
-
-
-def _is_year_pair_fraction(num: int, den: int, tail: str) -> bool:
-    """Return True for calendar month/year (12/2026) or contextual year-range (2025/2026 cohort) fractions."""
-    if 1 <= num <= 12 and 1900 <= den <= 2100:
-        return True
-    if 1900 <= num <= 2100 and den == num + 1 and _NON_ACCURACY_FRAC_UNIT_RE.match(tail):
-        return True
-    return False
 
 
 def _has_near_saturated_stacking_evidence(text: str) -> bool:
@@ -512,21 +544,11 @@ def _has_near_saturated_stacking_evidence(text: str) -> bool:
         return False
     if not (_INDEPENDENT_ITEM_RE.search(text) and _STACKING_OR_AON_RE.search(text)):
         return False
-    qualifying = False
-    for m in re.finditer(r"(?<!/)\b(\d{1,5})\s*/\s*(\d{1,5})\b(?!\s*/)", text):
-        num, den = int(m.group(1)), int(m.group(2))
-        tail = text[m.end() :]
-        if den < 2 or num > den or _is_year_pair_fraction(num, den, tail):
-            continue
-        if _NON_ACCURACY_FRAC_UNIT_RE.match(tail):
-            continue
-        if num == den:
-            # Fail closed if a full-pass accuracy fraction (e.g. 20/20) is present;
-            # 100%-pass tasks belong to Gate 8 (saturated_frontier_eval).
-            return False
-        if den >= 15 and (num / den) >= 0.90:
-            qualifying = True
-    return qualifying
+    counts = _reported_fraction(text)
+    if counts is None:
+        return False
+    num, den = counts
+    return den >= 15 and num < den and 10 * num >= 9 * den
 
 
 def _has_grounded_substantive_fix(fixes: list[dict]) -> bool:
