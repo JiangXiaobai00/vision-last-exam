@@ -78,6 +78,7 @@ CANONICAL_LABELS = {
     "new-task": ("0E8A16", "Community contribution adding a new Harbor task"),
     "task-fix": ("D93F0B", "Repair on an existing released task"),
     "infra": ("5319E7", "Repository infrastructure, CI, or documentation update"),
+    "needs-arbitration": ("6436B8", "Current approvals and explicit rejections conflict. Maintainer decision needed."),
     "waiting-on-author": ("E99695", "CI failed or reviewer requested changes; action on PR author"),
     "waiting-on-reviewer": ("FBCA04", "Automated CI passed; ready for human reviewers"),
     "ready-to-merge": ("2CBE4E", "CI passed and required reviewers approved; ready for admin merge or v0.2-candidate curation"),
@@ -85,7 +86,7 @@ CANONICAL_LABELS = {
     "v0.2-borderline": ("D4C5F9", "Approved with borderline reservations; held in v0.2-candidate pool for full-eval selection"),
 }
 
-QUEUE_LABELS = ("waiting-on-author", "waiting-on-reviewer", "ready-to-merge", "v0.2-candidate")
+QUEUE_LABELS = ("needs-arbitration", "waiting-on-author", "waiting-on-reviewer", "ready-to-merge", "v0.2-candidate")
 CATEGORY_LABELS = ("new-task", "task-fix", "infra")
 ELIGIBLE_ASSOCIATIONS = {"OWNER", "MEMBER", "COLLABORATOR"}
 
@@ -319,7 +320,7 @@ def sync_merge_assignees(
     category_label: str | None = None,
     dry_run: bool = False,
 ) -> None:
-    """Assign maintainers when ready-to-merge (sends GitHub email), and unassign otherwise.
+    """Assign maintainers at merge or arbitration, and unassign otherwise.
 
     - `new-task` (2/2 Strong Accept -> `ready-to-merge`): assigns `new_task_curation_assignees`
       (defaults to `merge_maintainers` if unset), allowing the lead curator or any admin to
@@ -337,14 +338,18 @@ def sync_merge_assignees(
         return
 
     desired_raw = new_task_curation_assignees() if category_label == "new-task" else merge_maintainers()
-    desired = [m for m in desired_raw if m.lower() != pr_author.lower()] if target_state == "ready-to-merge" else []
+    if target_state == "needs-arbitration":
+        desired_raw = merge_maintainers() or desired_raw
+    if target_state not in {"ready-to-merge", "needs-arbitration"}:
+        desired_raw = []
+    desired = [m for m in desired_raw if m.lower() != pr_author.lower()]
     desired_low = {m.lower() for m in desired}
     cur_low = {a.lower(): a for a in current_assignees}
 
     for m in desired:
         if m.lower() in cur_low:
             continue
-        print(f"PR #{pr_number}: ready-to-merge -> assigning maintainer @{m}")
+        print(f"PR #{pr_number}: {target_state} -> assigning maintainer @{m}")
         if not dry_run:
             proc = subprocess.run(
                 ["gh", "pr", "edit", str(pr_number), "--repo", repo, "--add-assignee", m],
@@ -1258,6 +1263,9 @@ def upsert_sticky_overview(
             else ""
         )
         lines.append(f"| **Approvals** | `{approval_count} / {required_approvals}`{staged_hint} |")
+    if queue_state == "needs-arbitration":
+        lines.append("| **Next step** | A maintainer must resolve conflicting reviews on this commit. "
+                     "The author inactivity timer does not apply. |")
     if capacity_warning:
         lines.append(f"| **Routing Notice** | {capacity_warning} |")
 
@@ -1637,7 +1645,11 @@ def handle_pr(
         and not manual_candidate_hold
         and ai_prescreen_bounce_active(repo, pr_number, pr_author, head_sha, current_labels)
     )
-    if ci_conclusion is None:
+    if category_label == "new-task" and approvers and reject_reviewers:
+        # A split on this commit needs a maintainer even if CI is retried.
+        # Do not put the author on the inactivity clock while it is unresolved.
+        target = "needs-arbitration"
+    elif ci_conclusion is None:
         target = "waiting-on-author" if verdict == "CHANGES_REQUESTED" else None
     elif ci_conclusion != "success":
         target = "waiting-on-author"
@@ -1666,6 +1678,8 @@ def handle_pr(
         extra_labels.append("v0.2-borderline")
 
     remove_extra = list(remove_cat)
+    if target == "needs-arbitration":
+        remove_extra.append("stale")
     if target in ("waiting-on-reviewer", "ready-to-merge", "v0.2-candidate") and "ai:needs-fix" in current_labels:
         remove_extra.append("ai:needs-fix")
 

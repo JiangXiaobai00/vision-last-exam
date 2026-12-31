@@ -21,7 +21,7 @@ OLD_HEAD = "b" * 40
 REPO = "example/vle"
 TASK = "bio-fixture-001"
 LABELS = [
-    "new-task", "task-fix", "infra", "waiting-on-author", "waiting-on-reviewer", "ready-to-merge", "v0.2-candidate"
+    "new-task", "task-fix", "infra", "needs-arbitration", "waiting-on-author", "waiting-on-reviewer", "ready-to-merge", "v0.2-candidate"
 ]
 FAKE_GH = r'''#!/usr/bin/env python3
 import json, os, sys
@@ -1532,6 +1532,24 @@ class QueueWorkflowTests(unittest.TestCase):
         self.assertTrue(any("--remove-assignee" in e and "YihDu" in e for e in edits))
         self.assertFalse(any("--add-label" in e and "waiting-on-author" in e for e in edits))
 
+    def test_only_current_explicit_split_pauses_author_clock(self):
+        config = ('reviewers_per_pr = 2\nrequired_approvals = 2\ndefault = ["a", "b"]\n'
+                  'merge_maintainers = ["lead", "author"]\n')
+        yes = review(user="a")
+        no = review("CHANGES_REQUESTED", user="b", body="[Reject] Timeline ambiguous.")
+        for runs in ([ci()], [ci("failure")], []):
+            changes = self.execute(reviews=[yes, no], reviewers_toml=config, runs=runs,
+                                   queue=["waiting-on-author", "stale"])
+            edits, _ = self.assert_state(changes, "needs-arbitration")
+            for label in ("waiting-on-author", "stale"):
+                self.assertTrue(any(e[-2:] == ["--remove-label", label] for e in edits))
+            self.assertEqual([e[-1] for e in edits if "--add-assignee" in e], ["lead"])
+        changes = self.execute(reviews=[yes, dict(no, body="Please document units.")],
+                               reviewers_toml=config, runs=[ci()], queue=["needs-arbitration"], assignees=["lead"])
+        edits, _ = self.assert_state(changes, "waiting-on-author")
+        self.assertTrue(any(e[-2:] == ["--remove-assignee", "lead"] for e in edits))
+        self.assertTrue(any(e[-2:] == ["--remove-label", "needs-arbitration"] for e in edits))
+
     def test_human_reject_auto_close_respects_split_reopen_dismissed_and_non_new_task(self):
         toml_pool = (
             'reviewers_per_pr = 2\n'
@@ -1559,7 +1577,8 @@ class QueueWorkflowTests(unittest.TestCase):
             reviewers_toml=toml_pool,
         )
         self.assertFalse(has_close(m_split))
-        self.assert_state(m_split, "waiting-on-author")
+        _, card = self.assert_state(m_split, "needs-arbitration")
+        self.assertIn("resolve conflicting reviews", card)
 
         # 2. 1v1 split with prior-head APPROVED + current-head [Reject] also stays open.
         m_prior_split = self.execute(
