@@ -1015,6 +1015,45 @@ class QueueWorkflowTests(unittest.TestCase):
         ]
         self.assertEqual(set(revs2), {"rev1", "rev2"})
 
+    def test_overview_links_to_historical_preview_without_changing_routing(self):
+        marker = "<!-- vle-ai-prescreen-v1 -->\n"
+        bot = {"login": "github-actions[bot]", "type": "Bot"}
+        comments = [
+            {"id": 99, "user": bot, "body": marker + f"<!-- vle-ai-preview-v1:{HEAD} image 1 -->"},
+            {"id": 101, "user": bot, "body": marker + f"<!-- vle-ai-preview-v1:{OLD_HEAD} image 22 -->"},
+            {"id": 102, "user": {"login": "author"}, "body": marker + f"<!-- vle-ai-preview-v1:{HEAD} image 2 -->"},
+        ]
+        writes = self.execute(runs=[ci()], comments=comments)
+        _, card = self.assert_state(writes, "waiting-on-reviewer", assigned=True)
+        self.assertIn("Historical", card)
+        self.assertIn("`bbbbbbb`", card)
+        self.assertIn("`aaaaaaa`", card)
+        self.assertIn("1/22 (4.5%)", card)
+        self.assertIn("#issuecomment-101", card)
+        self.assertNotIn("#issuecomment-102", card)
+
+    def test_overview_handles_legacy_results_and_missing_previews(self):
+        import sync_pr_queue as queue
+
+        def row(body):
+            return queue.prescreen_overview([{
+                "id": 17, "user": {"login": "github-actions[bot]"},
+                "body": "<!-- vle-ai-prescreen-v1 -->\n" + body,
+            }], HEAD)
+
+        legacy = row("Automated pre-screen passed for `bbbbbbb` (routing to human reviewer).")
+        self.assertIn("Historical", legacy)
+        self.assertIn("coverage unrecorded", legacy)
+        self.assertNotIn("0/0", legacy)
+        self.assertIn("Current", row(f"<!-- vle-ai-prescreen-v1-bounce:{HEAD} -->"))
+        self.assertIn("prefix matches", row("Automated pre-screen passed for `aaaaaaa`"))
+        self.assertIn("0/7", row(f"<!-- vle-ai-preview-v1:{HEAD} unavailable 7 -->"))
+        self.assertIn("disabled", row(f"<!-- vle-ai-preview-v1:{HEAD} disabled 3 -->"))
+        self.assertIn("Diff only", row(f"<!-- vle-ai-preview-v1:{HEAD} diff 0 -->"))
+        self.assertIn("unrecorded", row("no version recorded"))
+        self.assertNotIn("1/0", row(f"<!-- vle-ai-preview-v1:{HEAD} image 0 -->"))
+        self.assertIsNone(queue.prescreen_overview([], HEAD))
+
     def test_ai_prescreen_bounce_holds_current_head_until_reply_or_skip_label(self):
         toml_staged = (
             'reviewers_per_pr = 2\n'

@@ -1204,6 +1204,58 @@ def ai_prescreen_bounce_active(
     return True
 
 
+def prescreen_overview(comments: list[dict], head_sha: str) -> str | None:
+    """Describe the latest Actions pre-screen without changing routing or labels."""
+    for comment in reversed(comments):
+        if (comment.get("user") or {}).get("login") != "github-actions[bot]":
+            continue
+        lines = (comment.get("body") or "").splitlines()
+        if not lines or lines[0] != "<!-- vle-ai-prescreen-v1 -->":
+            continue
+        # Only inspect the generated header. Never quote a file name, model
+        # output or user-supplied Markdown in the sticky table.
+        line = lines[1] if len(lines) > 1 else ""
+        bounce = re.fullmatch(r"<!-- vle-ai-prescreen-v1-bounce:([0-9a-f]{40}) -->", line)
+        if bounce and len(lines) > 2:
+            line = lines[2]
+        preview = re.fullmatch(
+            r"<!-- vle-ai-preview-v1:([0-9a-f]{40}) (image|video|none|disabled|unavailable|diff) ([0-9]{1,6}) -->",
+            line,
+        )
+        coverage = "media coverage unrecorded"
+        if preview:
+            sha, mode, raw_total = preview.groups()
+            total = int(raw_total)
+            if mode == "diff":
+                coverage = "Diff only"
+            elif total:
+                count = int(mode in {"image", "video"})
+                kind = {
+                    "image": "image", "video": "video contact sheet", "disabled": "disabled",
+                    "unavailable": "unavailable", "none": "no visual files",
+                }[mode]
+                coverage = f"Git media preview {count}/{total} ({count / total:.1%}) · {kind}"
+            elif mode not in {"image", "video"}:
+                coverage = "No listed Git media"
+        elif bounce:
+            sha = bounce[1]
+        else:
+            legacy = re.match(r"Automated (?:`task-fix` )?pre-screen passed for `([0-9a-f]{7,40})`", line)
+            sha = legacy[1] if legacy else ""
+        if not sha or not head_sha:
+            version = "Commit unrecorded"
+        elif sha == head_sha:
+            version = f"Current commit `{sha[:7]}`"
+        elif head_sha.startswith(sha):
+            version = f"Commit prefix matches `{sha}`"
+        else:
+            width = 12 if sha[:7] == head_sha[:7] else 7
+            version = f"Historical · screened `{sha[:width]}`, current `{head_sha[:width]}`"
+        link = f" · [details](#issuecomment-{comment['id']})" if isinstance(comment.get("id"), int) else ""
+        return f"| **AI pre-screen** | {version} · {coverage}{link} |"
+    return None
+
+
 def upsert_sticky_overview(
     repo: str,
     pr_number: int,
@@ -1248,6 +1300,11 @@ def upsert_sticky_overview(
         f"| **Automated CI** | {ci_badge} |",
         f"| **Queue State** | `{queue_state}` |",
     ]
+    comments = gh_api(f"repos/{repo}/issues/{pr_number}/comments?per_page=100", paginate=True) or []
+    if category_label in {"task-fix", "new-task"}:
+        preview = prescreen_overview(comments, head_sha)
+        if preview:
+            lines.append(preview)
     if assigned_reviewers:
         label_title = "Reviewer" if len(assigned_reviewers) == 1 else "Reviewers"
         lines.append(f"| **{label_title}** | {', '.join(f'@{u}' for u in assigned_reviewers)} |")
@@ -1325,7 +1382,6 @@ def upsert_sticky_overview(
 
     body = "\n".join(lines) + "\n"
 
-    comments = gh_api(f"repos/{repo}/issues/{pr_number}/comments?per_page=100", paginate=True) or []
     existing_id = None
     for c in comments:  # type: ignore[union-attr]
         cuser = c.get("user") or {}

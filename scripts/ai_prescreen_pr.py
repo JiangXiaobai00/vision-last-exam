@@ -26,6 +26,7 @@ import tomllib
 import urllib.error
 import urllib.request
 from pathlib import Path
+from urllib.parse import quote
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 RUBRIC_PATH = REPO_ROOT / ".agents" / "skills" / "vle-review-pr" / "references" / "prescreen_rubric.md"
@@ -348,6 +349,42 @@ def extract_usage_summary(verdict: dict) -> dict | None:
     }
 
 
+def _preview_header(bundle: dict, *, diff_only: bool = False) -> list[str]:
+    """Record what was attached, before any free-form reviewer text."""
+    sha = bundle.get("head_sha") or ""
+    if not re.fullmatch(r"[0-9a-f]{40}", sha):
+        return []
+    preview = bundle.get("media_preview")
+    if diff_only:
+        mode, total, summary = "diff", 0, "Diff only"
+    elif preview:
+        images, videos, audio = preview["images"], preview["videos"], preview["audio"]
+        total = images + videos + audio
+        mode = preview["mode"]
+        count = int(mode in {"video", "image"})
+        coverage = f"{count}/{total} ({count / total:.1%})" if total else "No listed Git media"
+        summary = (
+            f"Git media preview {coverage} · {images} image(s), {videos} video(s), {audio} audio file(s). "
+            "External assets excluded."
+        )
+        if count:
+            # Encode Git paths so Markdown, mentions and newlines stay inert.
+            kind = "video contact sheet" if mode == "video" else "image"
+            summary += f" Attached {kind} `{quote(preview['path'])}`."
+        elif total:
+            summary += {
+                "disabled": " Preview disabled.", "unavailable": " Preview unavailable.",
+                "none": " No visual files.",
+            }[mode]
+    else:
+        return []
+    return [
+        f"<!-- vle-ai-preview-v1:{sha} {mode} {total} -->",
+        f"**Screened commit** `{sha[:7]}` · {summary}",
+        "",
+    ]
+
+
 def render_prescreen_comment(bundle: dict, verdict: dict) -> tuple[str, bool]:
     """Render a polite PR comment and return (markdown_body, is_bounce)."""
     author = bundle.get("author") or "contributor"
@@ -374,6 +411,7 @@ def render_prescreen_comment(bundle: dict, verdict: dict) -> tuple[str, bool]:
     lines = [PRESCREEN_MARKER]
     if is_bounce and head_sha:
         lines.append(f"{BOUNCE_MARKER_PREFIX}{head_sha} -->")
+    lines.extend(_preview_header(bundle))
 
     if is_bounce:
         if auto_close:
@@ -872,6 +910,7 @@ def collect_pr_bundle(repo: str, pr_number: int, env: dict[str, str], include_me
     file_texts: dict[str, str] = {}
     media_notes: list[str] = []
     sheet_b64: str | None = None
+    media_preview = None
 
     if task_id:
         base_prefix = f"tasks/{task_id}/"
@@ -1021,6 +1060,7 @@ def collect_pr_bundle(repo: str, pr_number: int, env: dict[str, str], include_me
                 f"Sidecar non-media asset files ({len(sidecar_assets)}): {listed_sc} "
                 "(check for 0-pixel metadata/geometry-only shortcuts)"
             )
+        target_media = None
         if include_media and asset_files:
             ffmpeg = shutil.which("ffmpeg")
             ffprobe = shutil.which("ffprobe")
@@ -1066,6 +1106,20 @@ def collect_pr_bundle(repo: str, pr_number: int, env: dict[str, str], include_me
                 except Exception as exc:
                     media_notes.append(f"Media preview skipped ({exc})")
 
+        # One contact sheet represents one video. Count only a nonempty
+        # attachment, never a selected path, sidecar or failed download.
+        if sheet_b64 and target_media:
+            mode = "video" if Path(target_media).suffix.lower() in VIDEO_SUFFIXES else "image"
+        elif not include_media:
+            mode = "disabled"
+        else:
+            mode = "unavailable" if img_count or vid_count else "none"
+        media_preview = {
+            "head_sha": head_sha, "mode": mode, "images": img_count, "videos": vid_count, "audio": aud_count,
+            "path": target_media.removeprefix(base_prefix + "environment/assets/") if sheet_b64 and target_media else None,
+        }
+
+
     return {
         "number": pr_number,
         "title": pr.get("title") or "",
@@ -1078,6 +1132,7 @@ def collect_pr_bundle(repo: str, pr_number: int, env: dict[str, str], include_me
         "touched_tasks": touched_tasks,
         "file_texts": file_texts,
         "media_notes": media_notes,
+        "media_preview": media_preview,
         "sheet_b64": sheet_b64,
         "same_domain_v01": same_domain_summary(task_id) if task_id else "",
         "same_domain_recent": same_domain_v02_and_open_prs(repo, task_id, pr_number, env) if task_id else "",
@@ -1437,7 +1492,7 @@ def render_fix_prescreen_comment(bundle: dict, verdict: dict) -> tuple[str, bool
     summary = str(verdict.get("summary") or "").strip()
     rationale = str(verdict.get("rationale") or "").strip()
     should_close = decision == "CLOSE_LOW_VALUE" and conf == "high" and bool(codes)
-    lines = [PRESCREEN_MARKER]
+    lines = [PRESCREEN_MARKER, *_preview_header(bundle, diff_only=True)]
     if should_close:
         lines.extend([
             f"Hi @{bundle.get('author') or 'contributor'}, thank you for checking this task!",
@@ -1621,6 +1676,7 @@ def main() -> int:
                 "human": format_human_verdict(bundle["human_reviews"]),
                 "human_raw": bundle["human_reviews"],
                 "blind_preview": blind_out[:400],
+                "media_preview": bundle.get("media_preview"),
                 "ai": verdict,
                 "applied_bounce": bounced,
             }

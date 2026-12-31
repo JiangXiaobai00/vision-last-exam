@@ -195,6 +195,95 @@ class AiPrescreenTests(unittest.TestCase):
             out = ap.run_blind_probe(bundle, "k", "https://example.invalid/v1", "gpt-4o-mini", {})
             self.assertIn("skipped due to model error", out)
 
+    def _preview_bundle(self, names, *, enabled=True, raw=b"sample"):
+        prefix = "tasks/med-demo-001/environment/assets/"
+        files = [{"filename": prefix + name} for name in names]
+        files.append({"filename": prefix + "removed.png", "status": "removed"})
+
+        def api(endpoint, env, **kwargs):
+            if endpoint.endswith("/pulls/42"):
+                return {"number": 42, "head": {"sha": "a" * 40}}
+            if "/files?" in endpoint:
+                return files
+            if "/reviews?" in endpoint:
+                return []
+            if "/contents/" + prefix in endpoint:
+                return {"download_url": "https://example.invalid/sample", "size": 6}
+            raise AssertionError(endpoint)
+
+        with (
+            patch.object(ap, "gh_api_json", side_effect=api),
+            patch.object(ap, "same_domain_v02_and_open_prs", return_value=""),
+            patch.object(ap, "fetch_github_raw_bytes", return_value=raw) as download,
+        ):
+            bundle = ap.collect_pr_bundle("o/r", 42, {}, include_media=enabled)
+        self.assertLessEqual(download.call_count, 1)
+        return bundle
+
+    def test_preview_counts_only_files_attached_to_the_review(self):
+        names = [f"set/{n:02d}.jpg" for n in range(22)] + ["notes.csv"]
+        with patch.object(ap.shutil, "which", return_value=None):
+            bundle = self._preview_bundle(names)
+        with patch.object(ap, "call_openai_chat", return_value={"content": "{}", "usage": {}}) as call:
+            ap.run_five_pillar_review(bundle, "", "", "", "", "demo", {})
+        parts = call.call_args.args[3][-1]["content"]
+        self.assertEqual([p["type"] for p in parts], ["text", "image_url"])
+        self.assertEqual(bundle["media_preview"]["path"], "set/00.jpg")
+        for verdict in ({}, {"recommendation": "BOUNCE_FOR_FIX", "actionable_fixes": [{"issue": "test"}]}):
+            body, bounced = ap.render_prescreen_comment(bundle, verdict)
+            self.assertIn(f"<!-- vle-ai-preview-v1:{'a' * 40} image 22 -->", body)
+            self.assertIn("1/22 (4.5%)", body)
+            self.assertIn("set/00.jpg", body)
+            self.assertEqual(bounced, bool(verdict))
+            if bounced:
+                self.assertIn(f"{ap.BOUNCE_MARKER_PREFIX}{'a' * 40} -->", body)
+
+    def test_preview_does_not_count_failed_disabled_or_external_assets(self):
+        for names, enabled, mode, text in (
+            (["a.jpg", "b.png"], True, "unavailable", "0/2"),
+            (["a.jpg"], False, "disabled", "0/1"),
+            (["track.wav"], True, "none", "0/1"),
+            (["notes.csv"], True, "none", "No listed Git media"),
+        ):
+            with self.subTest(mode=mode, names=names):
+                bundle = self._preview_bundle(names, enabled=enabled, raw=None)
+                body, _ = ap.render_prescreen_comment(bundle, {})
+                self.assertIn(text, body)
+                self.assertIn("External assets excluded", body)
+                self.assertNotIn("0/0", body)
+                self.assertIsNone(bundle["sheet_b64"])
+                self.assertEqual(bundle["media_preview"]["mode"], mode)
+                self.assertIsNone(bundle["media_preview"]["path"])
+
+    def test_video_contact_sheet_is_one_file_not_nine(self):
+        def sheet(ffmpeg, src, duration, output):
+            output.write_bytes(b"sheet")
+            return True
+
+        with (
+            patch.object(ap.shutil, "which", return_value="ffmpeg"),
+            patch.object(ap.pm, "ffprobe_info", return_value={}),
+            patch.object(ap.pm, "motion_score", return_value=None),
+            patch.object(ap.pm, "build_contact_sheet", side_effect=sheet),
+        ):
+            bundle = self._preview_bundle(["a.png", "clip.mp4", "sound.wav", "b.mp4"])
+        body, _ = ap.render_prescreen_comment(bundle, {})
+        self.assertIn("1/4 (25.0%)", body)
+        self.assertIn("video contact sheet", body)
+        self.assertIn("clip.mp4", body)
+        self.assertIn("1 image(s), 2 video(s), 1 audio file(s)", body)
+
+    def test_preview_quotes_asset_path_and_marks_diff_only_fixes(self):
+        with patch.object(ap.shutil, "which", return_value=None):
+            bundle = self._preview_bundle(["folder/a`\n@someone|x.jpg"])
+        body, _ = ap.render_prescreen_comment(bundle, {})
+        self.assertNotIn("@someone", body)
+        self.assertIn("folder/a%60%0A%40someone%7Cx.jpg", body)
+        fix, _ = ap.render_fix_prescreen_comment(bundle, {"fix_decision": "HOLD_FOR_V02"})
+        self.assertIn(f"<!-- vle-ai-preview-v1:{'a' * 40} diff 0 -->", fix)
+        self.assertIn("Diff only", fix)
+        self.assertNotIn("1/1", fix)
+
     def test_contact_sheets_of_same_named_videos_do_not_overwrite(self):
         videos = ("clip.mp4", "clip.mov", "left/clip.mp4", "right/clip.mp4")
         names = {ap.pm.sheet_name("phys-demo-001", Path(v)) for v in videos}
