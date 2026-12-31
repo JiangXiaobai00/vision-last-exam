@@ -480,6 +480,23 @@ _NON_SCORE_UNIT = re.compile(
 )
 
 
+def _score_context(prefix: str, tail: str) -> bool:
+    # "The requirement for model accuracy is 75%" names the metric, but
+    # describes policy. Only consider the clause containing the number.
+    clause = re.split(r"[.!?;]\s+|\n", prefix)[-1]
+    if re.search(r"\b(?:threshold|minimum|target|requirement|required|cutoff|coverage|quota|goal|criterion)\b", clause, re.I):
+        return False
+    if _NON_SCORE_UNIT.match(tail):
+        return False
+    if _SCORE_PREFIX.search(prefix):
+        return True
+    # Allow a count leading the clause, e.g. "18/20 (90%) on independent items".
+    return (not clause.strip() or clause.rstrip().endswith(":")) and bool(re.match(
+        r"^\s*(?:\(\d+(?:\.\d+)?\s*%\)\s*)?(?:correct\b|on independent (?:items|images|samples)\b)",
+        tail, re.I,
+    ))
+
+
 def _reported_fraction(text: str) -> tuple[int, int] | None:
     """An ambiguous rationale should go to a reviewer, not auto-close."""
     text = text.replace("**", "").replace("`", "")
@@ -489,13 +506,7 @@ def _reported_fraction(text: str) -> tuple[int, int] | None:
     match = matches[0]
     num, den = map(int, match.groups())
     prefix, tail = text[:match.start()], text[match.end():]
-    if den < 2 or num > den or _NON_SCORE_UNIT.match(tail):
-        return None
-    # The rubric also allows "18/20 (90%) on independent items".
-    if not _SCORE_PREFIX.search(prefix) and not re.match(
-        r"^\s*(?:\(\d+(?:\.\d+)?\s*%\)\s*)?(?:correct\b|on independent (?:items|images|samples)\b)",
-        tail, re.I,
-    ):
+    if den < 2 or num > den or not _score_context(prefix, tail):
         return None
     # An adjacent parenthesized percentage can round the count, not contradict it.
     pct = re.match(r"^\s*\((\d{1,3}(?:\.\d+)?)\s*%\)", tail)
@@ -517,8 +528,7 @@ def _has_saturated_accuracy_evidence(text: str) -> bool:
         return False
     match = percentages[0]
     return (
-        bool(_SCORE_PREFIX.search(text[:match.start()]))
-        and not _NON_SCORE_UNIT.match(text[match.end():])
+        _score_context(text[:match.start()], text[match.end():])
         and 75 <= float(match[1]) <= 100
     )
 
