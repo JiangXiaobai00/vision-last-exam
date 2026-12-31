@@ -18,6 +18,7 @@ import struct
 import subprocess
 import sys
 import tomllib
+import unicodedata
 import zlib
 from pathlib import Path
 
@@ -594,8 +595,37 @@ def check_range(
         errors.append(f"[{sec_name}].{key}={val!r} out of allowed range [{lo}, {hi}]")
 
 
+def instruction_bigrams(text: str) -> set[str]:
+    """Keep word pairs for spaced scripts and character pairs for unsegmented text."""
+    tokens = []
+    word = []
+    for char in unicodedata.normalize("NFKC", text).casefold():
+        if unicodedata.category(char).startswith("M"):
+            if word:
+                word.append(char)
+            continue
+        # Python's Unicode word regex treats an entire Chinese sentence as
+        # one word. Use individual ideographs and kana without a dictionary.
+        if char.isalnum() and not unicodedata.name(char, "").startswith((
+            "CJK UNIFIED IDEOGRAPH-", "CJK COMPATIBILITY IDEOGRAPH-",
+            "HIRAGANA LETTER ", "KATAKANA LETTER ", "HANGUL SYLLABLE ",
+        )):
+            word.append(char)
+            continue
+        if word:
+            tokens.append("".join(word))
+            word = []
+        if char.isalnum():
+            tokens.append(char)
+    if word:
+        tokens.append("".join(word))
+    if len(tokens) < 4:
+        return set()
+    return {f"{a}_{b}" for a, b in zip(tokens, tokens[1:])}
+
+
 def build_corpus_index() -> tuple[dict[tuple[str, str], list[str]], dict[str, set[str]]]:
-    """Index (source_platform, source_id) and instruction word-bigrams across tasks."""
+    """Index (source_platform, source_id) and instruction bigrams across tasks."""
     source_idx: dict[tuple[str, str], list[str]] = {}
     bigram_idx: dict[str, set[str]] = {}
     for p in sorted((REPO_ROOT / "tasks").glob("*/task.toml")):
@@ -611,9 +641,9 @@ def build_corpus_index() -> tuple[dict[tuple[str, str], list[str]], dict[str, se
             pass
         ip = p.parent / "instruction.md"
         if ip.is_file():
-            toks = re.findall(r"[a-z0-9]+", ip.read_text(encoding="utf-8", errors="ignore").lower())
-            if len(toks) >= 4:
-                bigram_idx[tid] = {f"{toks[i]}_{toks[i+1]}" for i in range(len(toks) - 1)}
+            bigrams = instruction_bigrams(ip.read_text(encoding="utf-8", errors="ignore"))
+            if bigrams:
+                bigram_idx[tid] = bigrams
     return source_idx, bigram_idx
 
 
@@ -636,9 +666,8 @@ def check_similarity_warnings(
 
     ip = task_dir / "instruction.md"
     if ip.is_file():
-        toks = re.findall(r"[a-z0-9]+", ip.read_text(encoding="utf-8", errors="ignore").lower())
-        if len(toks) >= 4:
-            cur_bg = {f"{toks[i]}_{toks[i+1]}" for i in range(len(toks) - 1)}
+        cur_bg = instruction_bigrams(ip.read_text(encoding="utf-8", errors="ignore"))
+        if cur_bg:
             best_sim, best_other = 0.0, ""
             for other_id, other_bg in bigram_idx.items():
                 if other_id == tid or not other_bg:

@@ -172,6 +172,77 @@ class ValidateTasksTests(unittest.TestCase):
         self.assertLessEqual(pm.AUDIO_SUFFIXES, vt.AUDIO_SUFFIXES)
         self.assertLessEqual(pm.IMAGE_SUFFIXES, vt.IMAGE_SUFFIXES)
 
+    def test_multilingual_similarity_warnings(self) -> None:
+        pairs = (
+            ("根据照片测量古桥最宽石拱的跨度。", "根据照片测量古桥最宽石拱的跨度！"),
+            ("画像から右側の柱にある亀裂の本数を数える", "画像から左側の柱にある亀裂の本数を数える"),
+            ("قارن بين الصورتين وحدد اتجاه دوران العجلة", "قارن بين الصورتين، وحدد اتجاه دوران العجلة."),
+            ("Измерьте длину тени на снимке", "ИЗМЕРЬТЕ ДЛИНУ ТЕНИ НА СНИМКЕ"),
+            ("Mesurez la longueur du côté opposé", "Mesurez la longueur du co\u0302te\u0301 oppose\u0301"),
+            ("Measure the length of this beam", "MEASURE the length of this beam."),
+        )
+        for original, submitted in pairs:
+            with self.subTest(text=original), tempfile.TemporaryDirectory() as td:
+                root = Path(td) / "tasks"
+                old = populate_valid_task(root, "phys-existing-001", source_id="original")
+                new = populate_valid_task(root)
+                (old / "instruction.md").write_text(original, encoding="utf-8")
+                (new / "instruction.md").write_text(submitted, encoding="utf-8")
+                with mock.patch.object(vt, "REPO_ROOT", root.parent):
+                    sources, index = vt.build_corpus_index()
+                warnings = []
+                vt.check_similarity_warnings(new, {}, sources, index, warnings)
+                self.assertEqual(len(warnings), 1, warnings)
+                self.assertIn("high text similarity", warnings[0])
+                self.assertIn(old.name, warnings[0])
+
+    def test_similarity_ignores_self_short_text_and_shared_filenames(self) -> None:
+        paths = " /workspace/input.png /workspace/answer.json"
+        pairs = (
+            ("甲乙丙", "甲乙丙"),
+            ("one two three", "one two three"),
+            ("判断长桥左右两侧石雕象的数量", "追踪机械装置内部齿轮的转动方向"),
+            ("画像に写る柱の亀裂を数える", "飛行機の速度を推定してください"),
+            ("احسب عدد النجوم في السماء", "ابحث عن اتجاه دوران العجلة"),
+            ("判断两块甲骨边缘的刻痕能否接合" + paths, "估计车站列车在隧道内行驶的速度" + paths),
+        )
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td) / "tasks"
+            old = populate_valid_task(root, "phys-existing-001")
+            new = populate_valid_task(root)
+            for original, submitted in pairs:
+                with self.subTest(text=original):
+                    (old / "instruction.md").write_text(original, encoding="utf-8")
+                    (new / "instruction.md").write_text(submitted, encoding="utf-8")
+                    with mock.patch.object(vt, "REPO_ROOT", root.parent):
+                        _, index = vt.build_corpus_index()
+                    warnings = []
+                    vt.check_similarity_warnings(new, {}, {}, index, warnings)
+                    self.assertEqual(warnings, [])
+
+    def test_multilingual_similarity_remains_advisory(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td) / "tasks"
+            old = populate_valid_task(root, "phys-existing-001", source_id="original")
+            new = populate_valid_task(root)
+            for task in (old, new):
+                (task / "instruction.md").write_text(
+                    "根据照片数出桥面两端不同方向的车道数量，将结果按从左到右的顺序写入 /workspace/answer.json。",
+                    encoding="utf-8",
+                )
+            with mock.patch.object(vt, "REPO_ROOT", root.parent):
+                sources, index = vt.build_corpus_index()
+            errors, warnings = vt.validate_task(new, {}, sources, index, check_media=False)
+            self.assertEqual(errors, [])
+            self.assertEqual(len(warnings), 1, warnings)
+            self.assertIn("high text similarity", warnings[0])
+
+    def test_similarity_preserves_ascii_word_bigrams_and_combining_marks(self) -> None:
+        self.assertEqual(vt.instruction_bigrams("Take A_2.5 reading!"),
+                         {"take_a", "a_2", "2_5", "5_reading"})
+        self.assertEqual(vt.instruction_bigrams("数值Ａ７对应图像"), vt.instruction_bigrams("数值a7对应图像"))
+        self.assertEqual(vt.instruction_bigrams("यह एक छोटी रेखा"), {"यह_एक", "एक_छोटी", "छोटी_रेखा"})
+
     def test_duplicate_source_emits_warning_not_error(self) -> None:
         with tempfile.TemporaryDirectory() as td:
             t = populate_valid_task(Path(td), source_id="BV1WS4y1N7bH")
