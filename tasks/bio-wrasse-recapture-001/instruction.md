@@ -1,0 +1,5 @@
+Two photographic surveys of wild corkwing wrasse have to be linked after six years of growth. The 16 encounters in a01.png through a16.png are from the first survey and b01.png through b16.png from the second. Each fish occurs at most once within a survey. Exactly one individual appears in both surveys. Recover that link using only the photographs.
+
+Each file in /workspace shows the left side of a head on the left and the right side on the right. Compare corresponding sides. The two flanks of a fish need not be mirror images. The photographs are not to scale. All individuals are of the same reproductive type. Size, colour, pose, glare and even the visibility of particular marks can change between encounters.
+
+Write /workspace/answer.json as a UTF-8 JSON object of at most 65536 bytes with the single key "link". Use a two-element list [a number, b number] of integers from 1 to 16. Only the correct pair in survey order earns 1. Duplicate keys, extra keys or invalid submissions score zero.

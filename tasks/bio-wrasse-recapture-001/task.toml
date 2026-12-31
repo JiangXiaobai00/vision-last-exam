@@ -1,0 +1,33 @@
+schema_version = "1.4"
+artifacts = [{source="/workspace/answer.json", destination="answer.json"}]
+[task]
+name = "vle/bio-wrasse-recapture-001"
+version = "1.0.0"
+description = "Relink two long-gap corkwing wrasse surveys by bilateral markings"
+keywords = ["vle", "bio", "D03", "wild fish recapture"]
+[metadata]
+benchmark = "Vision's Last Exam (VLE)"
+domain = "D03 Life Sciences & Agri-Food"
+capability = "III. Super-Decoding"
+modality = "multi_image"
+source_platform = "Zenodo"
+source_id = "Melops 2018 and 2024, DOI 10.5281/zenodo.17404087"
+source_license = "CC-BY-4.0"
+face_policy = "strict_zero_face"
+audio_removed = true
+image_count = 32
+image_resolution = "760x320"
+reward_rule = "Use a two-element list [a number, b number] of integers from 1 to 16. Only the correct pair in survey order earns 1."
+[agent]
+timeout_sec = 7200
+[environment]
+build_timeout_sec = 600
+cpus = 4
+memory_mb = 8192
+storage_mb = 10240
+workdir = "/workspace"
+network_mode = "public"
+[verifier]
+timeout_sec = 120
+environment_mode = "shared"
+user = "root"
