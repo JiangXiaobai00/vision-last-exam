@@ -1,0 +1,3 @@
+Set WIS to the directory of the three Dataset 4 ORSObject files from the cited study. All ten selected backscattered-electron images and all ten U-Net maps are used. Reproduce the seven class intersection-over-union scores to identify the texture codes against Table 1. Inspect the bright intergrown forms in each field, comparing them with well preserved pseudomorphs on the other maps. Trace where those forms are labelled as aggregates of small magnetite subgrains instead. Sum that missed area over each possible pair. The manual masks determine the ranking. No output from the model candidate was used to construct the task. The solution replays the optimal audit pair.
+
+https://doi.org/10.1029/2025GC012882

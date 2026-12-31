@@ -1,0 +1,33 @@
+schema_version = "1.4"
+artifacts = [{source="/workspace/answer.json", destination="answer.json"}]
+[task]
+name = "vle/geo-magnetite-triage-001"
+version = "1.0.0"
+description = "Prioritize two microscopy fields for auditing lost pseudomorphic magnetite"
+keywords = ["vle", "geo", "D05", "meteorite mineralogy"]
+[metadata]
+benchmark = "Vision's Last Exam (VLE)"
+domain = "D05 Civil & Earth Sciences"
+capability = "III. Super-Decoding"
+modality = "multi_image"
+source_platform = "Zenodo"
+source_id = "WIS 91600, supplemental dataset 4. DOI 10.5281/zenodo.19472886"
+source_license = "CC-BY-4.0"
+face_policy = "strict_zero_face"
+audio_removed = true
+image_count = 20
+image_resolution = "1024x1024"
+reward_rule = "Give the two distinct field numbers in a list of integers from 1 through 10, in either order. Only the pair capturing the largest area of this specific error according to the original manual maps earns 1."
+[agent]
+timeout_sec = 7200
+[environment]
+build_timeout_sec = 600
+cpus = 4
+memory_mb = 8192
+storage_mb = 10240
+workdir = "/workspace"
+network_mode = "public"
+[verifier]
+timeout_sec = 120
+environment_mode = "shared"
+user = "root"
