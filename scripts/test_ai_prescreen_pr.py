@@ -644,6 +644,40 @@ class AiPrescreenTests(unittest.TestCase):
             bundle["media_notes"],
         )
 
+    def bind_score(self, verdict, correct, total, text=None):
+        item = verdict["actionable_fixes"][0]
+        item["observation"] = {"source": "PR description", "run": "Astra 1", "correct": correct, "total": total}
+        if text is None:
+            text = f"Astra 1 scored the following. Per-item accuracy: {correct}/{total}."
+        ap._bind_observations(verdict, {"body": text})
+
+    def test_score_must_match_real_input_and_cannot_be_hypothetical(self):
+        fix = {"code": "saturated_static_classification_wrapper", "location": "PR description",
+               "issue": "Per-item accuracy: 11/12."}
+        verdict = {"recommendation": "BOUNCE_FOR_FIX", "provisional_tier": "Reject", "confidence": "high",
+                   "actionable_fixes": [fix]}
+        self.assertFalse(ap.should_auto_close_reject(verdict))
+        self.bind_score(verdict, 11, 12)
+        self.assertTrue(ap.should_auto_close_reject(verdict))
+        for text in [
+            "If model accuracy is 80%, a ten-item bundle can still fail.",
+            "Per-item accuracy: 11/12. Correction: measured accuracy was 50%.",
+            "If Astra 1 scored 11/12, the score would qualify.",
+            "Astra 1 scored 11/12. Measured accuracy was 50%.",
+            "Astra 1 scored 11/12.\nAstra 2 scored 5/12.",
+            "Astra 1 scored 6/12.", "Other run scored 11/12.", "",
+        ]:
+            with self.subTest(text=text):
+                self.bind_score(verdict, 11, 12, text)
+                self.assertFalse(ap.should_auto_close_reject(verdict))
+                self.bind_score(verdict, 11, 12)
+                fix["issue"] = text
+                self.assertFalse(ap.should_auto_close_reject(verdict))
+                fix["issue"] = "Per-item accuracy: 11/12."
+        fix["observation"] = None
+        ap._bind_observations(verdict, {})
+        self.assertNotIn("_matched_counts", fix)
+
     def test_tabular_ml_and_saturated_static_codes_enforce_threshold_for_auto_close(self):
         verdict_ml = {
             "recommendation": "BOUNCE_FOR_FIX",
@@ -665,6 +699,7 @@ class AiPrescreenTests(unittest.TestCase):
                 {"code": "saturated_static_classification_wrapper", "rule_ref": "TASK_DESIGN.md §2.1 #2", "location": "PR description", "issue": "Frontier accuracy already reaches 13/15 (86.7%) on independent still images.", "how_to_fix": "Redesign."}
             ],
         }
+        self.bind_score(verdict_high, 13, 15)
         self.assertTrue(ap.should_auto_close_reject(verdict_high))
         self.assertEqual(ap.select_ai_tier_label(verdict_high), "ai:reject")
 
@@ -676,6 +711,7 @@ class AiPrescreenTests(unittest.TestCase):
                 {"code": "saturated_static_classification_wrapper", "rule_ref": "TASK_DESIGN.md §2.1 #2", "location": "PR description", "issue": "Frontier accuracy is 6/12 (50%) on independent still images.", "how_to_fix": "Review."}
             ],
         }
+        self.bind_score(verdict_low, 6, 12)
         self.assertFalse(ap.should_auto_close_reject(verdict_low))
         self.assertEqual(ap.select_ai_tier_label(verdict_low), "ai:needs-fix")
 
@@ -705,7 +741,7 @@ class AiPrescreenTests(unittest.TestCase):
             (static, "Per-item accuracy: 749/1000 (75% rounded).", False),
             (static, "The 2025/2026 cohort has 95% coverage.", False),
             (static, "Per-item accuracy: 9/12 on independent images.", True),
-            (static, "Frontier accuracy is 75% on independent images.", True),
+            (static, "Frontier accuracy is 75% on independent images.", False),
             (static, "Frontier accuracy is 74.99% on independent images.", False),
             (stacking, "Independent items, reward=0. Correct on 9/30. Documented 29/30 sources.", False),
             (stacking, "Independent items, reward=0. Sources available for 29/30.", False),
@@ -723,6 +759,9 @@ class AiPrescreenTests(unittest.TestCase):
                     "confidence": "high",
                     "actionable_fixes": [{"code": code, "issue": issue, "location": "PR description"}],
                 }
+                counts = re.search(r"(\d+)/(\d+)", issue)
+                if counts:
+                    self.bind_score(verdict, int(counts[1]), int(counts[2]))
                 self.assertEqual(ap.should_auto_close_reject(verdict), close)
                 self.assertEqual(ap.select_ai_tier_label(verdict), "ai:reject" if close else "ai:needs-fix")
 
@@ -751,6 +790,8 @@ class AiPrescreenTests(unittest.TestCase):
             "Exact 90% boundary: 18/20 (90.0%) on independent items with reward = 0.",
         ):
             v = _verdict(ok_issue)
+            counts = re.search(r"(\d+)/(\d+)", ok_issue)
+            self.bind_score(v, int(counts[1]), int(counts[2]))
             self.assertTrue(ap.should_auto_close_reject(v), ok_issue)
             self.assertEqual(ap.select_ai_tier_label(v), "ai:reject", ok_issue)
 
@@ -769,6 +810,9 @@ class AiPrescreenTests(unittest.TestCase):
             "199/200 across 200 independent items.",
         ):
             v = _verdict(blocked_issue)
+            counts = re.search(r"(\d+)/(\d+)", blocked_issue)
+            if counts:
+                self.bind_score(v, int(counts[1]), int(counts[2]))
             self.assertFalse(ap.should_auto_close_reject(v), blocked_issue)
             self.assertEqual(ap.select_ai_tier_label(v), "ai:needs-fix", blocked_issue)
 

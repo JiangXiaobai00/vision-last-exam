@@ -497,40 +497,62 @@ def _score_context(prefix: str, tail: str) -> bool:
     ))
 
 
+_UNCERTAIN_SCORE = re.compile(
+    r"\b(?:if|would|could|might|assuming|hypothetical(?:ly)?|example|suppose|supposing|"
+    r"estimated?|predicted?|not|correction|corrected|actually|instead|retracted|revised)\b", re.I,
+)
+
+
 def _reported_fraction(text: str) -> tuple[int, int] | None:
     """An ambiguous rationale should go to a reviewer, not auto-close."""
     text = text.replace("**", "").replace("`", "")
     matches = list(_SCORE_FRACTION.finditer(text))
-    if len(matches) != 1:
+    if len(matches) != 1 or _UNCERTAIN_SCORE.search(text):
         return None
     match = matches[0]
     num, den = map(int, match.groups())
     prefix, tail = text[:match.start()], text[match.end():]
     if den < 2 or num > den or not _score_context(prefix, tail):
         return None
-    # An adjacent parenthesized percentage can round the count, not contradict it.
-    pct = re.match(r"^\s*\((\d{1,3}(?:\.\d+)?)\s*%\)", tail)
-    if pct:
+    # Any reported percentage must round to the same measured count.
+    for pct in _SCORE_PERCENT.finditer(text):
         scale = 10 ** min(6, len(pct[1].partition(".")[2]))
         if abs(100 * num / den - float(pct[1])) > 0.5 / scale:
             return None
     return num, den
 
 
-def _has_saturated_accuracy_evidence(text: str) -> bool:
-    """Prefer exact counts over rounded percentages and policy thresholds."""
-    text = text.replace("**", "").replace("`", "")
-    if _SCORE_FRACTION.search(text):
-        counts = _reported_fraction(text)
-        return counts is not None and 4 * counts[0] >= 3 * counts[1]
-    percentages = list(_SCORE_PERCENT.finditer(text))
-    if len(percentages) != 1:
-        return False
-    match = percentages[0]
-    return (
-        _score_context(text[:match.start()], text[match.end():])
-        and 75 <= float(match[1]) <= 100
-    )
+def _bind_observations(verdict: dict, bundle: dict) -> None:
+    """Bind each proposed count to a named run in the actual submitted text."""
+    for fix in verdict.get("actionable_fixes") or []:
+        if not isinstance(fix, dict):
+            continue
+        # Never trust a private marker supplied in the model response.
+        fix.pop("_matched_counts", None)
+        item = fix.get("observation")
+        if not isinstance(item, dict):
+            continue
+        source, run = item.get("source"), item.get("run")
+        correct, total = item.get("correct"), item.get("total")
+        if (not isinstance(source, str) or not isinstance(run, str) or not run.strip()
+                or type(correct) is not int or type(total) is not int or not 0 <= correct <= total):
+            continue
+        if source == "PR description":
+            text = bundle.get("source_body") or bundle.get("body", "")
+        elif "/authoring/" in source:
+            text = bundle.get("file_texts", {}).get(source, "")
+        else:
+            continue
+        # A named run and one clearly reported fraction must agree with
+        # the rationale. Multiple counts or corrections require review.
+        scores = [line for line in text.splitlines() if _SCORE_FRACTION.search(line)
+                  and (run in line or _SCORE_PREFIX.search(line.split(_SCORE_FRACTION.search(line)[0])[0]))]
+        if (len(scores) == 1 and run in scores[0]
+                and not re.search(r"\b(?:correction|retracted|corrected|revised)\b", text, re.I)
+                and not any(_SCORE_PERCENT.search(line) and "accuracy" in line.lower()
+                            for line in text.splitlines() if line != scores[0])
+                and _reported_fraction(scores[0]) == (correct, total)):
+            fix["_matched_counts"] = [correct, total]
 
 
 _COUPLED_PROCESS_RE = re.compile(
@@ -573,10 +595,14 @@ def _has_grounded_substantive_fix(fixes: list[dict]) -> bool:
         loc = raw_loc.strip()
         if code not in SUBSTANTIVE_REJECT_CODES or not issue or not loc:
             continue
-        if code == "saturated_static_classification_wrapper" and not _has_saturated_accuracy_evidence(issue):
-            continue
-        if code == "near_saturated_independent_stacking" and not _has_near_saturated_stacking_evidence(issue):
-            continue
+        if code in {"saturated_static_classification_wrapper", "near_saturated_independent_stacking"}:
+            counts = _reported_fraction(issue)
+            if counts is None or list(counts) != fx.get("_matched_counts"):
+                continue
+            if code == "saturated_static_classification_wrapper" and 4 * counts[0] < 3 * counts[1]:
+                continue
+            if code == "near_saturated_independent_stacking" and not _has_near_saturated_stacking_evidence(issue):
+                continue
         return True
     return False
 
@@ -1399,6 +1425,7 @@ def run_five_pillar_review(
     )
     parsed = json.loads(res["content"])
     parsed["_usage"] = res["usage"]
+    _bind_observations(parsed, bundle)
     return parsed
 
 
