@@ -4,10 +4,14 @@ def grade(answer, gold):
     score = {}
     for s, ref in gold.items():
         a = answer[s]
-        if type(a) is not list or len(a) != len(ref) or any(type(v) is not int for v in a):
+        if type(a) is not list or len(a) != len(ref):
             return {}
         for j, (u, v) in enumerate(zip(a, ref), 1):
-            score[f"{s}_{j}"] = (u == v)
+            if type(u) is not list or not u or any(type(n) is not int for n in u):
+                return {}
+            if len(set(u)) != len(u):
+                return {}
+            score[f"{s}_{j}"] = sorted(u) == v
     return score
 
 

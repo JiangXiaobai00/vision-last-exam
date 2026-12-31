@@ -2,8 +2,8 @@ schema_version = "1.4"
 artifacts = [{source="/workspace/answer.json", destination="answer.json"}]
 [task]
 name = "vle/comm-papyrus-numeral-audit-001"
-version = "1.0.0"
-description = "Reconcile a hieratic numeral inventory between two papyrus panels"
+version = "3.0.0"
+description = "Determine which values survive a damaged hieratic catalogue merge"
 keywords = ["vle", "comm", "D11"]
 [metadata]
 benchmark = "Vision's Last Exam (VLE)"
@@ -17,7 +17,7 @@ face_policy = "strict_zero_face"
 audio_removed = true
 image_count = 2
 image_resolution = "10839x6635"
-reward_rule = "Exact signed inventory difference across the two panels."
+reward_rule = "Exact sets of readings over all compatible merges, with order within a set ignored."
 [agent]
 timeout_sec = 7200
 [environment]

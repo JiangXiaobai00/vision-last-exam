@@ -1,8 +1,29 @@
-Reconstruct the change in a catalogue of hieratic accounting marks between two papyrus panels. The unit is one written numeral sign or group indicated by a box, not the modern decimal digits in its value. Infer a common reading for variant forms from the ink, adjacent entries and the keyed boxes. Count only the query boxes, not the keyed examples or other writing on the papyrus. A box may pick up portions of a neighbouring sign. Read the intended complete group that spans the box.
+A damaged catalogue export links hieratic numerals on two papyrus photographs to a single recording log. Recover what can actually be determined at the lost positions. This is a simulated loss of metadata on real handwriting.
 
-Use /workspace/1.jpg and 2.jpg. Each box gives panel number, left x, top y, right x and bottom y, with pixel coordinates from upper left. The last field in the key is the numerical reading. All queried readings are represented in the key.
+Use /workspace/1.jpg and /workspace/2.jpg. Each box is panel, left, top, right, bottom in pixels from the top left, right and bottom exclusive. The key adds the reading of one example per value. A query targets the written group spanning its box. Neighbouring ink can intrude. Compare the handwriting, including variant forms. The key examples are outside the log.
 
-For each of the 33 readings, in the order printed in the key, return the number of query occurrences on panel 2 minus that on panel 1. Write /workspace/answer.json as one object with key "balance" and a list of 33 signed JSON integers. The whole change vector must match.
+Four stations each indexed one half of one panel. A query is on the left if x0 + x1 is less than that panel's width (10839 for panel 1, 8035 for panel 2), otherwise on the right. Each station visited its queries by increasing y0, then increasing x0, then printed query order. Each query produced exactly one reading.
+
+The four stations appended to the same log in any interleaving preserving each station's order. Consecutive records may come from the same station. All station IDs were lost. Every fourth reading, starting at record 4, was lost too. Each ? stands for exactly one value. All surviving numbers are reliable.
+
+First determine a single fixed reading for each query from the photographs. For each ? in log order, report every distinct value that can occupy that position in at least one complete interleaving consistent with the fixed readings and the surviving log. The possible values at different positions need not occur together. A doubtful interpretation of a glyph is not a separate interleaving.
+
+Write /workspace/answer.json as a JSON object with the single key "gaps". Its value is an array of 39 nonempty arrays of integers. Use one array per ? in order, even for a uniquely determined value. Inner order is immaterial. No duplicates within an array. All 39 sets must be correct. Use a regular UTF-8 file up to 65536 bytes, no symlinks, duplicate keys, booleans, decimals, exponents or nonfinite numbers.
+
+For diagnosis only, please also save the 157 readings in printed query order as a JSON array in /workspace/readings.json. Only answer.json is scored.
+
+Damaged log in append order
+
+10 10 4000 ? 6 10 300 ? 4000 500 100 ? 5 20 300 ?
+10 10 2000 ? 2 10 2 ? 5 7 6 ? 3000 10 70 ?
+200 10 5 ? 100 400 7 ? 10 5 4 ? 5 4 50 ?
+5 2000 5 ? 50 2 3 ? 3 600 200 ? 100 4 5 ?
+400 5 400 ? 5 4000 800 ? 10 10 50 ? 7 20 30 ?
+70 5 100 ? 10 5 10 ? 1000 70 200 ? 1000 10 600 ?
+10 600 200 ? 70 5 200 ? 300 5 40 ? 700 100 400 ?
+10 4 1000 ? 10 200 1000 ? 1 20 5 ? 60 1000 400 ?
+1 2 7 ? 1 200 50 ? 1 300 1 ? 20 3 50 ?
+1 1000 1 ? 1 600 100 ? 1 2000 8 ? 4
 
 Key (panel x0 y0 x1 y1 reading)
 
@@ -201,5 +222,3 @@ Queries (157 rows, panel x0 y0 x1 y1)
 1 3472 816 3935 1064
 
 Adapted from Unter et al., Crossing Boundaries. Scans © Museo Egizio. CC BY-NC-SA 4.0.
-
-Save a single regular UTF-8 JSON file (at most 65,536 bytes, no symbolic link). Use exactly the requested key and array length. Duplicate keys, extra fields, booleans, strings in place of integers, decimals, exponents and non-finite numbers are invalid. Only an exact answer earns 1. Anything else earns 0.
