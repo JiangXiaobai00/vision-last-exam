@@ -278,6 +278,34 @@ class QueueWorkflowTests(unittest.TestCase):
             with self.subTest(run=run):
                 self.assert_state(self.execute(runs=[ci(), dict(run, id=2, created_at="2026-12-25T02:00:00Z")]), None)
 
+    def test_late_old_review_does_not_displace_current_decision(self):
+        import sync_pr_queue as queue
+        from unittest.mock import patch
+
+        for current in ("APPROVED", "CHANGES_REQUESTED"):
+            for old in ("APPROVED", "CHANGES_REQUESTED", "DISMISSED"):
+                for late in (True, False):
+                    votes = [review(current, body="[Reject]"), review(old, sha=OLD_HEAD)]
+                    with self.subTest(current=current, old=old, late=late), patch.object(
+                        queue, "gh_api", return_value=votes if late else votes[::-1]
+                    ):
+                        result = queue.latest_human_review_state(
+                            REPO, 42, "author", HEAD, eligible_roster={"human"}
+                        )
+                        self.assertEqual(result[0], current)
+                        self.assertEqual(result[3], ["human"])
+                        self.assertEqual(result[4], [])
+                        self.assertEqual(result[5], ["human"] if current == "CHANGES_REQUESTED" else [])
+                        self.assertEqual(result[6], [])
+
+    def test_current_dismissal_still_clears_current_vote(self):
+        import sync_pr_queue as queue
+        from unittest.mock import patch
+
+        with patch.object(queue, "gh_api", return_value=[review(), review("DISMISSED")]):
+            result = queue.latest_human_review_state(REPO, 42, "author", HEAD, eligible_roster={"human"})
+        self.assertEqual(result[:2], (None, 0))
+
     def test_stale_completion_does_not_write_new_head(self):
         self.assertEqual(self.execute(event="workflow_run", sha=OLD_HEAD, runs=[ci(sha=OLD_HEAD)]), [])
 

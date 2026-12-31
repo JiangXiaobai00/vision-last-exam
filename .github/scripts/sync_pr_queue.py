@@ -922,12 +922,15 @@ def latest_human_review_state(
         elif low not in roster and assoc not in ELIGIBLE_ASSOCIATIONS:
             continue
         if state in {"APPROVED", "CHANGES_REQUESTED", "DISMISSED"}:
-            if state == "DISMISSED":
-                latest_by_user.pop(low, None)
-                stale_roster_by_user.pop(low, None)
-                prior_approved_by_user.pop(low, None)
-            elif r.get("commit_id") != head_sha:
-                latest_by_user.pop(low, None)
+            if r.get("commit_id") != head_sha:
+                # A late review (including a dismissal) of an older commit
+                # cannot invalidate the same reviewer's current-head decision.
+                if low in latest_by_user:
+                    continue
+                if state == "DISMISSED":
+                    stale_roster_by_user.pop(low, None)
+                    prior_approved_by_user.pop(low, None)
+                    continue
                 if low in roster:
                     stale_roster_by_user[low] = user
                 if state == "APPROVED":
@@ -935,6 +938,9 @@ def latest_human_review_state(
                 else:
                     prior_approved_by_user.pop(low, None)
             else:
+                if state == "DISMISSED":
+                    latest_by_user.pop(low, None)
+                    continue
                 rbody = str(r.get("body") or "")
                 is_reject = state == "CHANGES_REQUESTED" and is_explicit_reject_review_body(rbody)
                 is_borderline = state == "APPROVED" and is_borderline_review_body(rbody)
