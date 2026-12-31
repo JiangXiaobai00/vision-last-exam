@@ -1,0 +1,82 @@
+{
+  "model": "gpt-6.3-astra",
+  "effort": "xhigh",
+  "web_search": false,
+  "instruction_sha256": "94f1a665a896b29446186fefc005ae9d9308c099e8cced75801541df8f0192c8",
+  "docker_networks": [
+    "none"
+  ],
+  "exit": 0,
+  "harness": "Codex CLI with isolated Docker tools for Python and image inspection",
+  "images_sha256": {
+    "field_08.png": "66bc9126219d2973e55d9b568b1d5b9af8c880083ed9b02ce63757e3a293ef68",
+    "field_09.png": "2adba6e765e602e8cf76731661845b5660ec55e2a327e4bffc94d069abdad0a1",
+    "field_01.png": "97c662259e83f0ca158233b8021f92afda2428def9c6b7ecf1d59715b469e4c1",
+    "field_02.png": "4b8eeaf206270ff8e301a280f62baf4acb5dc068701eea144cbb803ff613bdae",
+    "field_03.png": "88e6f42a338bc89ff601b9b5141bbfcccbc82c4e5bf391fd558a94192c36567d",
+    "field_07.png": "cdb06e900f435c4ae5313ebdc7c941101914bdeb9efb37dc7cf41f0a2261587e",
+    "field_06.png": "95ee1cd5afa7f5499dd76f4dd7bc72d22e5d132cd982447033119cdcf7141771",
+    "field_04.png": "b613bc34dbe9be8647e4febf9065e63b77ce5e4e6828e2984f2ffec0b5745111",
+    "field_10.png": "92823bfe25eff1419adfa217d6a601a161fa297e3f62bd73f2de8adb4e0ac7cf",
+    "field_05.png": "a4a09142caea503c30c881f2a90ce605548849d0b6336dfc4dca5b3b29279c45"
+  },
+  "outcome": {
+    "reward": 0,
+    "correct": 19,
+    "total": 22,
+    "fields_correct": 7,
+    "classes": {
+      "A": [
+        9,
+        12
+      ],
+      "C": [
+        2,
+        2
+      ],
+      "F": [
+        6,
+        6
+      ],
+      "P": [
+        2,
+        2
+      ]
+    },
+    "errors": [
+      {
+        "field": "field_06",
+        "point": 2,
+        "xy": [
+          400,
+          478
+        ],
+        "gold": "A",
+        "answer": "P"
+      },
+      {
+        "field": "field_09",
+        "point": 1,
+        "xy": [
+          106,
+          755
+        ],
+        "gold": "A",
+        "answer": "C"
+      },
+      {
+        "field": "field_10",
+        "point": 3,
+        "xy": [
+          269,
+          619
+        ],
+        "gold": "A",
+        "answer": "C"
+      }
+    ],
+    "tool_calls": 48
+  },
+  "submission_note": "The submitted prompt adds one paragraph on file and JSON validity. These rules were already enforced in the blind run.",
+  "submitted_instruction_sha256": "25d5544e92c6375bd2f9a1cb6749fd0c37937aad28ccacec228e0e735bc29576"
+}

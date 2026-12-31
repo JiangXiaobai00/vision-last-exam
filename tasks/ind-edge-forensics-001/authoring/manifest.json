@@ -1,0 +1,182 @@
+{
+  "field_01": {
+    "source": "J",
+    "probes": [
+      [
+        605,
+        82,
+        "A"
+      ]
+    ],
+    "sha256": "97c662259e83f0ca158233b8021f92afda2428def9c6b7ecf1d59715b469e4c1",
+    "source_sha256": "db311ef5e91954d23a3d3d8c862a4b361342b379c253223cf19ed39f8acfad0d"
+  },
+  "field_02": {
+    "source": "F",
+    "probes": [
+      [
+        240,
+        680,
+        "A"
+      ],
+      [
+        462,
+        453,
+        "F"
+      ]
+    ],
+    "sha256": "4b8eeaf206270ff8e301a280f62baf4acb5dc068701eea144cbb803ff613bdae",
+    "source_sha256": "dd768b408622f88479668a0814fd4a2827c48159e4e6113676f31ba329399757"
+  },
+  "field_03": {
+    "source": "I",
+    "probes": [
+      [
+        328,
+        262,
+        "C"
+      ]
+    ],
+    "sha256": "88e6f42a338bc89ff601b9b5141bbfcccbc82c4e5bf391fd558a94192c36567d",
+    "source_sha256": "db311ef5e91954d23a3d3d8c862a4b361342b379c253223cf19ed39f8acfad0d"
+  },
+  "field_04": {
+    "source": "H",
+    "probes": [
+      [
+        721,
+        207,
+        "P"
+      ]
+    ],
+    "sha256": "b613bc34dbe9be8647e4febf9065e63b77ce5e4e6828e2984f2ffec0b5745111",
+    "source_sha256": "db311ef5e91954d23a3d3d8c862a4b361342b379c253223cf19ed39f8acfad0d"
+  },
+  "field_05": {
+    "source": "E",
+    "probes": [
+      [
+        121,
+        552,
+        "P"
+      ],
+      [
+        205,
+        347,
+        "F"
+      ],
+      [
+        62,
+        557,
+        "A"
+      ],
+      [
+        174,
+        522,
+        "C"
+      ]
+    ],
+    "sha256": "a4a09142caea503c30c881f2a90ce605548849d0b6336dfc4dca5b3b29279c45",
+    "source_sha256": "dd768b408622f88479668a0814fd4a2827c48159e4e6113676f31ba329399757"
+  },
+  "field_06": {
+    "source": "D",
+    "probes": [
+      [
+        259,
+        664,
+        "A"
+      ],
+      [
+        400,
+        478,
+        "A"
+      ],
+      [
+        486,
+        425,
+        "F"
+      ]
+    ],
+    "sha256": "95ee1cd5afa7f5499dd76f4dd7bc72d22e5d132cd982447033119cdcf7141771",
+    "source_sha256": "dd768b408622f88479668a0814fd4a2827c48159e4e6113676f31ba329399757"
+  },
+  "field_07": {
+    "source": "G",
+    "probes": [
+      [
+        374,
+        130,
+        "A"
+      ]
+    ],
+    "sha256": "cdb06e900f435c4ae5313ebdc7c941101914bdeb9efb37dc7cf41f0a2261587e",
+    "source_sha256": "db311ef5e91954d23a3d3d8c862a4b361342b379c253223cf19ed39f8acfad0d"
+  },
+  "field_08": {
+    "source": "C",
+    "probes": [
+      [
+        459,
+        181,
+        "A"
+      ],
+      [
+        516,
+        463,
+        "F"
+      ],
+      [
+        228,
+        706,
+        "A"
+      ]
+    ],
+    "sha256": "66bc9126219d2973e55d9b568b1d5b9af8c880083ed9b02ce63757e3a293ef68",
+    "source_sha256": "dd768b408622f88479668a0814fd4a2827c48159e4e6113676f31ba329399757"
+  },
+  "field_09": {
+    "source": "A",
+    "probes": [
+      [
+        106,
+        755,
+        "A"
+      ],
+      [
+        386,
+        416,
+        "A"
+      ],
+      [
+        370,
+        580,
+        "F"
+      ]
+    ],
+    "sha256": "2adba6e765e602e8cf76731661845b5660ec55e2a327e4bffc94d069abdad0a1",
+    "source_sha256": "dd768b408622f88479668a0814fd4a2827c48159e4e6113676f31ba329399757"
+  },
+  "field_10": {
+    "source": "B",
+    "probes": [
+      [
+        256,
+        416,
+        "A"
+      ],
+      [
+        295,
+        210,
+        "F"
+      ],
+      [
+        269,
+        619,
+        "A"
+      ]
+    ],
+    "sha256": "92823bfe25eff1419adfa217d6a601a161fa297e3f62bd73f2de8adb4e0ac7cf",
+    "source_sha256": "dd768b408622f88479668a0814fd4a2827c48159e4e6113676f31ba329399757"
+  }
+}

@@ -1,0 +1,33 @@
+schema_version = "1.4"
+artifacts = [{source="/workspace/answer.json", destination="answer.json"}]
+[task]
+name = "vle/ind-edge-forensics-001"
+version = "1.0.0"
+description = "Recover local failure diagnoses on titanium machining tool edges from scanning electron micrographs"
+keywords = ["vle", "ind", "D04", "machining"]
+[metadata]
+benchmark = "Vision's Last Exam (VLE)"
+domain = "D04 Industrial Engineering"
+capability = "III. Super-Decoding"
+modality = "multi_image"
+source_platform = "MDPI"
+source_id = "10.3390/lubricants13080363 Fig.8, 10.3390/ma15145027 Fig.4"
+source_license = "CC-BY-4.0"
+face_policy = "strict_zero_face"
+audio_removed = true
+image_count = 10
+image_resolution = "Native SEM figure crops, variable sizes"
+reward_rule = "Exact recovery of all indexed arrowhead labels, combining transferred deposits into one category"
+[agent]
+timeout_sec = 7200
+[environment]
+build_timeout_sec = 600
+cpus = 4
+memory_mb = 8192
+storage_mb = 10240
+workdir = "/workspace"
+network_mode = "public"
+[verifier]
+timeout_sec = 120
+environment_mode = "shared"
+user = "root"
