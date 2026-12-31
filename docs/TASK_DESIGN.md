@@ -81,6 +81,10 @@ Authors must state the closed inference chain in **3–4 sentences** in the PR d
 2. **Extraction & derivation:** Signal processing, geometric projection, physical constraint, or state-transition rule used to derive the answer;
 3. **Uniqueness & tolerance:** Basis for uniqueness, and for continuous quantities why the pass tolerance exceeds the minimum observation error imposed by resolution and frame rate.
 
+**How to check uniqueness.** Start with the quantity the grader checks. Two histories that imply the same answer are harmless. For a plausible alternative that would change the answer, identify an observation available to the solver that rules it out. If a crop, threshold or alignment determines the result, explain how to choose it without the key and check a reasonable variation. A reversal warrants investigation. It does not by itself prove ambiguity. Replaying a stored answer through the oracle checks the grader but supplies no evidence that the inputs distinguish the alternatives.
+
+**Worked example (illustrative).** A fixed 25 fps camera records a vehicle crossing two gates 125 frame intervals apart, with the same axle used for timing and only the crossings visible. The vehicle moves forward on a straight track, the surveyed distance is 100.0 ± 0.2 m and each crossing time is known to within half a frame. The average speed is 20 m/s, with bounds of 99.8 × 25 / 126 to 100.2 × 25 / 124 m/s (about 19.80–20.20), so even a further 0.03 m/s of reference uncertainty fits a ±0.25 m/s tolerance. At nominal values, both a constant 20 m/s and uniform acceleration from 15 to 25 m/s fit the two timings, so those timings alone cannot establish the instantaneous speed at either gate.
+
 ### 3.3 Valid Examples (Closed Inference Chain)
 
 - **Facial video heart-rate estimation (rPPG):** 60 fps subtle periodic RGB skin variations -> track cheek ROI, extract green-channel / chrominance sequence, bandpass filter (0.7–3.5 Hz) to suppress head motion, interpolate spectral peak -> dominant frequency uniquely yields heart rate with ~1 bpm error over a 9 s window, well within the ±3 bpm tolerance against chest-strap ground truth.
