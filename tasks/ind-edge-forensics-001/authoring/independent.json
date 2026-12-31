@@ -1,0 +1,329 @@
+{
+  "sites": {
+    "site_01": {
+      "field": "field_05",
+      "origin": [
+        1089,
+        2737
+      ],
+      "code": "A",
+      "next_MAE": 27.2998,
+      "transform": [
+        true,
+        true,
+        true
+      ]
+    },
+    "site_02": {
+      "field": "field_09",
+      "origin": [
+        910,
+        777
+      ],
+      "code": "A",
+      "next_MAE": 22.9185,
+      "transform": [
+        true,
+        true,
+        true
+      ]
+    },
+    "site_03": {
+      "field": "field_05",
+      "origin": [
+        1232,
+        2527
+      ],
+      "code": "F",
+      "next_MAE": 16.4631,
+      "transform": [
+        false,
+        true,
+        true
+      ]
+    },
+    "site_04": {
+      "field": "field_09",
+      "origin": [
+        1174,
+        602
+      ],
+      "code": "F",
+      "next_MAE": 28.3577,
+      "transform": [
+        false,
+        true,
+        true
+      ]
+    },
+    "site_05": {
+      "field": "field_03",
+      "origin": [
+        353,
+        1692
+      ],
+      "code": "C",
+      "next_MAE": 22.8049,
+      "transform": [
+        true,
+        true,
+        false
+      ]
+    },
+    "site_06": {
+      "field": "field_08",
+      "origin": [
+        1055,
+        1806
+      ],
+      "code": "A",
+      "next_MAE": 18.8667,
+      "transform": [
+        false,
+        false,
+        true
+      ]
+    },
+    "site_07": {
+      "field": "field_06",
+      "origin": [
+        2650,
+        1578
+      ],
+      "code": "A",
+      "next_MAE": 25.1509,
+      "transform": [
+        false,
+        true,
+        true
+      ]
+    },
+    "site_08": {
+      "field": "field_04",
+      "origin": [
+        2175,
+        524
+      ],
+      "code": "P",
+      "next_MAE": 15.7112,
+      "transform": [
+        false,
+        true,
+        false
+      ]
+    },
+    "site_09": {
+      "field": "field_02",
+      "origin": [
+        2612,
+        2860
+      ],
+      "code": "A",
+      "next_MAE": 13.8967,
+      "transform": [
+        false,
+        true,
+        true
+      ]
+    },
+    "site_10": {
+      "field": "field_10",
+      "origin": [
+        2736,
+        438
+      ],
+      "code": "A",
+      "next_MAE": 24.0713,
+      "transform": [
+        true,
+        true,
+        true
+      ]
+    },
+    "site_11": {
+      "field": "field_08",
+      "origin": [
+        1343,
+        1563
+      ],
+      "code": "F",
+      "next_MAE": 26.7275,
+      "transform": [
+        false,
+        true,
+        true
+      ]
+    },
+    "site_12": {
+      "field": "field_07",
+      "origin": [
+        819,
+        779
+      ],
+      "code": "A",
+      "next_MAE": 26.365,
+      "transform": [
+        false,
+        true,
+        true
+      ]
+    },
+    "site_13": {
+      "field": "field_02",
+      "origin": [
+        2834,
+        2633
+      ],
+      "code": "F",
+      "next_MAE": 9.2212,
+      "transform": [
+        true,
+        true,
+        true
+      ]
+    },
+    "site_14": {
+      "field": "field_01",
+      "origin": [
+        2058,
+        1598
+      ],
+      "code": "A",
+      "next_MAE": 34.751,
+      "transform": [
+        true,
+        true,
+        true
+      ]
+    },
+    "site_15": {
+      "field": "field_06",
+      "origin": [
+        2509,
+        1764
+      ],
+      "code": "A",
+      "next_MAE": 29.3267,
+      "transform": [
+        true,
+        true,
+        true
+      ]
+    },
+    "site_16": {
+      "field": "field_08",
+      "origin": [
+        1286,
+        1281
+      ],
+      "code": "A",
+      "next_MAE": 22.4741,
+      "transform": [
+        false,
+        true,
+        true
+      ]
+    },
+    "site_17": {
+      "field": "field_05",
+      "origin": [
+        1201,
+        2702
+      ],
+      "code": "C",
+      "next_MAE": 30.842,
+      "transform": [
+        false,
+        true,
+        true
+      ]
+    },
+    "site_18": {
+      "field": "field_10",
+      "origin": [
+        2775,
+        232
+      ],
+      "code": "F",
+      "next_MAE": 28.6682,
+      "transform": [
+        false,
+        true,
+        true
+      ]
+    },
+    "site_19": {
+      "field": "field_05",
+      "origin": [
+        1148,
+        2732
+      ],
+      "code": "P",
+      "next_MAE": 33.0635,
+      "transform": [
+        true,
+        true,
+        true
+      ]
+    },
+    "site_20": {
+      "field": "field_09",
+      "origin": [
+        1190,
+        438
+      ],
+      "code": "A",
+      "next_MAE": 26.4963,
+      "transform": [
+        true,
+        true,
+        true
+      ]
+    },
+    "site_21": {
+      "field": "field_06",
+      "origin": [
+        2736,
+        1525
+      ],
+      "code": "F",
+      "next_MAE": 26.3689,
+      "transform": [
+        false,
+        true,
+        true
+      ]
+    },
+    "site_22": {
+      "field": "field_10",
+      "origin": [
+        2749,
+        641
+      ],
+      "code": "A",
+      "next_MAE": 33.1721,
+      "transform": [
+        true,
+        true,
+        true
+      ]
+    }
+  },
+  "exact_pixels": 1799490,
+  "runnerup": 9.2212,
+  "radius_counts": {
+    "0": 43613,
+    "1": 4252,
+    "2": 2948,
+    "3": 1740,
+    "4": 3146,
+    "5": 3964,
+    "6": 2882,
+    "8": 5577,
+    "10": 4667,
+    "12": 4717,
+    "15": 2645,
+    "18": 1644,
+    "255": 21246
+  }
+}

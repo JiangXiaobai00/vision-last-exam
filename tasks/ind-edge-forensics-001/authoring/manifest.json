@@ -1,182 +1,222 @@
 {
-  "field_01": {
-    "source": "J",
-    "probes": [
-      [
-        605,
-        82,
-        "A"
-      ]
-    ],
-    "sha256": "97c662259e83f0ca158233b8021f92afda2428def9c6b7ecf1d59715b469e4c1",
-    "source_sha256": "db311ef5e91954d23a3d3d8c862a4b361342b379c253223cf19ed39f8acfad0d"
-  },
-  "field_02": {
-    "source": "F",
-    "probes": [
-      [
-        240,
-        680,
-        "A"
-      ],
-      [
-        462,
-        453,
-        "F"
-      ]
-    ],
-    "sha256": "4b8eeaf206270ff8e301a280f62baf4acb5dc068701eea144cbb803ff613bdae",
-    "source_sha256": "dd768b408622f88479668a0814fd4a2827c48159e4e6113676f31ba329399757"
-  },
-  "field_03": {
-    "source": "I",
-    "probes": [
-      [
-        328,
-        262,
-        "C"
-      ]
-    ],
-    "sha256": "88e6f42a338bc89ff601b9b5141bbfcccbc82c4e5bf391fd558a94192c36567d",
-    "source_sha256": "db311ef5e91954d23a3d3d8c862a4b361342b379c253223cf19ed39f8acfad0d"
-  },
-  "field_04": {
-    "source": "H",
-    "probes": [
-      [
-        721,
-        207,
-        "P"
-      ]
-    ],
-    "sha256": "b613bc34dbe9be8647e4febf9065e63b77ce5e4e6828e2984f2ffec0b5745111",
-    "source_sha256": "db311ef5e91954d23a3d3d8c862a4b361342b379c253223cf19ed39f8acfad0d"
-  },
-  "field_05": {
+  "site_01": {
     "source": "E",
-    "probes": [
-      [
-        121,
-        552,
-        "P"
-      ],
-      [
-        205,
-        347,
-        "F"
-      ],
-      [
-        62,
-        557,
-        "A"
-      ],
-      [
-        174,
-        522,
-        "C"
-      ]
+    "xy": [
+      1089,
+      2737
     ],
-    "sha256": "a4a09142caea503c30c881f2a90ce605548849d0b6336dfc4dca5b3b29279c45",
-    "source_sha256": "dd768b408622f88479668a0814fd4a2827c48159e4e6113676f31ba329399757"
+    "label": "BUL",
+    "transform": 6,
+    "sha256": "716624294ee1dc1f1ea88168e8ddd709a2d5f6f825cc4b460393912b043fb1fc"
   },
-  "field_06": {
-    "source": "D",
-    "probes": [
-      [
-        259,
-        664,
-        "A"
-      ],
-      [
-        400,
-        478,
-        "A"
-      ],
-      [
-        486,
-        425,
-        "F"
-      ]
-    ],
-    "sha256": "95ee1cd5afa7f5499dd76f4dd7bc72d22e5d132cd982447033119cdcf7141771",
-    "source_sha256": "dd768b408622f88479668a0814fd4a2827c48159e4e6113676f31ba329399757"
-  },
-  "field_07": {
-    "source": "G",
-    "probes": [
-      [
-        374,
-        130,
-        "A"
-      ]
-    ],
-    "sha256": "cdb06e900f435c4ae5313ebdc7c941101914bdeb9efb37dc7cf41f0a2261587e",
-    "source_sha256": "db311ef5e91954d23a3d3d8c862a4b361342b379c253223cf19ed39f8acfad0d"
-  },
-  "field_08": {
-    "source": "C",
-    "probes": [
-      [
-        459,
-        181,
-        "A"
-      ],
-      [
-        516,
-        463,
-        "F"
-      ],
-      [
-        228,
-        706,
-        "A"
-      ]
-    ],
-    "sha256": "66bc9126219d2973e55d9b568b1d5b9af8c880083ed9b02ce63757e3a293ef68",
-    "source_sha256": "dd768b408622f88479668a0814fd4a2827c48159e4e6113676f31ba329399757"
-  },
-  "field_09": {
+  "site_02": {
     "source": "A",
-    "probes": [
-      [
-        106,
-        755,
-        "A"
-      ],
-      [
-        386,
-        416,
-        "A"
-      ],
-      [
-        370,
-        580,
-        "F"
-      ]
+    "xy": [
+      910,
+      777
     ],
-    "sha256": "2adba6e765e602e8cf76731661845b5660ec55e2a327e4bffc94d069abdad0a1",
-    "source_sha256": "dd768b408622f88479668a0814fd4a2827c48159e4e6113676f31ba329399757"
+    "label": "BUL",
+    "transform": 6,
+    "sha256": "dda220047576daf547d3f68d9a0a0bb05f799cae36036bccfc44504a2a03a78d"
   },
-  "field_10": {
-    "source": "B",
-    "probes": [
-      [
-        256,
-        416,
-        "A"
-      ],
-      [
-        295,
-        210,
-        "F"
-      ],
-      [
-        269,
-        619,
-        "A"
-      ]
+  "site_03": {
+    "source": "E",
+    "xy": [
+      1232,
+      2527
     ],
-    "sha256": "92823bfe25eff1419adfa217d6a601a161fa297e3f62bd73f2de8adb4e0ac7cf",
-    "source_sha256": "dd768b408622f88479668a0814fd4a2827c48159e4e6113676f31ba329399757"
+    "label": "Flank wear",
+    "transform": 2,
+    "sha256": "214a0fb0d82faeaa51d3d8f0b8014678a296817c38d9f5dd5998d2ea9ab2ec28"
+  },
+  "site_04": {
+    "source": "A",
+    "xy": [
+      1174,
+      602
+    ],
+    "label": "Flank wear",
+    "transform": 2,
+    "sha256": "01a31e0998b6c33368696028625ebdf13fbe2573d926bfe2fb4b7d7cd040fa42"
+  },
+  "site_05": {
+    "source": "I",
+    "xy": [
+      353,
+      1692
+    ],
+    "label": "Micro chipping",
+    "transform": 3,
+    "sha256": "8cd239d73516548293372b4cae97a20022f7691b770136a7370d153b27e56a1b"
+  },
+  "site_06": {
+    "source": "C",
+    "xy": [
+      1055,
+      1806
+    ],
+    "label": "BUE",
+    "transform": 7,
+    "sha256": "33e6b40ed3f36481221fb2b36479ff612aade9673aa61c32660c008ca87f06f4"
+  },
+  "site_07": {
+    "source": "D",
+    "xy": [
+      2650,
+      1578
+    ],
+    "label": "BUL",
+    "transform": 2,
+    "sha256": "cc01136f5027e897313f6ae746a3f7e499954517e2650eb9f423066f9f3e7a2a"
+  },
+  "site_08": {
+    "source": "H",
+    "xy": [
+      2175,
+      524
+    ],
+    "label": "Peeling off",
+    "transform": 5,
+    "sha256": "86959b7cc3f33a60830fcf60baa4aaaf2167ee9ac92d0d68eda5cc173cf55589"
+  },
+  "site_09": {
+    "source": "F",
+    "xy": [
+      2612,
+      2860
+    ],
+    "label": "BUL",
+    "transform": 2,
+    "sha256": "389d285583477e1de390c2af6077ab9e2f26bee59ad2dbce4b6ad351195415ff"
+  },
+  "site_10": {
+    "source": "B",
+    "xy": [
+      2736,
+      438
+    ],
+    "label": "BUE",
+    "transform": 6,
+    "sha256": "28675aa122cfab5b251ad1d7662af647a0fba7d696aa7a7646dbcb2f4afc1ad9"
+  },
+  "site_11": {
+    "source": "C",
+    "xy": [
+      1343,
+      1563
+    ],
+    "label": "Flank wear",
+    "transform": 2,
+    "sha256": "8dcd8a107b963377551121515f1ed9e867d9ab81e152caae41f5a6ce3c1940ac"
+  },
+  "site_12": {
+    "source": "G",
+    "xy": [
+      819,
+      779
+    ],
+    "label": "Adhered material",
+    "transform": 2,
+    "sha256": "73b3875805e6864a27e7cc60208a399b3677980c74aff5787dd08cd7cbc40a3f"
+  },
+  "site_13": {
+    "source": "F",
+    "xy": [
+      2834,
+      2633
+    ],
+    "label": "Flank wear",
+    "transform": 6,
+    "sha256": "30b3c35d586b1b477706cc4e7e0de447f37a5b111cdd9380429608ac61af3176"
+  },
+  "site_14": {
+    "source": "J",
+    "xy": [
+      2058,
+      1598
+    ],
+    "label": "Built up edge",
+    "transform": 6,
+    "sha256": "988316e5f8d737358b1c0f2d3d04cb058adc0a487db6f183742aab38d0fd6dd8"
+  },
+  "site_15": {
+    "source": "D",
+    "xy": [
+      2509,
+      1764
+    ],
+    "label": "BUE",
+    "transform": 6,
+    "sha256": "76adb6bb4afc7039c8a70b3fa285717f108cae0bab2009e2fa9bce5552e08b01"
+  },
+  "site_16": {
+    "source": "C",
+    "xy": [
+      1286,
+      1281
+    ],
+    "label": "BUL",
+    "transform": 2,
+    "sha256": "49aa3ee357a3c84735f15fa4519477cac6874afe22a0ce86fa819620d6c11506"
+  },
+  "site_17": {
+    "source": "E",
+    "xy": [
+      1201,
+      2702
+    ],
+    "label": "Micro-chipping",
+    "transform": 2,
+    "sha256": "7788ecf37bab8dbcda7d51c89b831137a3b5c3970666f10f26987f8128e92d89"
+  },
+  "site_18": {
+    "source": "B",
+    "xy": [
+      2775,
+      232
+    ],
+    "label": "Flank wear",
+    "transform": 2,
+    "sha256": "298dc6ca86073c4edccfd4c30b569e1c58509e2194b5f346f40bba2403314182"
+  },
+  "site_19": {
+    "source": "E",
+    "xy": [
+      1148,
+      2732
+    ],
+    "label": "Peeling of coating",
+    "transform": 6,
+    "sha256": "750411491c0279064de55eb38ca0f1826ee2279a3dc608eac55f8bda3d436854"
+  },
+  "site_20": {
+    "source": "A",
+    "xy": [
+      1190,
+      438
+    ],
+    "label": "BUE",
+    "transform": 6,
+    "sha256": "854c90b3ee247b7fe8c1af53eb797d82e0768415d4fcb8d44ddd2f83454d4fcf"
+  },
+  "site_21": {
+    "source": "D",
+    "xy": [
+      2736,
+      1525
+    ],
+    "label": "Flank wear",
+    "transform": 2,
+    "sha256": "67232708164015f736e78a9fd0769da8a72065df2f3151a3cec88fea01d5cd12"
+  },
+  "site_22": {
+    "source": "B",
+    "xy": [
+      2749,
+      641
+    ],
+    "label": "BUL",
+    "transform": 6,
+    "sha256": "3445e429912952b70acdc7927091ae9e1be7615438ab0af07c98715ac6f37d15"
   }
 }

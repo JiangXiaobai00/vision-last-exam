@@ -1,0 +1,22 @@
+{
+  "p1_4.png": {
+    "archived_file": "db311ef5e91954d23a3d3d8c862a4b361342b379c253223cf19ed39f8acfad0d",
+    "download_file": "b4552a964cdf02e88adbb8f55c2044e30ab8e84dc366cd0d5f39d16bf104a373",
+    "shape": [
+      2168,
+      2868,
+      3
+    ],
+    "decoded_rgb": "fbdfc3c54db974c4149b3d20a52eceabd83231979a06e6e2df5f652b8240c9ee"
+  },
+  "p0_8.png": {
+    "archived_file": "dd768b408622f88479668a0814fd4a2827c48159e4e6113676f31ba329399757",
+    "download_file": "dd768b408622f88479668a0814fd4a2827c48159e4e6113676f31ba329399757",
+    "shape": [
+      3277,
+      3043,
+      3
+    ],
+    "decoded_rgb": "8aef5103617eac5da0dadfcfda6f7c0f559b68626aac1ad9bea6b0e8f5981d38"
+  }
+}

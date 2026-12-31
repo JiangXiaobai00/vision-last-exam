@@ -1,0 +1,82 @@
+{
+  "model": "gpt-6.3-astra",
+  "effort": "xhigh",
+  "web_search": false,
+  "docker_networks": [
+    "none"
+  ],
+  "instruction_sha256": "1f5b055af3cd0757c403ff98ba11ec181357e9ca1b6dd5973a4c3ecfb4a113aa",
+  "exit": 0,
+  "correct": 15,
+  "total": 22,
+  "reward": 0,
+  "by_class": {
+    "A": [
+      8,
+      12
+    ],
+    "C": [
+      0,
+      2
+    ],
+    "F": [
+      6,
+      6
+    ],
+    "P": [
+      1,
+      2
+    ]
+  },
+  "errors": [
+    [
+      "site_02",
+      "A",
+      "C",
+      "BUL"
+    ],
+    [
+      "site_05",
+      "C",
+      "P",
+      "Micro chipping"
+    ],
+    [
+      "site_06",
+      "A",
+      "C",
+      "BUE"
+    ],
+    [
+      "site_07",
+      "A",
+      "C",
+      "BUL"
+    ],
+    [
+      "site_17",
+      "C",
+      "F",
+      "Micro-chipping"
+    ],
+    [
+      "site_19",
+      "P",
+      "C",
+      "Peeling of coating"
+    ],
+    [
+      "site_22",
+      "A",
+      "C",
+      "BUL"
+    ]
+  ],
+  "comparison": {
+    "True→True": 15,
+    "False→False": 3,
+    "True→False": 4
+  },
+  "tool_calls": 143,
+  "harness": "Codex CLI, ephemeral context, offline Docker tools, code and image inspection"
+}

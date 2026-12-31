@@ -1,59 +1,45 @@
-# Source and review notes
+# Local revision 2 — printed marks and position controls
 
-The target is the feature named at each original arrow tip. There is no new claim about the complete failure history, exclusive mechanism of a whole tool, or a chemical identification from intensity alone. The cited authors made the assignments. Independent verification here checks transcription, image registration and the scorer. It does not amount to multiple metallurgists agreeing.
+## What stayed fixed
 
-## Source plates and codebook
+All 22 source positions, original diagnoses, four-code mapping and the all-correct rule are retained. See [NOTICE](../NOTICE). The two original papers are [Özlü et al., Fig. 8 + Table 9](https://doi.org/10.3390/lubricants13080363) and [Zhang et al., Fig. 4](https://doi.org/10.3390/ma15145027). The first plate contributes 18 pointers, the second four. The authors identify the local features. EDS spots support transfer generally and are not per-tip chemical assays. The reamer panels include enlargements. The 22 views are not independent specimens.
 
-* [Özlü, Ulaş and Kara, Lubricants 13 (2025), 363, Figure 8](https://doi.org/10.3390/lubricants13080363). A/B, C/D and E/F in regions.json are the original left/right panels, top to bottom. Use the orange morphology arrows only. The red EDS spot arrows are a separate annotation layer. All 18 orange arrows were retained. The four pointers on E refer to four different local features at one nose. Reading them from highest to lowest in the original plate gives flank wear, micro-chipping, peeling of coating and built-up layer. Use the shuffled order in the task.
-* [Zhang, Wang and Han, Materials 15 (2022), 5027, Figure 4](https://doi.org/10.3390/ma15145027). G is the adhered material in (a), H and I are the P1 and P2 enlargements of (a), J is the built-up edge on (b). The unrelated stair-step pointer and magnification boxes do not define diagnoses. The authors distinguish peeling on the rake face from edge micro-chipping. These panels do not depict an additional four independent tools.
-* A groups all transferred material including a built-up layer and a built-up edge. F designates the flank wear land. C is edge micro-chipping, P is peeling of the coating. Both papers are CC BY 4.0. Refer to NOTICE.
-* In the first article, Table 9 lists 63.31, 64.06, 65.26 and 63.05 wt% Ti and 3.70, 4.20, 2.16 and 2.99 wt% V at spectra 1–4. The authors interpret these spots as support for workpiece transfer. The red spot centers are **not** identical to the orange probe positions. The spectra cannot verify all 22 annotations, particularly chipping versus coating loss on panel E.
-* A visible boundary of the coating and a small local loss of cutting-edge material can look alike in 2D. Inspect whether the discontinuity follows the skin of a face or interrupts the cutting edge. A broad rubbing land and raised/smeared transfer have different morphology. These cues are not a proof that every diagnosis could be independently reproduced on an unlabeled specimen.
+The first version exposed annotated arrows, a few EDS circles, the number of queries on each field, and relative left/right ordering. After seeing the key it was possible to exploit these regularities. A perfect diagnostic included a one-off lookup. It was not a blind solve.
 
-## Reproduction
+## What changed
 
-Use Python 3.11, Pillow 11.3.0, NumPy and OpenCV (checked with 5.0). Download the two images in sources.json into a folder called public using their recorded basenames. Check each SHA-256. From this directory run:
+Every site now uses the same 321 × 321 output, centred on the original probe. Orthogonal rotations/reflections are pixel permutations. During development we explored balancing orientations and overlap of annotation regions. The index lists in layout.json preserve that provenance. Their grouping is not used to compute separate maps, and membership is not supplied. The order of sites is a fixed shuffle. There is no per-field grouping or query list. All site PNGs have the same byte count, blue mask, and measurement radius at every coordinate.
 
-```sh
-python3 generate.py public ready
-python3 verify.py public ready
-```
+The shared window half-width is the smallest of 0, 1, 2, 3, 4, 5, 6, 8, 10, 12, 15, 18 that has at least 20% usable samples in every view, considering only the in-bounds area. We exclude chromatic ink (maximum minus minimum channel > 24), two caption bands and a one-pixel margin. Each source sample is the median of its three channels. Box means exclude the invalid samples specific to each site, with nearest-integer rounding. Radius 0 is a direct reading. Blue denotes no reading, including a radius-six disc at the target. The two floating blue regions and edge cutouts are identical across all sites. The central dot specifies the feature's neighbourhood even where the original pointer obscured the exact pixel.
 
-The generator writes native-resolution crops and masks caption bands with an opaque fill. There is no generative fill or reconstruction. It uses a fixed shuffle for the view and probe order. The reader uses separate reference points transcribed from scaled plates. It recovers crop origins from intact pixels by normalized correlation, checks every unmasked pixel, checks an intact 31-by-31 area and arrow color at each probe, then matches source points one-to-one. check.json lists field, query x/y, original x/y, independently read code, distance to nearest reference and runner-up in source pixels. Agreement cannot establish uniqueness of the physical mechanism.
+These are derived measurements. Means do not recover hidden morphology. Per-site usable samples inside a window can differ. Matching overlaps by real texture, incidental effects of aggregation, and recognition of public images remain possible. The changed crop and averaging can affect difficulty. There is no claim of a unique underlying material history, an unaided professional blind solve or demonstrated superhuman difficulty.
 
-The solution script emits the gold map. It is a scoring control only. The blinded model has no access to the scripts or reference map.
+## Reproduction and independent tests
 
-## Blind result and review image
+Use Python 3.11, NumPy, OpenCV and Pillow. The reference build used NumPy 2.3.2, OpenCV 5.0.0, Pillow 11.3.0. Download the two source figures listed in sources.json into an empty public/ folder under this directory. Use the filenames in that file. Publisher PNG encodings vary. The generator checks decoded RGB dimensions and hashes from the archived originals before processing.
 
-One GPT-6.3 Astra xhigh trial using Codex CLI, Python and image inspection in a Docker workspace with network disabled and web search off. Only the ten PNGs and the [original prompt](astra-xhigh/instruction.md) were supplied. No answer key, source plates or authoring files were mounted. The submission adds one file-format paragraph to describe existing validation rules. All image bytes, classifications and grading code are unchanged.
-
-[Run record and hashes](astra-xhigh/run.json) · [Answer](astra-xhigh/answer.json) · [Verifier report](astra-xhigh/report.json) · [Reference table](../solution/derivation.md)
-
-The answer was valid. Reward 0, with 7/10 complete fields and 19/22 tips correct. A 9/12, C 2/2, F 6/6, P 2/2. The model recovered 3/6 built-up layers (BUL) and 6/6 other transfers. All three errors concern a thin layer of added material. The paper's orange BUL labels are visible below. Red EDS spots are separate measurements.
-
-| Crop | Field and 1-based tip | Task pixel | Published label | Model |
-|---|---|---|---|---|
-| Top | field_06 #2 | (400,478) | BUL → A | P, coating loss |
-| Middle | field_09 #1 | (106,755) | BUL → A | C, micro-chipping |
-| Bottom | field_10 #3 | (269,619) | BUL → A | C, micro-chipping |
-
-![Three crops of the labelled milling plate, in table order](bul-comparison.jpg)
-
-Figure 8 crops from Özlü, Ulaş and Kara, CC BY 4.0. See [NOTICE](../NOTICE). Run `python3 comparison.py` from this directory with the source file in public/ to rebuild this review image.
-
-## Replay without another model call
-
-From the task directory, with Python, NumPy, Pillow and OpenCV available:
+From this directory, with rebuilt/ absent:
 
 ```sh
-set -eu
-tmp=$(mktemp -d)
-cp authoring/astra-xhigh/answer.json "$tmp/"
-VLE_LOG_DIR="$tmp" VLE_WORKSPACE_DIR="$tmp" bash tests/test.sh
-cmp "$tmp/report.json" authoring/astra-xhigh/report.json
-python3 authoring/checks.py
-(cd "$tmp" && python3 "$OLDPWD/authoring/baseline.py")
-cmp "$tmp/controls.json" authoring/controls.json
+python3 generate.py public rebuilt
+python3 independent.py public ..
+python3 controls.py
 ```
 
-The scorer rejects all 66 one-letter substitutions, 70 malformed field values and 10 missing fields. As a limited diagnostic, nearest neighbours from other fields using position, size/count or both (k = 1, 3, 5) yield 8–12/22, compared with 12/22 for always returning A. These checks do not measure human accuracy or rule out every shortcut.
+The first command generates inputs, audit mapping and GT. Compare with the shipped assets, manifest and tests/gt.json. The second independently verifies the shipped inputs, writing independent.json. It searches all 22 V1 registered source locations under eight orientations using 4,096 directly observed pixels. It reads neither the V2 layout nor the assignment for the search. It checks uniqueness within these candidates, then separately reconstructs every output value and the common radius map with integral images. Only after matching does it compare codes to the key. check.json is the earlier independently read location ledger. Columns are original field, crop x,y, plate x,y, reference code, distance to reference and runner-up in plate pixels. This checks provenance and transcription, not independent metallurgical consensus.
+
+The third command tests annotation-only and metadata-only equivalence and exercises the public grader with 66 single substitutions, 220 invalid fields and 22 missing fields. The 28 fixed guesses are four constants and 24 cyclic patterns. These are diagnostics, not model trials. All score zero. There is no exposed cross-site difference in the red/orange channel test, centre, colour mask or the radius map. Pixel detail is deliberately allowed to vary.
+
+## Overlap stress test
+
+Run `python3 overlap.py > overlap.json` and then `python3 relative.py` in this directory. The matcher uses only the 22 site PNGs and radius.png. It searches exact 5×5 patches wholly composed of direct samples, with distinctive corners. It requires ten matching patches voting for one orthogonal transform and integer offset. We found 15 pairwise matches in six connected groups, all confirmed against the source after prediction. Some related views remain separate under this conservative threshold.
+
+To test a residual position prior, use the lowest-numbered site as the coordinate frame of each component. Assign F to one spatial extreme in each non-singleton component, A otherwise. Taking the right, left, bottom or top extreme gives 10, 12, 10 and 12 correct respectively. These controls require actual texture registration. Results are specific to this frame convention. They do not rule out aligning to a physically inferred edge or solving by another visual method.
+
+## Disposition
+
+Preserved as an intermediate experiment. A common window size does not ensure a common set of contributing pixels. On identical linear ramps, 38,155 displayed positions have different sampling centroids between sites. This analytic control diagnoses a possible residual annotation channel. It does not establish what the model used. V3 is the separate successor using the intersection of all valid sample locations.
+
+## Blind run
+
+One independent GPT-6.3 Astra xhigh Codex CLI trial, with Python and image inspection tools in an offline Docker workspace, web search disabled. The only task materials supplied were the prompt and the 23 PNGs. Valid submission. 15/22 correct, reward 0. No rerun or selection. See [result](astra-xhigh-1/result.json), [answer](astra-xhigh-1/answer.json), [report](astra-xhigh-1/report.json) and [comparison to the original sites](astra-xhigh-1/comparison.json). The comparison was created after grading. The original version's run remains separate.

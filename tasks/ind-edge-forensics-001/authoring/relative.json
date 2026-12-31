@@ -1,0 +1,10 @@
+{
+  "matches": 15,
+  "groups": 6,
+  "predictions": {
+    "right": 10,
+    "left": 12,
+    "bottom": 10,
+    "top": 12
+  }
+}
