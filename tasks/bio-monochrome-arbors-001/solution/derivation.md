@@ -1,0 +1,3 @@
+Track processes between nearby optical planes. At crossings compare tangent directions, changes in focus and the continuation on either side of the crossing. Tie the resulting paths to the numbered sites and encode each group with its smallest site ID.
+
+The source masks were traced in colour at full depth. The blind task instead studies the information retained in the summed fluorescence. The selected sites each have an expert voxel and a five-by-five projected patch without a second instance across ten sections. Choose the strongest annotated voxel in the target column, then map its depth to the displayed five-section slab. This isolates the sites but does not itself prove unique tracing of every intervening branch in monochrome.
