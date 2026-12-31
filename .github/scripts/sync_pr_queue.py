@@ -151,6 +151,63 @@ def new_task_ids(files: list[dict], frozen_ids: set[str]) -> set[str]:
     return created
 
 
+class IncompleteDiff(ValueError):
+    """No automated routing decision is safe for this file inventory."""
+
+
+def complete_pr_files(repo: str, pr: dict, files: list[dict], request) -> list[dict]:
+    """Recover a pure new directory beyond the PR files API's 3,000-file cap.
+
+    A directory absent at the merge base accounts for the entire diff only if
+    its full file count equals changed_files and it contains every observed add.
+    Never synthesize patches for repairs, renames or a mixed change.
+    """
+    expected = pr.get("changed_files")
+    paths = {f["filename"] for f in files}
+    if len(files) == len(paths) and (expected == len(files) or (expected is None and len(files) < 3000)):
+        return files
+    error = IncompleteDiff(f"Incomplete PR diff ({len(paths)} unique files, expected {expected}). "
+                           "Inspect the full diff before routing.")
+    if (len(files) != 3000 or len(paths) != len(files) or not isinstance(expected, int)
+            or expected <= len(files) or any(f.get("status") != "added" for f in files)):
+        raise error
+    parts = files[0]["filename"].split("/", 2)
+    if len(parts) != 3 or parts[0] != "tasks" or not parts[1]:
+        raise error
+    task = parts[1]
+    prefix = f"tasks/{task}/"
+    if not all(path.startswith(prefix) for path in paths):
+        raise error
+
+    def tree(sha, recursive=False):
+        suffix = "?recursive=1" if recursive else ""
+        data = request(f"repos/{repo}/git/trees/{sha}{suffix}")
+        if data.get("truncated") is not False or not isinstance(data.get("tree"), list):
+            raise error
+        return data["tree"]
+
+    def directory(ref):
+        tasks = next((e for e in tree(ref) if e["path"] == "tasks" and e["type"] == "tree"), None)
+        if not tasks:
+            raise error
+        return next((e for e in tree(tasks["sha"]) if e["path"] == task), None)
+
+    base, head = pr["base"]["sha"], pr["head"]["sha"]
+    comparison = request(f"repos/{repo}/compare/{base}...{head}?per_page=1")
+    if directory(comparison["merge_base_commit"]["sha"]) is not None:
+        raise error
+    added = directory(head)
+    if not added or added["type"] != "tree":
+        raise error
+    entries = tree(added["sha"], recursive=True)
+    if any(e["type"] not in {"blob", "tree"} for e in entries):
+        raise error
+    complete = {prefix + e["path"] for e in entries if e["type"] == "blob"}
+    if len(complete) != expected or not paths <= complete or prefix + "task.toml" not in complete:
+        raise error
+    return [{"filename": path, "status": "added"} for path in sorted(complete)]
+
+
 def load_reviewer_config() -> dict:
     if not REVIEWERS_CONFIG.is_file():
         return {}
@@ -1482,6 +1539,11 @@ def handle_pr(
         return
 
     files = gh_api(f"repos/{repo}/pulls/{pr_number}/files?per_page=100", paginate=True) or []
+    try:
+        files = complete_pr_files(repo, pr, files, gh_api)
+    except IncompleteDiff as exc:
+        print(f"::warning::PR #{pr_number}: {exc}")
+        return
     filenames = [f["filename"] for f in files]  # type: ignore[union-attr]
     touched_tasks = sorted(
         {

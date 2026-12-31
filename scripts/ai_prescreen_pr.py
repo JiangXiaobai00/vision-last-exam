@@ -208,6 +208,17 @@ def _has_green_pr_ci(repo: str, pr: dict, env: dict[str, str]) -> bool:
     return latest.get("status") == "completed" and latest.get("conclusion") == "success"
 
 
+def _pr_files(repo: str, number: int, pr: dict, env: dict[str, str]) -> list[dict]:
+    # The queue script is already in the trusted sparse checkout.
+    queue_dir = str(REPO_ROOT / ".github" / "scripts")
+    if queue_dir not in sys.path:
+        sys.path.insert(0, queue_dir)
+    from sync_pr_queue import complete_pr_files
+
+    rows = gh_api_json(f"repos/{repo}/pulls/{number}/files?per_page=100", env, paginate=True) or []
+    return complete_pr_files(repo, pr, rows, lambda url: gh_api_json(url, env))
+
+
 def is_authoring_only_fix(filenames: list[str]) -> bool:
     """Return True iff every changed file lies strictly under tasks/<id>/authoring/."""
     if not filenames:
@@ -267,8 +278,11 @@ def check_apply_eligibility(
     if not force and SKIP_LABEL in labels:
         return False, f"PR has {SKIP_LABEL} label"
 
-    files = gh_api_json(f"repos/{repo}/pulls/{pr_number}/files?per_page=100", env, paginate=True) or []
-    filenames = [f["filename"] for f in files if isinstance(f, dict) and f.get("filename")]  # type: ignore[union-attr]
+    try:
+        files = _pr_files(repo, pr_number, pr, env)
+    except ValueError as exc:
+        return False, str(exc)
+    filenames = [f["filename"] for f in files]
     touched_tasks = sorted({fn.split("/")[1] for fn in filenames if fn.startswith("tasks/") and len(fn.split("/")) >= 3})
     outside_task_files = [fn for fn in filenames if not (fn.startswith("tasks/") and len(fn.split("/")) >= 3)]
     frozen_ids = load_frozen_v01_ids()
@@ -849,7 +863,7 @@ def collect_pr_bundle(repo: str, pr_number: int, env: dict[str, str], include_me
     pr = gh_api_json(f"repos/{repo}/pulls/{pr_number}", env)
     assert isinstance(pr, dict), f"PR #{pr_number} not found"
     head_sha = (pr.get("head") or {}).get("sha") or ""
-    files = gh_api_json(f"repos/{repo}/pulls/{pr_number}/files?per_page=100", env, paginate=True) or []
+    files = _pr_files(repo, pr_number, pr, env)
     filenames = [f["filename"] for f in files]  # type: ignore[index]
     active_filenames = [f["filename"] for f in files if f.get("status") != "removed"]  # type: ignore[index]
     touched_tasks = sorted({fn.split("/")[1] for fn in filenames if fn.startswith("tasks/") and len(fn.split("/")) >= 3})
@@ -1092,7 +1106,7 @@ def collect_fix_pr_bundle(repo: str, pr_number: int, env: dict[str, str]) -> dic
     pr = gh_api_json(f"repos/{repo}/pulls/{pr_number}", env)
     assert isinstance(pr, dict), f"PR #{pr_number} not found"
     head_sha = (pr.get("head") or {}).get("sha") or ""
-    files = gh_api_json(f"repos/{repo}/pulls/{pr_number}/files?per_page=100", env, paginate=True) or []
+    files = _pr_files(repo, pr_number, pr, env)
     filenames = [f["filename"] for f in files if isinstance(f, dict) and f.get("filename")]  # type: ignore[union-attr]
     touched_tasks = sorted({fn.split("/")[1] for fn in filenames if fn.startswith("tasks/") and len(fn.split("/")) >= 3})
     patches: list[str] = []
@@ -1573,7 +1587,8 @@ def main() -> int:
                 continue
         print(f"--- Pre-screening PR #{num} ---", file=sys.stderr)
         if args.include_fixes and (mode_reason == "eligible-fix" or not args.apply):
-            files_probe = gh_api_json(f"repos/{args.repo}/pulls/{num}/files?per_page=100", env, paginate=True) or []
+            pr = gh_api_json(f"repos/{args.repo}/pulls/{num}", env)
+            files_probe = _pr_files(args.repo, num, pr, env)
             if classify_pr_mode(files_probe, load_frozen_v01_ids()) == "task-fix":
                 fix_bundle = collect_fix_pr_bundle(args.repo, num, env)
                 if not is_authoring_only_fix(fix_bundle["filenames"]) and not api_key:

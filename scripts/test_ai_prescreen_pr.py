@@ -860,6 +860,56 @@ class AiPrescreenTests(unittest.TestCase):
         _, should_close_med = ap.render_fix_prescreen_comment(bundle, verdict)
         self.assertFalse(should_close_med)
 
+    def test_files_cap_requires_a_complete_new_task_tree(self):
+        prefix = "tasks/bio-example-001/"
+        rows = [{"filename": prefix + f"environment/{i}", "status": "added"} for i in range(3000)]
+        pr = {"state": "open", "base": {"sha": "base"}, "head": {"sha": "head"}, "changed_files": 3001}
+        tree = [{"type": "blob", "path": f"environment/{i}"} for i in range(3000)]
+        tree.append({"type": "blob", "path": "task.toml"})
+        dirs = {
+            "ancestor": [{"path": "tasks", "type": "tree", "sha": "before"}],
+            "head": [{"path": "tasks", "type": "tree", "sha": "after"}],
+            "before": [], "after": [{"path": "bio-example-001", "type": "tree", "sha": "new"}],
+            "new?recursive=1": tree,
+        }
+
+        def api(url, env, **kwargs):
+            if url.endswith("/pulls/42"):
+                return pr
+            if "/files?" in url:
+                return rows
+            if url.endswith("/compare/base...head?per_page=1"):
+                return {"merge_base_commit": {"sha": "ancestor"}}
+            key = url.split("/git/trees/")[1]
+            return {"tree": dirs[key], "truncated": truncated}
+
+        truncated = False
+        with patch.object(ap, "gh_api_json", side_effect=api):
+            resolved = ap._pr_files("o/r", 42, pr, {})
+            self.assertEqual(len(resolved), 3001)
+            self.assertEqual(ap.classify_pr_mode(resolved, set()), "new-task")
+            import sync_pr_queue as queue
+            self.assertEqual(queue.new_task_ids(resolved, set()), {"bio-example-001"})
+            for n in (2999, 3000):
+                self.assertEqual(queue.complete_pr_files("o/r", {"changed_files": n}, rows[:n], None), rows[:n])
+
+            def blocked():
+                ok, reason = ap.check_apply_eligibility("o/r", 42, {}, include_fixes=True, force=True)
+                self.assertFalse(ok)
+                self.assertIn("Incomplete PR diff", reason)
+
+            truncated = True
+            blocked()
+            truncated = False
+            pr["changed_files"] = 3002  # Another changed path is hidden.
+            blocked()
+            pr["changed_files"] = 3001
+            dirs["before"] = dirs["after"]
+            blocked()
+            dirs["before"] = []
+            rows[0]["filename"] = "docs/outside.md"
+            blocked()
+
     def test_fix_prescreen_eligibility_and_apply_actions(self):
         pr_obj = {
             "number": 361,
