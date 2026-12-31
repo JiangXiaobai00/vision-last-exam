@@ -89,6 +89,49 @@ def _make_task(
 
 
 class VerifierRobustnessTests(unittest.TestCase):
+    def test_declared_fields_reject_defaults_and_numeric_strings(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = _make_task(Path(d))
+            contract = root / "tests" / "required_fields.json"
+            contract.write_text('{"value":"integer","label":"string","nested":"object"}')
+            grader = root / "tests" / "evaluate.py"
+            source = grader.read_text()
+
+            def run():
+                return cvr.run_robustness_checks_detailed(root, root / "ws", root / "logs")
+
+            self.assertEqual(run(), ("passed", []))
+            for expr, case in [("data.get('value', 42)", "missing_field"),
+                               ("str(data.get('value'))", "wrong_field_type")]:
+                modified = source.replace('data.get("value")', expr)
+                if expr.startswith("str"):
+                    modified = modified.replace("== 42", "== '42'")
+                grader.write_text(modified)
+                status, failures = run()
+                self.assertEqual(status, "failed")
+                self.assertEqual(len(failures), 1)
+                self.assertIn(case, failures[0])
+            contract.unlink()
+            self.assertEqual(run(), ("passed", []))  # No implicit type policy.
+
+    def test_field_contract_matches_types_and_bounds_probe_count(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            (root / "tests").mkdir()
+            field = root / "tests" / "required_fields.json"
+            for bad in ({}, {"n": "integer"}, {"n": "number"}, {"n": []},
+                        {"absent": "string"}, {str(i): "string" for i in range(9)}):
+                field.write_text(json.dumps(bad))
+                with self.assertRaises(ValueError):
+                    cvr.field_probes(root, {"n": True})
+            field.write_text('{"n":"integer"}')
+            original = {"n": 2, "label": "optional"}
+            probes, advisory = cvr.field_probes(root, original)
+            self.assertFalse(advisory)
+            self.assertEqual([json.loads(x) for _, x in probes],
+                             [{"label": "optional"}, {"label": "optional", "n": "2"}])
+            self.assertEqual(original["n"], 2)
+
     def test_payload_builders_cover_dup_nested_dup_and_constants(self):
         obj = {"a": 1.5, "nested": {"x": 2}, "b": "s"}
         dup = cvr.build_duplicate_key_payload(obj)
@@ -183,7 +226,7 @@ class VerifierRobustnessTests(unittest.TestCase):
     def test_extreme_value_crashes_are_caught_unless_disabled(self):
         cases = {
             "unpaired_surrogate": '(ld / "report.json").write_text(str(data.get("label")), encoding="utf-8")\n',
-            "huge_integer": 'float(data.get("value") if isinstance(data, dict) else 0)\n',
+            "huge_integer": 'float(data.get("value", 0) if isinstance(data, dict) else 0)\n',
         }
         for probe, line in cases.items():
             with self.subTest(probe=probe), tempfile.TemporaryDirectory() as td:

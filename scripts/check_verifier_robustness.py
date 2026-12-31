@@ -15,6 +15,8 @@ bugs before human review:
      (`"\\ud800"`, cannot be encoded as UTF-8 in report.json) and an integer too large for
      `float()` -> must exit 0 and write a 0/1 reward (enforced for new tasks via
      --strict-extreme-values).
+  6. Missing and mistyped top-level fields. A tests/required_fields.json contract
+     requires rejection. Otherwise sample fields and flag acceptance for review.
 
 Exit codes:
   0: all applicable probes passed
@@ -247,6 +249,36 @@ def _restore_workspace_answer(answer: Path, saved: Path | None) -> None:
         answer.unlink()
 
 
+def field_probes(task_root: Path, answer: object) -> tuple[list[tuple[str, str]], set[str]]:
+    """Delete and mistype top-level fields, enforcing only an explicit contract."""
+    declaration = task_root / "tests" / "required_fields.json"
+    strict = declaration.is_file()
+    if not strict and not isinstance(answer, dict):
+        return [], set()
+    if strict:
+        fields = json.loads(declaration.read_text(encoding="utf-8"))
+        if not isinstance(fields, dict) or not 1 <= len(fields) <= 8 or not isinstance(answer, dict):
+            raise ValueError("expected an object declaring 1 to 8 required fields and an object answer")
+    else:
+        # An oracle cannot tell us whether every field is mandatory or coercible.
+        fields = dict.fromkeys(list(answer)[:3])
+    types = {"integer": (int,), "number": (int, float), "boolean": (bool,),
+             "string": (str,), "array": (list,), "object": (dict,)}
+    probes = []
+    for key, kind in fields.items():
+        if strict and (not isinstance(kind, str) or kind not in types or key not in answer
+                       or type(answer[key]) not in types[kind]):
+            raise ValueError(f"oracle field {key!r} missing or inconsistent with declared type {kind!r}")
+        other = dict(answer)
+        value = other.pop(key)
+        # A serialized number detects permissive int()/float() coercion.
+        name = json.dumps(key)
+        probes.append((f"missing_field:{name}", json.dumps(other)))
+        other[key] = 1 if isinstance(value, str) else json.dumps(value)
+        probes.append((f"wrong_field_type:{name}", json.dumps(other)))
+    return probes, set() if strict else {name for name, _ in probes}
+
+
 def run_robustness_checks_detailed(
     task_root: Path,
     workspace: Path,
@@ -356,6 +388,12 @@ def run_robustness_checks_detailed(
                     probes.append((pname, extreme))
                     no_crash_only.add(pname)
 
+        try:
+            fields, advisory = field_probes(task_root, oracle_obj)
+        except (OSError, ValueError, RecursionError) as exc:
+            return "failed", [f"[required_fields.json] {exc}"]
+        probes.extend(fields)
+        no_crash_only.update(advisory)
         for name, payload in probes:
             answer_path.write_text(payload, encoding="utf-8")
             rc, rew, out = _run_verifier(test_sh, workspace, log_dir, timeout_sec=v_timeout)
@@ -365,6 +403,8 @@ def run_robustness_checks_detailed(
                     f"[{name}] expected exit=0 and reward={expected}, got exit={rc}, reward={rew}"
                     + (f" ({out.splitlines()[-1]})" if out else "")
                 )
+            elif name in advisory and rew == 1:
+                print(f"[robustness] CHECK {name} accepted. Verify optional fields and allowed types.")
             else:
                 print(f"[robustness] PASS {name} -> exit=0, reward={rew:g}")
     finally:
