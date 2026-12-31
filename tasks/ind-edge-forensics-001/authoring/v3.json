@@ -1,0 +1,222 @@
+{
+  "site_01": {
+    "source": "E",
+    "xy": [
+      1089,
+      2737
+    ],
+    "label": "BUL",
+    "transform": 3,
+    "sha256": "7342f6ecf15df89ca9f49d479925bf2b46a14aeea8d94ddc991df931d18a22ad"
+  },
+  "site_02": {
+    "source": "A",
+    "xy": [
+      910,
+      777
+    ],
+    "label": "BUL",
+    "transform": 2,
+    "sha256": "a7028c9626654f6f188a7a9078ed69ab07323bb5de3a3a15262a16ee502dc7a6"
+  },
+  "site_03": {
+    "source": "E",
+    "xy": [
+      1232,
+      2527
+    ],
+    "label": "Flank wear",
+    "transform": 6,
+    "sha256": "e5cbab5c49f59381b207f9e92eedfd48a37524568dc11d0334f9cb2397fb9c87"
+  },
+  "site_04": {
+    "source": "A",
+    "xy": [
+      1174,
+      602
+    ],
+    "label": "Flank wear",
+    "transform": 3,
+    "sha256": "5f15e58c8369eb88eeef8d222739c0c9a73ae023f5cf4b508c78ca49e00a678f"
+  },
+  "site_05": {
+    "source": "I",
+    "xy": [
+      353,
+      1692
+    ],
+    "label": "Micro chipping",
+    "transform": 5,
+    "sha256": "d6a95531417ab36b53160a4fe2bf17a1ffb22898a7efea5ad0e66bde545238e8"
+  },
+  "site_06": {
+    "source": "C",
+    "xy": [
+      1055,
+      1806
+    ],
+    "label": "BUE",
+    "transform": 7,
+    "sha256": "986c3e8df0099f38845a257767d7835783e1934a20833a2dd641c13e5dc0563e"
+  },
+  "site_07": {
+    "source": "D",
+    "xy": [
+      2650,
+      1578
+    ],
+    "label": "BUL",
+    "transform": 6,
+    "sha256": "130dbf2f410a03fe0d90c2da47150afbcd4c7b566f6c9a694ea11204b2d5c1bd"
+  },
+  "site_08": {
+    "source": "H",
+    "xy": [
+      2175,
+      524
+    ],
+    "label": "Peeling off",
+    "transform": 3,
+    "sha256": "5cd71cef64e6c821cd28eb1e171f01c44ebdac417f9d4c7d8576db9d379e1c76"
+  },
+  "site_09": {
+    "source": "F",
+    "xy": [
+      2612,
+      2860
+    ],
+    "label": "BUL",
+    "transform": 3,
+    "sha256": "5522af725f6c5f0d73561e59e47ccc2c95b2b2bf33866451e873739abc556085"
+  },
+  "site_10": {
+    "source": "B",
+    "xy": [
+      2736,
+      438
+    ],
+    "label": "BUE",
+    "transform": 2,
+    "sha256": "57e41130aaf83af5cff06b7f9328a04a513023cee93aba5a4c893acb3a64026c"
+  },
+  "site_11": {
+    "source": "C",
+    "xy": [
+      1343,
+      1563
+    ],
+    "label": "Flank wear",
+    "transform": 6,
+    "sha256": "02e23c7d8ee4aa05b26f074277abcb77af72a3995461519c6d75f4f19241b32b"
+  },
+  "site_12": {
+    "source": "G",
+    "xy": [
+      819,
+      779
+    ],
+    "label": "Adhered material",
+    "transform": 6,
+    "sha256": "d21ccd10aaeda28225793a0ed55777ce959bccc32e51a98eff25d8def9beb73e"
+  },
+  "site_13": {
+    "source": "F",
+    "xy": [
+      2834,
+      2633
+    ],
+    "label": "Flank wear",
+    "transform": 2,
+    "sha256": "57ba696c1ce9e93be9976aec0d89ef94b3e2be88fc825b49513996d4af9dca50"
+  },
+  "site_14": {
+    "source": "J",
+    "xy": [
+      2058,
+      1598
+    ],
+    "label": "Built up edge",
+    "transform": 6,
+    "sha256": "74dad95619240e2a5513a4258f69b24e691186a3c7c419c8e2f2ebc1b81a8a0a"
+  },
+  "site_15": {
+    "source": "D",
+    "xy": [
+      2509,
+      1764
+    ],
+    "label": "BUE",
+    "transform": 3,
+    "sha256": "efea00d97742b789aa8f555d8d5ee473ff9a2c43a980297f4af8792b132df9c8"
+  },
+  "site_16": {
+    "source": "C",
+    "xy": [
+      1286,
+      1281
+    ],
+    "label": "BUL",
+    "transform": 6,
+    "sha256": "9c3f0b7de1554aabbb7eddb4b5bc414c032d5e4f2610d1d738cedb69bb2ae7cd"
+  },
+  "site_17": {
+    "source": "E",
+    "xy": [
+      1201,
+      2702
+    ],
+    "label": "Micro-chipping",
+    "transform": 2,
+    "sha256": "aadf856f931076ad05d0d8da68cef421ac82a75f3e87544e64198c1f3ef08a1a"
+  },
+  "site_18": {
+    "source": "B",
+    "xy": [
+      2775,
+      232
+    ],
+    "label": "Flank wear",
+    "transform": 2,
+    "sha256": "8871f9b5a7212d70c1937dcc6dfd7c389c777e24d435c21a6cb57f5761cb6939"
+  },
+  "site_19": {
+    "source": "E",
+    "xy": [
+      1148,
+      2732
+    ],
+    "label": "Peeling of coating",
+    "transform": 2,
+    "sha256": "33f649074190421c0a9ca8e20b6cb30b795dcd4c25e45612c0c97dba12547d9b"
+  },
+  "site_20": {
+    "source": "A",
+    "xy": [
+      1190,
+      438
+    ],
+    "label": "BUE",
+    "transform": 6,
+    "sha256": "b44f213aba849b3dacd4b9bf57372e1c133c4fef28aa85ccacc84e8f91ec66db"
+  },
+  "site_21": {
+    "source": "D",
+    "xy": [
+      2736,
+      1525
+    ],
+    "label": "Flank wear",
+    "transform": 2,
+    "sha256": "266f877c86b6c7d278c32a80b5666a52f9a3675820a233eaf8bc9398c230a1d4"
+  },
+  "site_22": {
+    "source": "B",
+    "xy": [
+      2749,
+      641
+    ],
+    "label": "BUL",
+    "transform": 2,
+    "sha256": "cb45b24e65587d5f4dbf2020602111a775a87a1fc1d995b0b5db1bc339b5491b"
+  }
+}

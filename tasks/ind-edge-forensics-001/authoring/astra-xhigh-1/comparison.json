@@ -12,7 +12,7 @@
     "probe": 1,
     "label": "BUL",
     "truth": "A",
-    "new": "C",
+    "new": "F",
     "old": "C"
   },
   "site_03": {
@@ -28,7 +28,7 @@
     "probe": 3,
     "label": "Flank wear",
     "truth": "F",
-    "new": "A",
+    "new": "C",
     "old": "F"
   },
   "site_05": {
@@ -36,7 +36,7 @@
     "probe": 1,
     "label": "Micro chipping",
     "truth": "C",
-    "new": "F",
+    "new": "P",
     "old": "C"
   },
   "site_06": {
@@ -44,7 +44,7 @@
     "probe": 3,
     "label": "BUE",
     "truth": "A",
-    "new": "P",
+    "new": "F",
     "old": "A"
   },
   "site_07": {
@@ -52,7 +52,7 @@
     "probe": 2,
     "label": "BUL",
     "truth": "A",
-    "new": "P",
+    "new": "F",
     "old": "P"
   },
   "site_08": {
@@ -68,7 +68,7 @@
     "probe": 1,
     "label": "BUL",
     "truth": "A",
-    "new": "P",
+    "new": "A",
     "old": "A"
   },
   "site_10": {
@@ -76,7 +76,7 @@
     "probe": 1,
     "label": "BUE",
     "truth": "A",
-    "new": "C",
+    "new": "A",
     "old": "A"
   },
   "site_11": {
@@ -84,7 +84,7 @@
     "probe": 2,
     "label": "Flank wear",
     "truth": "F",
-    "new": "F",
+    "new": "C",
     "old": "F"
   },
   "site_12": {
@@ -92,7 +92,7 @@
     "probe": 1,
     "label": "Adhered material",
     "truth": "A",
-    "new": "C",
+    "new": "A",
     "old": "A"
   },
   "site_13": {
@@ -132,7 +132,7 @@
     "probe": 4,
     "label": "Micro-chipping",
     "truth": "C",
-    "new": "F",
+    "new": "C",
     "old": "C"
   },
   "site_18": {
@@ -140,7 +140,7 @@
     "probe": 2,
     "label": "Flank wear",
     "truth": "F",
-    "new": "F",
+    "new": "C",
     "old": "F"
   },
   "site_19": {
@@ -148,7 +148,7 @@
     "probe": 1,
     "label": "Peeling of coating",
     "truth": "P",
-    "new": "P",
+    "new": "F",
     "old": "P"
   },
   "site_20": {
@@ -156,7 +156,7 @@
     "probe": 2,
     "label": "BUE",
     "truth": "A",
-    "new": "C",
+    "new": "A",
     "old": "A"
   },
   "site_21": {
@@ -164,7 +164,7 @@
     "probe": 3,
     "label": "Flank wear",
     "truth": "F",
-    "new": "F",
+    "new": "C",
     "old": "F"
   },
   "site_22": {
@@ -172,7 +172,7 @@
     "probe": 3,
     "label": "BUL",
     "truth": "A",
-    "new": "C",
+    "new": "F",
     "old": "C"
   }
 }

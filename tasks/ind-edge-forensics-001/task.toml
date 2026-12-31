@@ -2,7 +2,7 @@ schema_version = "1.4"
 artifacts = [{source="/workspace/answer.json", destination="answer.json"}]
 [task]
 name = "vle/ind-edge-forensics-001"
-version = "3.0.0"
+version = "4.0.0"
 description = "Recover local failure diagnoses on titanium machining tool edges from scanning electron micrographs"
 keywords = ["vle", "ind", "D04", "machining"]
 [metadata]
@@ -15,8 +15,8 @@ source_id = "10.3390/lubricants13080363 Fig.8, 10.3390/ma15145027 Fig.4"
 source_license = "CC-BY-4.0"
 face_policy = "strict_zero_face"
 audio_removed = true
-image_count = 23
-image_resolution = "321x321, 22 SEM sites and one common measurement map"
+image_count = 22
+image_resolution = "642x642, four complementary native 321x321 readings at each of 22 SEM sites"
 reward_rule = "Exact recovery of all local published labels, combining transferred deposits into one category"
 [agent]
 timeout_sec = 7200

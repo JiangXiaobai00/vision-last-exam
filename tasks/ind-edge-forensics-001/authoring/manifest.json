@@ -7,7 +7,13 @@
     ],
     "label": "BUL",
     "transform": 3,
-    "sha256": "7342f6ecf15df89ca9f49d479925bf2b46a14aeea8d94ddc991df931d18a22ad"
+    "views": [
+      3,
+      0,
+      1,
+      2
+    ],
+    "sha256": "07481b6a62fb09f6c26d08339c807064b68f8ec604e4c98bff7b8f400ce9f1e6"
   },
   "site_02": {
     "source": "A",
@@ -16,8 +22,14 @@
       777
     ],
     "label": "BUL",
-    "transform": 2,
-    "sha256": "a7028c9626654f6f188a7a9078ed69ab07323bb5de3a3a15262a16ee502dc7a6"
+    "transform": 3,
+    "views": [
+      3,
+      0,
+      1,
+      2
+    ],
+    "sha256": "9c1ee3bf71adaaafa3b87a35bf12b5f4b950d247c7b1d1f5c56a691fd32553bc"
   },
   "site_03": {
     "source": "E",
@@ -26,8 +38,14 @@
       2527
     ],
     "label": "Flank wear",
-    "transform": 6,
-    "sha256": "e5cbab5c49f59381b207f9e92eedfd48a37524568dc11d0334f9cb2397fb9c87"
+    "transform": 7,
+    "views": [
+      7,
+      5,
+      7,
+      5
+    ],
+    "sha256": "61a72fda87810adf567a4743edaa6a04b8303f805cb53b3c17e1e480c096b0b3"
   },
   "site_04": {
     "source": "A",
@@ -37,7 +55,13 @@
     ],
     "label": "Flank wear",
     "transform": 3,
-    "sha256": "5f15e58c8369eb88eeef8d222739c0c9a73ae023f5cf4b508c78ca49e00a678f"
+    "views": [
+      3,
+      0,
+      1,
+      2
+    ],
+    "sha256": "393924134cdb54c533b296c7500b3cd95af4bed697f3266ff43983a2fdd504cf"
   },
   "site_05": {
     "source": "I",
@@ -46,8 +70,14 @@
       1692
     ],
     "label": "Micro chipping",
-    "transform": 5,
-    "sha256": "d6a95531417ab36b53160a4fe2bf17a1ffb22898a7efea5ad0e66bde545238e8"
+    "transform": 0,
+    "views": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "sha256": "183b032eb46fc1a9cb2b6fa07277a55b4576dc61c85f9b64d60c1841302b5334"
   },
   "site_06": {
     "source": "C",
@@ -56,8 +86,14 @@
       1806
     ],
     "label": "BUE",
-    "transform": 7,
-    "sha256": "986c3e8df0099f38845a257767d7835783e1934a20833a2dd641c13e5dc0563e"
+    "transform": 2,
+    "views": [
+      2,
+      0,
+      2,
+      0
+    ],
+    "sha256": "da83fdcb5c78aa446d0a89b1dee1d9981541a7acc1045aa42ba9f18330aa8147"
   },
   "site_07": {
     "source": "D",
@@ -66,8 +102,14 @@
       1578
     ],
     "label": "BUL",
-    "transform": 6,
-    "sha256": "130dbf2f410a03fe0d90c2da47150afbcd4c7b566f6c9a694ea11204b2d5c1bd"
+    "transform": 7,
+    "views": [
+      7,
+      5,
+      7,
+      5
+    ],
+    "sha256": "e398aa5cf10e2941ebd14cca27e2283368cc04bd1b181c9b0c737400623a8ae0"
   },
   "site_08": {
     "source": "H",
@@ -76,8 +118,14 @@
       524
     ],
     "label": "Peeling off",
-    "transform": 3,
-    "sha256": "5cd71cef64e6c821cd28eb1e171f01c44ebdac417f9d4c7d8576db9d379e1c76"
+    "transform": 6,
+    "views": [
+      6,
+      7,
+      4,
+      5
+    ],
+    "sha256": "4220c0fe94ab3ea819c9b7553ee62cf0c44219788a76ba4f683741c82db56512"
   },
   "site_09": {
     "source": "F",
@@ -87,7 +135,13 @@
     ],
     "label": "BUL",
     "transform": 3,
-    "sha256": "5522af725f6c5f0d73561e59e47ccc2c95b2b2bf33866451e873739abc556085"
+    "views": [
+      3,
+      1,
+      3,
+      1
+    ],
+    "sha256": "a1e82cc9b4ffe0841c8d7387cc6c977ac709a8780a865db663b6d31e030481db"
   },
   "site_10": {
     "source": "B",
@@ -96,8 +150,14 @@
       438
     ],
     "label": "BUE",
-    "transform": 2,
-    "sha256": "57e41130aaf83af5cff06b7f9328a04a513023cee93aba5a4c893acb3a64026c"
+    "transform": 7,
+    "views": [
+      7,
+      4,
+      5,
+      6
+    ],
+    "sha256": "3e500fe807b972b4663cbd31cdc7be9266698c479d11387b747f389bf53bee81"
   },
   "site_11": {
     "source": "C",
@@ -106,8 +166,14 @@
       1563
     ],
     "label": "Flank wear",
-    "transform": 6,
-    "sha256": "02e23c7d8ee4aa05b26f074277abcb77af72a3995461519c6d75f4f19241b32b"
+    "transform": 7,
+    "views": [
+      7,
+      5,
+      7,
+      5
+    ],
+    "sha256": "e90f1fed2183a317a35b9fe4c610500f627abfa55fd72ccf5568bc948e60b57f"
   },
   "site_12": {
     "source": "G",
@@ -116,8 +182,14 @@
       779
     ],
     "label": "Adhered material",
-    "transform": 6,
-    "sha256": "d21ccd10aaeda28225793a0ed55777ce959bccc32e51a98eff25d8def9beb73e"
+    "transform": 3,
+    "views": [
+      3,
+      0,
+      1,
+      2
+    ],
+    "sha256": "6f7feae476fe8265f9947748cb3d0f532db1992aaf57684d397b7e93384ed0ab"
   },
   "site_13": {
     "source": "F",
@@ -126,8 +198,14 @@
       2633
     ],
     "label": "Flank wear",
-    "transform": 2,
-    "sha256": "57ba696c1ce9e93be9976aec0d89ef94b3e2be88fc825b49513996d4af9dca50"
+    "transform": 7,
+    "views": [
+      7,
+      4,
+      5,
+      6
+    ],
+    "sha256": "f4d50dc2b37cd915464179662a4779b7da8993cba3f1c4fcf896c36937033628"
   },
   "site_14": {
     "source": "J",
@@ -136,8 +214,14 @@
       1598
     ],
     "label": "Built up edge",
-    "transform": 6,
-    "sha256": "74dad95619240e2a5513a4258f69b24e691186a3c7c419c8e2f2ebc1b81a8a0a"
+    "transform": 3,
+    "views": [
+      3,
+      1,
+      3,
+      1
+    ],
+    "sha256": "077e209204193479ce047f406b15391bd759d690bac0b75af8a9d7e03ed44b3a"
   },
   "site_15": {
     "source": "D",
@@ -146,8 +230,14 @@
       1764
     ],
     "label": "BUE",
-    "transform": 3,
-    "sha256": "efea00d97742b789aa8f555d8d5ee473ff9a2c43a980297f4af8792b132df9c8"
+    "transform": 0,
+    "views": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "sha256": "f3d02c65de86430593ef2ff5499423c4be42b9012375bcfc03370f46f85d6f54"
   },
   "site_16": {
     "source": "C",
@@ -156,8 +246,14 @@
       1281
     ],
     "label": "BUL",
-    "transform": 6,
-    "sha256": "9c3f0b7de1554aabbb7eddb4b5bc414c032d5e4f2610d1d738cedb69bb2ae7cd"
+    "transform": 7,
+    "views": [
+      7,
+      5,
+      7,
+      5
+    ],
+    "sha256": "1187e936fda9ed12e3fee8adb209c1d2b5ddca4a16bfecd780a07313e6e3e04f"
   },
   "site_17": {
     "source": "E",
@@ -166,8 +262,14 @@
       2702
     ],
     "label": "Micro-chipping",
-    "transform": 2,
-    "sha256": "aadf856f931076ad05d0d8da68cef421ac82a75f3e87544e64198c1f3ef08a1a"
+    "transform": 7,
+    "views": [
+      7,
+      5,
+      7,
+      5
+    ],
+    "sha256": "853eaf79e55757d65028614ea24056abec5035ca3de3b2207eba33e988fd15ab"
   },
   "site_18": {
     "source": "B",
@@ -176,8 +278,14 @@
       232
     ],
     "label": "Flank wear",
-    "transform": 2,
-    "sha256": "8871f9b5a7212d70c1937dcc6dfd7c389c777e24d435c21a6cb57f5761cb6939"
+    "transform": 3,
+    "views": [
+      3,
+      1,
+      3,
+      1
+    ],
+    "sha256": "04e8f921ccb34a3d4a3abdde0b5bbc1b19809df008f4d00d46257d5df6a9dcee"
   },
   "site_19": {
     "source": "E",
@@ -186,8 +294,14 @@
       2732
     ],
     "label": "Peeling of coating",
-    "transform": 2,
-    "sha256": "33f649074190421c0a9ca8e20b6cb30b795dcd4c25e45612c0c97dba12547d9b"
+    "transform": 7,
+    "views": [
+      7,
+      5,
+      7,
+      5
+    ],
+    "sha256": "9e32fccc0d2d384672bcaf35b3d415302df9185f458f9a4c358cee2f0cb05c37"
   },
   "site_20": {
     "source": "A",
@@ -196,8 +310,14 @@
       438
     ],
     "label": "BUE",
-    "transform": 6,
-    "sha256": "b44f213aba849b3dacd4b9bf57372e1c133c4fef28aa85ccacc84e8f91ec66db"
+    "transform": 0,
+    "views": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "sha256": "917e90859a48cd8a51620f766ebeb6c2192e2c2d23b843b172f9ed9809a55c87"
   },
   "site_21": {
     "source": "D",
@@ -206,8 +326,14 @@
       1525
     ],
     "label": "Flank wear",
-    "transform": 2,
-    "sha256": "266f877c86b6c7d278c32a80b5666a52f9a3675820a233eaf8bc9398c230a1d4"
+    "transform": 7,
+    "views": [
+      7,
+      5,
+      7,
+      5
+    ],
+    "sha256": "dd27c941968123fe9ef56c5bc72c29df6cfcfdbe4bc7543eb409c1cbbdd4fede"
   },
   "site_22": {
     "source": "B",
@@ -216,7 +342,13 @@
       641
     ],
     "label": "BUL",
-    "transform": 2,
-    "sha256": "cb45b24e65587d5f4dbf2020602111a775a87a1fc1d995b0b5db1bc339b5491b"
+    "transform": 3,
+    "views": [
+      3,
+      1,
+      3,
+      1
+    ],
+    "sha256": "6a55a236939bd60756eac79c06b4544a53b806c3c99f6fc8c2c292de67c08f89"
   }
 }

@@ -1,0 +1,144 @@
+{
+  "confusions": {
+    "A -> F": 4,
+    "F -> C": 5,
+    "C -> P": 1,
+    "P -> F": 1
+  },
+  "best_hindsight_code_permutation": 15,
+  "min_direct_pct": 77.0,
+  "errors": {
+    "site_02": {
+      "ref": "A",
+      "prediction": "F",
+      "coverage": [
+        96.7,
+        93.9
+      ],
+      "longest_gaps": [
+        0,
+        0
+      ]
+    },
+    "site_03": {
+      "ref": "F",
+      "prediction": "C",
+      "coverage": [
+        85.1,
+        79.3
+      ],
+      "longest_gaps": [
+        0,
+        7
+      ]
+    },
+    "site_04": {
+      "ref": "F",
+      "prediction": "C",
+      "coverage": [
+        96.5,
+        91.2
+      ],
+      "longest_gaps": [
+        0,
+        0
+      ]
+    },
+    "site_05": {
+      "ref": "C",
+      "prediction": "P",
+      "coverage": [
+        80.0,
+        87.0
+      ],
+      "longest_gaps": [
+        3,
+        7
+      ]
+    },
+    "site_06": {
+      "ref": "A",
+      "prediction": "F",
+      "coverage": [
+        99.7,
+        77.0
+      ],
+      "longest_gaps": [
+        0,
+        2
+      ]
+    },
+    "site_07": {
+      "ref": "A",
+      "prediction": "F",
+      "coverage": [
+        97.8,
+        99.0
+      ],
+      "longest_gaps": [
+        0,
+        0
+      ]
+    },
+    "site_11": {
+      "ref": "F",
+      "prediction": "C",
+      "coverage": [
+        84.4,
+        91.6
+      ],
+      "longest_gaps": [
+        6,
+        13
+      ]
+    },
+    "site_18": {
+      "ref": "F",
+      "prediction": "C",
+      "coverage": [
+        88.1,
+        88.1
+      ],
+      "longest_gaps": [
+        0,
+        0
+      ]
+    },
+    "site_19": {
+      "ref": "P",
+      "prediction": "F",
+      "coverage": [
+        79.5,
+        96.0
+      ],
+      "longest_gaps": [
+        7,
+        0
+      ]
+    },
+    "site_21": {
+      "ref": "F",
+      "prediction": "C",
+      "coverage": [
+        94.0,
+        90.5
+      ],
+      "longest_gaps": [
+        0,
+        13
+      ]
+    },
+    "site_22": {
+      "ref": "A",
+      "prediction": "F",
+      "coverage": [
+        93.5,
+        100.0
+      ],
+      "longest_gaps": [
+        0,
+        0
+      ]
+    }
+  }
+}

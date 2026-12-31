@@ -1,0 +1,1384 @@
+{
+  "site_01": {
+    "disc": {
+      "all": 113,
+      "usable": 71,
+      "direct": 0,
+      "mean": 0,
+      "absent": 71,
+      "extra": 0,
+      "by_view": {}
+    },
+    "r25": {
+      "all": 1961,
+      "usable": 1704,
+      "direct": 827,
+      "mean": 806,
+      "absent": 71,
+      "extra": 348,
+      "by_view": {
+        "site_17": 1,
+        "site_19": 348
+      }
+    }
+  },
+  "site_02": {
+    "disc": {
+      "all": 113,
+      "usable": 67,
+      "direct": 0,
+      "mean": 0,
+      "absent": 67,
+      "extra": 0,
+      "by_view": {}
+    },
+    "r25": {
+      "all": 1961,
+      "usable": 1677,
+      "direct": 827,
+      "mean": 783,
+      "absent": 67,
+      "extra": 0,
+      "by_view": {}
+    },
+    "tracks": [
+      {
+        "3": {
+          "all": 547,
+          "usable": 543,
+          "direct": 227,
+          "mean": 291,
+          "absent": 25,
+          "extra": 0,
+          "by_view": {}
+        },
+        "5": {
+          "all": 919,
+          "usable": 904,
+          "direct": 397,
+          "mean": 465,
+          "absent": 42,
+          "extra": 0,
+          "by_view": {}
+        },
+        "8": {
+          "all": 1479,
+          "usable": 1444,
+          "direct": 686,
+          "mean": 695,
+          "absent": 63,
+          "extra": 0,
+          "by_view": {}
+        }
+      },
+      {
+        "3": {
+          "all": 332,
+          "usable": 325,
+          "direct": 96,
+          "mean": 222,
+          "absent": 7,
+          "extra": 0,
+          "by_view": {}
+        },
+        "5": {
+          "all": 569,
+          "usable": 541,
+          "direct": 170,
+          "mean": 333,
+          "absent": 38,
+          "extra": 0,
+          "by_view": {}
+        },
+        "8": {
+          "all": 945,
+          "usable": 867,
+          "direct": 309,
+          "mean": 467,
+          "absent": 91,
+          "extra": 0,
+          "by_view": {}
+        }
+      }
+    ],
+    "longest_gap": [
+      [
+        8,
+        8
+      ],
+      [
+        29,
+        29
+      ]
+    ]
+  },
+  "site_03": {
+    "disc": {
+      "all": 113,
+      "usable": 42,
+      "direct": 0,
+      "mean": 0,
+      "absent": 42,
+      "extra": 0,
+      "by_view": {}
+    },
+    "r25": {
+      "all": 1961,
+      "usable": 1666,
+      "direct": 827,
+      "mean": 797,
+      "absent": 42,
+      "extra": 29,
+      "by_view": {
+        "site_17": 29
+      }
+    },
+    "tracks": [
+      {
+        "3": {
+          "all": 1653,
+          "usable": 1653,
+          "direct": 755,
+          "mean": 598,
+          "absent": 300,
+          "extra": 67,
+          "by_view": {
+            "site_19": 67
+          }
+        },
+        "5": {
+          "all": 2634,
+          "usable": 2634,
+          "direct": 1227,
+          "mean": 916,
+          "absent": 491,
+          "extra": 100,
+          "by_view": {
+            "site_19": 100
+          }
+        },
+        "8": {
+          "all": 4142,
+          "usable": 4142,
+          "direct": 1955,
+          "mean": 1378,
+          "absent": 809,
+          "extra": 183,
+          "by_view": {
+            "site_17": 58,
+            "site_19": 144
+          }
+        }
+      },
+      {
+        "3": {
+          "all": 1282,
+          "usable": 1090,
+          "direct": 216,
+          "mean": 432,
+          "absent": 442,
+          "extra": 280,
+          "by_view": {
+            "site_17": 226,
+            "site_19": 59
+          }
+        },
+        "5": {
+          "all": 2099,
+          "usable": 1795,
+          "direct": 379,
+          "mean": 708,
+          "absent": 708,
+          "extra": 444,
+          "by_view": {
+            "site_17": 357,
+            "site_19": 101
+          }
+        },
+        "8": {
+          "all": 3289,
+          "usable": 2852,
+          "direct": 666,
+          "mean": 1077,
+          "absent": 1109,
+          "extra": 656,
+          "by_view": {
+            "site_17": 534,
+            "site_19": 153
+          }
+        }
+      }
+    ],
+    "longest_gap": [
+      [
+        56,
+        56
+      ],
+      [
+        25,
+        25
+      ]
+    ]
+  },
+  "site_04": {
+    "disc": {
+      "all": 113,
+      "usable": 54,
+      "direct": 0,
+      "mean": 0,
+      "absent": 54,
+      "extra": 5,
+      "by_view": {
+        "site_20": 5
+      }
+    },
+    "r25": {
+      "all": 1961,
+      "usable": 1631,
+      "direct": 827,
+      "mean": 750,
+      "absent": 54,
+      "extra": 159,
+      "by_view": {
+        "site_20": 159
+      }
+    },
+    "tracks": [
+      {
+        "3": {
+          "all": 1142,
+          "usable": 1115,
+          "direct": 967,
+          "mean": 104,
+          "absent": 44,
+          "extra": 49,
+          "by_view": {
+            "site_20": 49
+          }
+        },
+        "5": {
+          "all": 1830,
+          "usable": 1776,
+          "direct": 1554,
+          "mean": 172,
+          "absent": 50,
+          "extra": 70,
+          "by_view": {
+            "site_20": 70
+          }
+        },
+        "8": {
+          "all": 2900,
+          "usable": 2811,
+          "direct": 2413,
+          "mean": 344,
+          "absent": 54,
+          "extra": 115,
+          "by_view": {
+            "site_20": 115
+          }
+        }
+      },
+      {
+        "3": {
+          "all": 1676,
+          "usable": 1676,
+          "direct": 876,
+          "mean": 649,
+          "absent": 151,
+          "extra": 265,
+          "by_view": {
+            "site_20": 265
+          }
+        },
+        "5": {
+          "all": 2749,
+          "usable": 2749,
+          "direct": 1419,
+          "mean": 1076,
+          "absent": 254,
+          "extra": 432,
+          "by_view": {
+            "site_20": 432
+          }
+        },
+        "8": {
+          "all": 4282,
+          "usable": 4282,
+          "direct": 2190,
+          "mean": 1667,
+          "absent": 425,
+          "extra": 704,
+          "by_view": {
+            "site_20": 704
+          }
+        }
+      }
+    ],
+    "longest_gap": [
+      [
+        3,
+        0
+      ],
+      [
+        17,
+        17
+      ]
+    ]
+  },
+  "site_05": {
+    "disc": {
+      "all": 113,
+      "usable": 27,
+      "direct": 0,
+      "mean": 0,
+      "absent": 27,
+      "extra": 0,
+      "by_view": {}
+    },
+    "r25": {
+      "all": 1961,
+      "usable": 1503,
+      "direct": 827,
+      "mean": 649,
+      "absent": 27,
+      "extra": 0,
+      "by_view": {}
+    },
+    "tracks": [
+      {
+        "3": {
+          "all": 1810,
+          "usable": 1735,
+          "direct": 745,
+          "mean": 297,
+          "absent": 693,
+          "extra": 0,
+          "by_view": {}
+        },
+        "5": {
+          "all": 3006,
+          "usable": 2875,
+          "direct": 1169,
+          "mean": 506,
+          "absent": 1200,
+          "extra": 0,
+          "by_view": {}
+        },
+        "8": {
+          "all": 4655,
+          "usable": 4457,
+          "direct": 1783,
+          "mean": 792,
+          "absent": 1882,
+          "extra": 0,
+          "by_view": {}
+        }
+      },
+      {
+        "3": {
+          "all": 1884,
+          "usable": 1884,
+          "direct": 1441,
+          "mean": 443,
+          "absent": 0,
+          "extra": 0,
+          "by_view": {}
+        },
+        "5": {
+          "all": 2996,
+          "usable": 2996,
+          "direct": 2238,
+          "mean": 758,
+          "absent": 0,
+          "extra": 0,
+          "by_view": {}
+        },
+        "8": {
+          "all": 4702,
+          "usable": 4702,
+          "direct": 3425,
+          "mean": 1271,
+          "absent": 6,
+          "extra": 0,
+          "by_view": {}
+        }
+      }
+    ],
+    "longest_gap": [
+      [
+        55,
+        55
+      ],
+      [
+        8,
+        8
+      ]
+    ]
+  },
+  "site_06": {
+    "disc": {
+      "all": 113,
+      "usable": 72,
+      "direct": 0,
+      "mean": 0,
+      "absent": 72,
+      "extra": 0,
+      "by_view": {}
+    },
+    "r25": {
+      "all": 1961,
+      "usable": 1640,
+      "direct": 827,
+      "mean": 741,
+      "absent": 72,
+      "extra": 0,
+      "by_view": {}
+    },
+    "tracks": [
+      {
+        "3": {
+          "all": 707,
+          "usable": 619,
+          "direct": 355,
+          "mean": 263,
+          "absent": 1,
+          "extra": 0,
+          "by_view": {}
+        },
+        "5": {
+          "all": 1187,
+          "usable": 1019,
+          "direct": 541,
+          "mean": 473,
+          "absent": 5,
+          "extra": 0,
+          "by_view": {}
+        },
+        "8": {
+          "all": 1888,
+          "usable": 1596,
+          "direct": 793,
+          "mean": 787,
+          "absent": 16,
+          "extra": 0,
+          "by_view": {}
+        }
+      },
+      {
+        "3": {
+          "all": 1018,
+          "usable": 979,
+          "direct": 426,
+          "mean": 536,
+          "absent": 17,
+          "extra": 0,
+          "by_view": {}
+        },
+        "5": {
+          "all": 1720,
+          "usable": 1640,
+          "direct": 740,
+          "mean": 871,
+          "absent": 29,
+          "extra": 0,
+          "by_view": {}
+        },
+        "8": {
+          "all": 2691,
+          "usable": 2537,
+          "direct": 1164,
+          "mean": 1306,
+          "absent": 67,
+          "extra": 0,
+          "by_view": {}
+        }
+      }
+    ],
+    "longest_gap": [
+      [
+        35,
+        35
+      ],
+      [
+        50,
+        50
+      ]
+    ]
+  },
+  "site_07": {
+    "disc": {
+      "all": 113,
+      "usable": 59,
+      "direct": 0,
+      "mean": 0,
+      "absent": 59,
+      "extra": 0,
+      "by_view": {}
+    },
+    "r25": {
+      "all": 1961,
+      "usable": 1644,
+      "direct": 827,
+      "mean": 758,
+      "absent": 59,
+      "extra": 127,
+      "by_view": {
+        "site_21": 127
+      }
+    },
+    "tracks": [
+      {
+        "3": {
+          "all": 753,
+          "usable": 749,
+          "direct": 250,
+          "mean": 478,
+          "absent": 21,
+          "extra": 201,
+          "by_view": {
+            "site_21": 201
+          }
+        },
+        "5": {
+          "all": 1248,
+          "usable": 1229,
+          "direct": 464,
+          "mean": 732,
+          "absent": 33,
+          "extra": 278,
+          "by_view": {
+            "site_21": 278
+          }
+        },
+        "8": {
+          "all": 1982,
+          "usable": 1933,
+          "direct": 816,
+          "mean": 1069,
+          "absent": 48,
+          "extra": 343,
+          "by_view": {
+            "site_21": 343
+          }
+        }
+      },
+      {
+        "3": {
+          "all": 668,
+          "usable": 583,
+          "direct": 292,
+          "mean": 274,
+          "absent": 17,
+          "extra": 39,
+          "by_view": {
+            "site_21": 39
+          }
+        },
+        "5": {
+          "all": 1146,
+          "usable": 984,
+          "direct": 492,
+          "mean": 468,
+          "absent": 24,
+          "extra": 66,
+          "by_view": {
+            "site_21": 66
+          }
+        },
+        "8": {
+          "all": 1824,
+          "usable": 1555,
+          "direct": 777,
+          "mean": 735,
+          "absent": 43,
+          "extra": 96,
+          "by_view": {
+            "site_21": 96
+          }
+        }
+      }
+    ],
+    "longest_gap": [
+      [
+        4,
+        0
+      ],
+      [
+        15,
+        11
+      ]
+    ]
+  },
+  "site_08": {
+    "disc": {
+      "all": 113,
+      "usable": 44,
+      "direct": 0,
+      "mean": 0,
+      "absent": 44,
+      "extra": 0,
+      "by_view": {}
+    },
+    "r25": {
+      "all": 1961,
+      "usable": 1525,
+      "direct": 827,
+      "mean": 654,
+      "absent": 44,
+      "extra": 0,
+      "by_view": {}
+    }
+  },
+  "site_09": {
+    "disc": {
+      "all": 113,
+      "usable": 59,
+      "direct": 0,
+      "mean": 0,
+      "absent": 59,
+      "extra": 0,
+      "by_view": {}
+    },
+    "r25": {
+      "all": 1961,
+      "usable": 1687,
+      "direct": 827,
+      "mean": 801,
+      "absent": 59,
+      "extra": 0,
+      "by_view": {}
+    },
+    "tracks": [
+      {
+        "3": {
+          "all": 539,
+          "usable": 482,
+          "direct": 243,
+          "mean": 223,
+          "absent": 16,
+          "extra": 0,
+          "by_view": {}
+        },
+        "5": {
+          "all": 911,
+          "usable": 815,
+          "direct": 389,
+          "mean": 400,
+          "absent": 26,
+          "extra": 0,
+          "by_view": {}
+        },
+        "8": {
+          "all": 1468,
+          "usable": 1343,
+          "direct": 612,
+          "mean": 682,
+          "absent": 49,
+          "extra": 0,
+          "by_view": {}
+        }
+      },
+      {
+        "3": {
+          "all": 888,
+          "usable": 888,
+          "direct": 59,
+          "mean": 138,
+          "absent": 691,
+          "extra": 0,
+          "by_view": {}
+        },
+        "5": {
+          "all": 1480,
+          "usable": 1480,
+          "direct": 100,
+          "mean": 231,
+          "absent": 1149,
+          "extra": 0,
+          "by_view": {}
+        },
+        "8": {
+          "all": 2335,
+          "usable": 2335,
+          "direct": 184,
+          "mean": 402,
+          "absent": 1749,
+          "extra": 0,
+          "by_view": {}
+        }
+      }
+    ],
+    "longest_gap": [
+      [
+        0,
+        0
+      ],
+      [
+        108,
+        108
+      ]
+    ]
+  },
+  "site_10": {
+    "disc": {
+      "all": 113,
+      "usable": 56,
+      "direct": 0,
+      "mean": 0,
+      "absent": 56,
+      "extra": 0,
+      "by_view": {}
+    },
+    "r25": {
+      "all": 1961,
+      "usable": 1389,
+      "direct": 827,
+      "mean": 506,
+      "absent": 56,
+      "extra": 0,
+      "by_view": {}
+    },
+    "tracks": [
+      {
+        "3": {
+          "all": 393,
+          "usable": 371,
+          "direct": 136,
+          "mean": 202,
+          "absent": 33,
+          "extra": 0,
+          "by_view": {}
+        },
+        "5": {
+          "all": 677,
+          "usable": 635,
+          "direct": 249,
+          "mean": 338,
+          "absent": 48,
+          "extra": 0,
+          "by_view": {}
+        },
+        "8": {
+          "all": 1109,
+          "usable": 1029,
+          "direct": 463,
+          "mean": 510,
+          "absent": 56,
+          "extra": 0,
+          "by_view": {}
+        }
+      },
+      {
+        "3": {
+          "all": 960,
+          "usable": 833,
+          "direct": 353,
+          "mean": 480,
+          "absent": 0,
+          "extra": 271,
+          "by_view": {
+            "site_18": 271
+          }
+        },
+        "5": {
+          "all": 1544,
+          "usable": 1331,
+          "direct": 617,
+          "mean": 714,
+          "absent": 0,
+          "extra": 380,
+          "by_view": {
+            "site_18": 380
+          }
+        },
+        "8": {
+          "all": 2458,
+          "usable": 2092,
+          "direct": 1120,
+          "mean": 972,
+          "absent": 0,
+          "extra": 481,
+          "by_view": {
+            "site_18": 481
+          }
+        }
+      }
+    ],
+    "longest_gap": [
+      [
+        4,
+        4
+      ],
+      [
+        12,
+        10
+      ]
+    ]
+  },
+  "site_11": {
+    "disc": {
+      "all": 113,
+      "usable": 58,
+      "direct": 0,
+      "mean": 0,
+      "absent": 58,
+      "extra": 0,
+      "by_view": {}
+    },
+    "r25": {
+      "all": 1961,
+      "usable": 1678,
+      "direct": 827,
+      "mean": 793,
+      "absent": 58,
+      "extra": 0,
+      "by_view": {}
+    }
+  },
+  "site_12": {
+    "disc": {
+      "all": 113,
+      "usable": 16,
+      "direct": 0,
+      "mean": 0,
+      "absent": 16,
+      "extra": 0,
+      "by_view": {}
+    },
+    "r25": {
+      "all": 1961,
+      "usable": 1502,
+      "direct": 827,
+      "mean": 659,
+      "absent": 16,
+      "extra": 0,
+      "by_view": {}
+    },
+    "tracks": [
+      {
+        "3": {
+          "all": 442,
+          "usable": 442,
+          "direct": 124,
+          "mean": 312,
+          "absent": 6,
+          "extra": 0,
+          "by_view": {}
+        },
+        "5": {
+          "all": 782,
+          "usable": 782,
+          "direct": 228,
+          "mean": 535,
+          "absent": 19,
+          "extra": 0,
+          "by_view": {}
+        },
+        "8": {
+          "all": 1255,
+          "usable": 1255,
+          "direct": 404,
+          "mean": 826,
+          "absent": 25,
+          "extra": 0,
+          "by_view": {}
+        }
+      },
+      {
+        "3": {
+          "all": 341,
+          "usable": 341,
+          "direct": 329,
+          "mean": 12,
+          "absent": 0,
+          "extra": 0,
+          "by_view": {}
+        },
+        "5": {
+          "all": 603,
+          "usable": 603,
+          "direct": 532,
+          "mean": 71,
+          "absent": 0,
+          "extra": 0,
+          "by_view": {}
+        },
+        "8": {
+          "all": 989,
+          "usable": 989,
+          "direct": 764,
+          "mean": 225,
+          "absent": 0,
+          "extra": 0,
+          "by_view": {}
+        }
+      }
+    ],
+    "longest_gap": [
+      [
+        34,
+        34
+      ],
+      [
+        0,
+        0
+      ]
+    ]
+  },
+  "site_13": {
+    "disc": {
+      "all": 113,
+      "usable": 60,
+      "direct": 0,
+      "mean": 0,
+      "absent": 60,
+      "extra": 0,
+      "by_view": {}
+    },
+    "r25": {
+      "all": 1961,
+      "usable": 1680,
+      "direct": 827,
+      "mean": 793,
+      "absent": 60,
+      "extra": 0,
+      "by_view": {}
+    }
+  },
+  "site_14": {
+    "disc": {
+      "all": 113,
+      "usable": 22,
+      "direct": 0,
+      "mean": 0,
+      "absent": 22,
+      "extra": 0,
+      "by_view": {}
+    },
+    "r25": {
+      "all": 1961,
+      "usable": 1443,
+      "direct": 827,
+      "mean": 594,
+      "absent": 22,
+      "extra": 0,
+      "by_view": {}
+    }
+  },
+  "site_15": {
+    "disc": {
+      "all": 113,
+      "usable": 47,
+      "direct": 0,
+      "mean": 0,
+      "absent": 47,
+      "extra": 0,
+      "by_view": {}
+    },
+    "r25": {
+      "all": 1961,
+      "usable": 1637,
+      "direct": 827,
+      "mean": 763,
+      "absent": 47,
+      "extra": 0,
+      "by_view": {}
+    }
+  },
+  "site_16": {
+    "disc": {
+      "all": 113,
+      "usable": 37,
+      "direct": 0,
+      "mean": 0,
+      "absent": 37,
+      "extra": 0,
+      "by_view": {}
+    },
+    "r25": {
+      "all": 1961,
+      "usable": 1617,
+      "direct": 827,
+      "mean": 753,
+      "absent": 37,
+      "extra": 0,
+      "by_view": {}
+    }
+  },
+  "site_17": {
+    "disc": {
+      "all": 113,
+      "usable": 57,
+      "direct": 0,
+      "mean": 0,
+      "absent": 57,
+      "extra": 57,
+      "by_view": {
+        "site_19": 57
+      }
+    },
+    "r25": {
+      "all": 1961,
+      "usable": 1660,
+      "direct": 827,
+      "mean": 776,
+      "absent": 57,
+      "extra": 580,
+      "by_view": {
+        "site_01": 120,
+        "site_03": 27,
+        "site_19": 550
+      }
+    },
+    "tracks": [
+      {
+        "3": {
+          "all": 927,
+          "usable": 884,
+          "direct": 144,
+          "mean": 689,
+          "absent": 51,
+          "extra": 658,
+          "by_view": {
+            "site_01": 32,
+            "site_03": 216,
+            "site_19": 652
+          }
+        },
+        "5": {
+          "all": 1555,
+          "usable": 1493,
+          "direct": 255,
+          "mean": 1149,
+          "absent": 89,
+          "extra": 1097,
+          "by_view": {
+            "site_01": 92,
+            "site_03": 363,
+            "site_19": 1073
+          }
+        },
+        "8": {
+          "all": 2446,
+          "usable": 2354,
+          "direct": 487,
+          "mean": 1749,
+          "absent": 118,
+          "extra": 1632,
+          "by_view": {
+            "site_01": 196,
+            "site_03": 578,
+            "site_19": 1573
+          }
+        }
+      },
+      {
+        "3": {
+          "all": 954,
+          "usable": 954,
+          "direct": 243,
+          "mean": 704,
+          "absent": 7,
+          "extra": 680,
+          "by_view": {
+            "site_01": 300,
+            "site_03": 304,
+            "site_19": 481
+          }
+        },
+        "5": {
+          "all": 1618,
+          "usable": 1618,
+          "direct": 403,
+          "mean": 1185,
+          "absent": 30,
+          "extra": 1156,
+          "by_view": {
+            "site_01": 485,
+            "site_03": 498,
+            "site_19": 824
+          }
+        },
+        "8": {
+          "all": 2529,
+          "usable": 2517,
+          "direct": 612,
+          "mean": 1841,
+          "absent": 64,
+          "extra": 1814,
+          "by_view": {
+            "site_01": 696,
+            "site_03": 802,
+            "site_19": 1315
+          }
+        }
+      }
+    ],
+    "longest_gap": [
+      [
+        31,
+        0
+      ],
+      [
+        41,
+        0
+      ]
+    ]
+  },
+  "site_18": {
+    "disc": {
+      "all": 113,
+      "usable": 62,
+      "direct": 0,
+      "mean": 0,
+      "absent": 62,
+      "extra": 0,
+      "by_view": {}
+    },
+    "r25": {
+      "all": 1961,
+      "usable": 1671,
+      "direct": 827,
+      "mean": 782,
+      "absent": 62,
+      "extra": 0,
+      "by_view": {}
+    }
+  },
+  "site_19": {
+    "disc": {
+      "all": 113,
+      "usable": 60,
+      "direct": 0,
+      "mean": 0,
+      "absent": 60,
+      "extra": 34,
+      "by_view": {
+        "site_17": 34
+      }
+    },
+    "r25": {
+      "all": 1961,
+      "usable": 1659,
+      "direct": 827,
+      "mean": 772,
+      "absent": 60,
+      "extra": 459,
+      "by_view": {
+        "site_01": 120,
+        "site_17": 403
+      }
+    }
+  },
+  "site_20": {
+    "disc": {
+      "all": 113,
+      "usable": 63,
+      "direct": 0,
+      "mean": 0,
+      "absent": 63,
+      "extra": 0,
+      "by_view": {}
+    },
+    "r25": {
+      "all": 1961,
+      "usable": 1666,
+      "direct": 827,
+      "mean": 776,
+      "absent": 63,
+      "extra": 0,
+      "by_view": {}
+    },
+    "tracks": [
+      {
+        "3": {
+          "all": 871,
+          "usable": 738,
+          "direct": 95,
+          "mean": 593,
+          "absent": 50,
+          "extra": 0,
+          "by_view": {}
+        },
+        "5": {
+          "all": 1460,
+          "usable": 1233,
+          "direct": 210,
+          "mean": 961,
+          "absent": 62,
+          "extra": 0,
+          "by_view": {}
+        },
+        "8": {
+          "all": 2304,
+          "usable": 1949,
+          "direct": 484,
+          "mean": 1402,
+          "absent": 63,
+          "extra": 0,
+          "by_view": {}
+        }
+      },
+      {
+        "3": {
+          "all": 933,
+          "usable": 933,
+          "direct": 209,
+          "mean": 724,
+          "absent": 0,
+          "extra": 0,
+          "by_view": {}
+        },
+        "5": {
+          "all": 1581,
+          "usable": 1581,
+          "direct": 357,
+          "mean": 1224,
+          "absent": 0,
+          "extra": 0,
+          "by_view": {}
+        },
+        "8": {
+          "all": 2468,
+          "usable": 2468,
+          "direct": 612,
+          "mean": 1856,
+          "absent": 0,
+          "extra": 0,
+          "by_view": {}
+        }
+      }
+    ],
+    "longest_gap": [
+      [
+        23,
+        23
+      ],
+      [
+        33,
+        33
+      ]
+    ]
+  },
+  "site_21": {
+    "disc": {
+      "all": 113,
+      "usable": 67,
+      "direct": 0,
+      "mean": 0,
+      "absent": 67,
+      "extra": 20,
+      "by_view": {
+        "site_07": 20
+      }
+    },
+    "r25": {
+      "all": 1961,
+      "usable": 1662,
+      "direct": 827,
+      "mean": 768,
+      "absent": 67,
+      "extra": 280,
+      "by_view": {
+        "site_07": 280
+      }
+    }
+  },
+  "site_22": {
+    "disc": {
+      "all": 113,
+      "usable": 50,
+      "direct": 0,
+      "mean": 0,
+      "absent": 50,
+      "extra": 0,
+      "by_view": {}
+    },
+    "r25": {
+      "all": 1961,
+      "usable": 1658,
+      "direct": 827,
+      "mean": 781,
+      "absent": 50,
+      "extra": 0,
+      "by_view": {}
+    },
+    "tracks": [
+      {
+        "3": {
+          "all": 336,
+          "usable": 261,
+          "direct": 224,
+          "mean": 9,
+          "absent": 28,
+          "extra": 0,
+          "by_view": {}
+        },
+        "5": {
+          "all": 588,
+          "usable": 464,
+          "direct": 375,
+          "mean": 51,
+          "absent": 38,
+          "extra": 0,
+          "by_view": {}
+        },
+        "8": {
+          "all": 970,
+          "usable": 802,
+          "direct": 579,
+          "mean": 173,
+          "absent": 50,
+          "extra": 0,
+          "by_view": {}
+        }
+      },
+      {
+        "3": {
+          "all": 1061,
+          "usable": 1061,
+          "direct": 500,
+          "mean": 561,
+          "absent": 0,
+          "extra": 1,
+          "by_view": {
+            "site_10": 1
+          }
+        },
+        "5": {
+          "all": 1821,
+          "usable": 1821,
+          "direct": 853,
+          "mean": 968,
+          "absent": 0,
+          "extra": 17,
+          "by_view": {
+            "site_10": 17
+          }
+        },
+        "8": {
+          "all": 2841,
+          "usable": 2841,
+          "direct": 1321,
+          "mean": 1518,
+          "absent": 2,
+          "extra": 61,
+          "by_view": {
+            "site_10": 61
+          }
+        }
+      }
+    ],
+    "longest_gap": [
+      [
+        0,
+        0
+      ],
+      [
+        27,
+        27
+      ]
+    ]
+  }
+}

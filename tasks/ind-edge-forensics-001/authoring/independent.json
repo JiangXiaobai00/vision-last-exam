@@ -1,332 +1,1019 @@
 {
+  "observations": 88,
+  "direct_including_repeats": 5253347,
+  "minimum_runner_up_MAE": 8.463623046875,
   "sites": {
     "site_01": {
       "field": "field_05",
-      "origin": [
+      "xy": [
         1089,
         2737
       ],
       "code": "A",
-      "next_MAE": 24.1584,
-      "transform": [
-        true,
-        true,
-        false
+      "views": [
+        {
+          "op": [
+            true,
+            true,
+            false
+          ],
+          "runner": 27.583251953125,
+          "pixels": 50887
+        },
+        {
+          "op": [
+            false,
+            false,
+            false
+          ],
+          "runner": 28.249267578125,
+          "pixels": 44895
+        },
+        {
+          "op": [
+            true,
+            false,
+            true
+          ],
+          "runner": 24.037109375,
+          "pixels": 41892
+        },
+        {
+          "op": [
+            false,
+            true,
+            true
+          ],
+          "runner": 23.370361328125,
+          "pixels": 46049
+        }
       ]
     },
     "site_02": {
       "field": "field_09",
-      "origin": [
+      "xy": [
         910,
         777
       ],
       "code": "A",
-      "next_MAE": 21.5112,
-      "transform": [
-        false,
-        true,
-        true
+      "views": [
+        {
+          "op": [
+            true,
+            true,
+            false
+          ],
+          "runner": 20.57470703125,
+          "pixels": 75328
+        },
+        {
+          "op": [
+            false,
+            false,
+            false
+          ],
+          "runner": 19.287109375,
+          "pixels": 74835
+        },
+        {
+          "op": [
+            true,
+            false,
+            true
+          ],
+          "runner": 19.521484375,
+          "pixels": 71528
+        },
+        {
+          "op": [
+            false,
+            true,
+            true
+          ],
+          "runner": 20.871337890625,
+          "pixels": 72163
+        }
       ]
     },
     "site_03": {
       "field": "field_05",
-      "origin": [
+      "xy": [
         1232,
         2527
       ],
       "code": "F",
-      "next_MAE": 15.6545,
-      "transform": [
-        true,
-        true,
-        true
+      "views": [
+        {
+          "op": [
+            false,
+            false,
+            true
+          ],
+          "runner": 17.980712890625,
+          "pixels": 50887
+        },
+        {
+          "op": [
+            false,
+            true,
+            false
+          ],
+          "runner": 17.037353515625,
+          "pixels": 44895
+        },
+        {
+          "op": [
+            false,
+            false,
+            true
+          ],
+          "runner": 20.66943359375,
+          "pixels": 41892
+        },
+        {
+          "op": [
+            false,
+            true,
+            false
+          ],
+          "runner": 17.488525390625,
+          "pixels": 46049
+        }
       ]
     },
     "site_04": {
       "field": "field_09",
-      "origin": [
+      "xy": [
         1174,
         602
       ],
       "code": "F",
-      "next_MAE": 22.9331,
-      "transform": [
-        true,
-        true,
-        false
+      "views": [
+        {
+          "op": [
+            true,
+            true,
+            false
+          ],
+          "runner": 27.299560546875,
+          "pixels": 50887
+        },
+        {
+          "op": [
+            false,
+            false,
+            false
+          ],
+          "runner": 26.837890625,
+          "pixels": 44895
+        },
+        {
+          "op": [
+            true,
+            false,
+            true
+          ],
+          "runner": 18.38916015625,
+          "pixels": 41892
+        },
+        {
+          "op": [
+            false,
+            true,
+            true
+          ],
+          "runner": 22.68017578125,
+          "pixels": 46049
+        }
       ]
     },
     "site_05": {
       "field": "field_03",
-      "origin": [
+      "xy": [
         353,
         1692
       ],
       "code": "C",
-      "next_MAE": 23.1233,
-      "transform": [
-        false,
-        true,
-        false
+      "views": [
+        {
+          "op": [
+            false,
+            false,
+            false
+          ],
+          "runner": 23.994140625,
+          "pixels": 50887
+        },
+        {
+          "op": [
+            true,
+            false,
+            true
+          ],
+          "runner": 25.852294921875,
+          "pixels": 44895
+        },
+        {
+          "op": [
+            false,
+            true,
+            true
+          ],
+          "runner": 26.543212890625,
+          "pixels": 41892
+        },
+        {
+          "op": [
+            true,
+            true,
+            false
+          ],
+          "runner": 25.761474609375,
+          "pixels": 46049
+        }
       ]
     },
     "site_06": {
       "field": "field_08",
-      "origin": [
+      "xy": [
         1055,
         1806
       ],
       "code": "A",
-      "next_MAE": 19.229,
-      "transform": [
-        false,
-        false,
-        true
+      "views": [
+        {
+          "op": [
+            false,
+            true,
+            true
+          ],
+          "runner": 18.902587890625,
+          "pixels": 50887
+        },
+        {
+          "op": [
+            false,
+            false,
+            false
+          ],
+          "runner": 22.08154296875,
+          "pixels": 44895
+        },
+        {
+          "op": [
+            false,
+            true,
+            true
+          ],
+          "runner": 17.947509765625,
+          "pixels": 41892
+        },
+        {
+          "op": [
+            false,
+            false,
+            false
+          ],
+          "runner": 17.95458984375,
+          "pixels": 46049
+        }
       ]
     },
     "site_07": {
       "field": "field_06",
-      "origin": [
+      "xy": [
         2650,
         1578
       ],
       "code": "A",
-      "next_MAE": 23.4155,
-      "transform": [
-        true,
-        true,
-        true
+      "views": [
+        {
+          "op": [
+            false,
+            false,
+            true
+          ],
+          "runner": 22.1591796875,
+          "pixels": 75328
+        },
+        {
+          "op": [
+            false,
+            true,
+            false
+          ],
+          "runner": 22.65966796875,
+          "pixels": 74835
+        },
+        {
+          "op": [
+            false,
+            false,
+            true
+          ],
+          "runner": 21.014404296875,
+          "pixels": 71528
+        },
+        {
+          "op": [
+            false,
+            true,
+            false
+          ],
+          "runner": 20.247314453125,
+          "pixels": 72163
+        }
       ]
     },
     "site_08": {
       "field": "field_04",
-      "origin": [
+      "xy": [
         2175,
         524
       ],
       "code": "P",
-      "next_MAE": 14.9104,
-      "transform": [
-        true,
-        true,
-        false
+      "views": [
+        {
+          "op": [
+            true,
+            true,
+            true
+          ],
+          "runner": 16.43212890625,
+          "pixels": 75328
+        },
+        {
+          "op": [
+            false,
+            false,
+            true
+          ],
+          "runner": 15.76611328125,
+          "pixels": 74835
+        },
+        {
+          "op": [
+            true,
+            false,
+            false
+          ],
+          "runner": 16.4931640625,
+          "pixels": 71528
+        },
+        {
+          "op": [
+            false,
+            true,
+            false
+          ],
+          "runner": 17.077880859375,
+          "pixels": 72163
+        }
       ]
     },
     "site_09": {
       "field": "field_02",
-      "origin": [
+      "xy": [
         2612,
         2860
       ],
       "code": "A",
-      "next_MAE": 12.8538,
-      "transform": [
-        true,
-        true,
-        false
+      "views": [
+        {
+          "op": [
+            true,
+            true,
+            false
+          ],
+          "runner": 13.52880859375,
+          "pixels": 50887
+        },
+        {
+          "op": [
+            true,
+            false,
+            true
+          ],
+          "runner": 12.335205078125,
+          "pixels": 44895
+        },
+        {
+          "op": [
+            true,
+            true,
+            false
+          ],
+          "runner": 12.24560546875,
+          "pixels": 41892
+        },
+        {
+          "op": [
+            true,
+            false,
+            true
+          ],
+          "runner": 13.478515625,
+          "pixels": 46049
+        }
       ]
     },
     "site_10": {
       "field": "field_10",
-      "origin": [
+      "xy": [
         2736,
         438
       ],
       "code": "A",
-      "next_MAE": 25.897,
-      "transform": [
-        false,
-        true,
-        true
+      "views": [
+        {
+          "op": [
+            false,
+            false,
+            true
+          ],
+          "runner": 22.1787109375,
+          "pixels": 75328
+        },
+        {
+          "op": [
+            true,
+            false,
+            false
+          ],
+          "runner": 19.01513671875,
+          "pixels": 74835
+        },
+        {
+          "op": [
+            false,
+            true,
+            false
+          ],
+          "runner": 18.855712890625,
+          "pixels": 71528
+        },
+        {
+          "op": [
+            true,
+            true,
+            true
+          ],
+          "runner": 20.8427734375,
+          "pixels": 72163
+        }
       ]
     },
     "site_11": {
       "field": "field_08",
-      "origin": [
+      "xy": [
         1343,
         1563
       ],
       "code": "F",
-      "next_MAE": 22.0481,
-      "transform": [
-        true,
-        true,
-        true
+      "views": [
+        {
+          "op": [
+            false,
+            false,
+            true
+          ],
+          "runner": 23.900634765625,
+          "pixels": 75328
+        },
+        {
+          "op": [
+            false,
+            true,
+            false
+          ],
+          "runner": 25.765380859375,
+          "pixels": 74835
+        },
+        {
+          "op": [
+            false,
+            false,
+            true
+          ],
+          "runner": 23.042724609375,
+          "pixels": 71528
+        },
+        {
+          "op": [
+            false,
+            true,
+            false
+          ],
+          "runner": 21.9990234375,
+          "pixels": 72163
+        }
       ]
     },
     "site_12": {
       "field": "field_07",
-      "origin": [
+      "xy": [
         819,
         779
       ],
       "code": "A",
-      "next_MAE": 23.1863,
-      "transform": [
-        true,
-        true,
-        true
+      "views": [
+        {
+          "op": [
+            true,
+            true,
+            false
+          ],
+          "runner": 24.117431640625,
+          "pixels": 50887
+        },
+        {
+          "op": [
+            false,
+            false,
+            false
+          ],
+          "runner": 24.275390625,
+          "pixels": 44895
+        },
+        {
+          "op": [
+            true,
+            false,
+            true
+          ],
+          "runner": 24.972412109375,
+          "pixels": 41892
+        },
+        {
+          "op": [
+            false,
+            true,
+            true
+          ],
+          "runner": 22.290283203125,
+          "pixels": 46049
+        }
       ]
     },
     "site_13": {
       "field": "field_02",
-      "origin": [
+      "xy": [
         2834,
         2633
       ],
       "code": "F",
-      "next_MAE": 9.0444,
-      "transform": [
-        false,
-        true,
-        true
+      "views": [
+        {
+          "op": [
+            false,
+            false,
+            true
+          ],
+          "runner": 8.93505859375,
+          "pixels": 75328
+        },
+        {
+          "op": [
+            true,
+            false,
+            false
+          ],
+          "runner": 9.908935546875,
+          "pixels": 74835
+        },
+        {
+          "op": [
+            false,
+            true,
+            false
+          ],
+          "runner": 10.385498046875,
+          "pixels": 71528
+        },
+        {
+          "op": [
+            true,
+            true,
+            true
+          ],
+          "runner": 8.463623046875,
+          "pixels": 72163
+        }
       ]
     },
     "site_14": {
       "field": "field_01",
-      "origin": [
+      "xy": [
         2058,
         1598
       ],
       "code": "A",
-      "next_MAE": 30.8267,
-      "transform": [
-        true,
-        true,
-        true
+      "views": [
+        {
+          "op": [
+            true,
+            true,
+            false
+          ],
+          "runner": 31.43896484375,
+          "pixels": 50887
+        },
+        {
+          "op": [
+            true,
+            false,
+            true
+          ],
+          "runner": 33.644775390625,
+          "pixels": 44895
+        },
+        {
+          "op": [
+            true,
+            true,
+            false
+          ],
+          "runner": 29.64111328125,
+          "pixels": 41892
+        },
+        {
+          "op": [
+            true,
+            false,
+            true
+          ],
+          "runner": 35.468017578125,
+          "pixels": 46049
+        }
       ]
     },
     "site_15": {
       "field": "field_06",
-      "origin": [
+      "xy": [
         2509,
         1764
       ],
       "code": "A",
-      "next_MAE": 30.354,
-      "transform": [
-        true,
-        true,
-        false
+      "views": [
+        {
+          "op": [
+            false,
+            false,
+            false
+          ],
+          "runner": 26.168212890625,
+          "pixels": 75328
+        },
+        {
+          "op": [
+            true,
+            false,
+            true
+          ],
+          "runner": 26.83203125,
+          "pixels": 74835
+        },
+        {
+          "op": [
+            false,
+            true,
+            true
+          ],
+          "runner": 27.581298828125,
+          "pixels": 71528
+        },
+        {
+          "op": [
+            true,
+            true,
+            false
+          ],
+          "runner": 25.052734375,
+          "pixels": 72163
+        }
       ]
     },
     "site_16": {
       "field": "field_08",
-      "origin": [
+      "xy": [
         1286,
         1281
       ],
       "code": "A",
-      "next_MAE": 20.6963,
-      "transform": [
-        true,
-        true,
-        true
+      "views": [
+        {
+          "op": [
+            false,
+            false,
+            true
+          ],
+          "runner": 23.231689453125,
+          "pixels": 75328
+        },
+        {
+          "op": [
+            false,
+            true,
+            false
+          ],
+          "runner": 22.7255859375,
+          "pixels": 74835
+        },
+        {
+          "op": [
+            false,
+            false,
+            true
+          ],
+          "runner": 21.593994140625,
+          "pixels": 71528
+        },
+        {
+          "op": [
+            false,
+            true,
+            false
+          ],
+          "runner": 21.30126953125,
+          "pixels": 72163
+        }
       ]
     },
     "site_17": {
       "field": "field_05",
-      "origin": [
+      "xy": [
         1201,
         2702
       ],
       "code": "C",
-      "next_MAE": 33.7539,
-      "transform": [
-        false,
-        true,
-        true
+      "views": [
+        {
+          "op": [
+            false,
+            false,
+            true
+          ],
+          "runner": 31.13232421875,
+          "pixels": 75328
+        },
+        {
+          "op": [
+            false,
+            true,
+            false
+          ],
+          "runner": 30.90478515625,
+          "pixels": 74835
+        },
+        {
+          "op": [
+            false,
+            false,
+            true
+          ],
+          "runner": 29.821533203125,
+          "pixels": 71528
+        },
+        {
+          "op": [
+            false,
+            true,
+            false
+          ],
+          "runner": 28.66455078125,
+          "pixels": 72163
+        }
       ]
     },
     "site_18": {
       "field": "field_10",
-      "origin": [
+      "xy": [
         2775,
         232
       ],
       "code": "F",
-      "next_MAE": 31.2979,
-      "transform": [
-        false,
-        true,
-        true
+      "views": [
+        {
+          "op": [
+            true,
+            true,
+            false
+          ],
+          "runner": 25.7001953125,
+          "pixels": 50887
+        },
+        {
+          "op": [
+            true,
+            false,
+            true
+          ],
+          "runner": 28.284912109375,
+          "pixels": 44895
+        },
+        {
+          "op": [
+            true,
+            true,
+            false
+          ],
+          "runner": 25.6279296875,
+          "pixels": 41892
+        },
+        {
+          "op": [
+            true,
+            false,
+            true
+          ],
+          "runner": 28.5625,
+          "pixels": 46049
+        }
       ]
     },
     "site_19": {
       "field": "field_05",
-      "origin": [
+      "xy": [
         1148,
         2732
       ],
       "code": "P",
-      "next_MAE": 35.2122,
-      "transform": [
-        false,
-        true,
-        true
+      "views": [
+        {
+          "op": [
+            false,
+            false,
+            true
+          ],
+          "runner": 35.66845703125,
+          "pixels": 50887
+        },
+        {
+          "op": [
+            false,
+            true,
+            false
+          ],
+          "runner": 39.995849609375,
+          "pixels": 44895
+        },
+        {
+          "op": [
+            false,
+            false,
+            true
+          ],
+          "runner": 33.59130859375,
+          "pixels": 41892
+        },
+        {
+          "op": [
+            false,
+            true,
+            false
+          ],
+          "runner": 34.526611328125,
+          "pixels": 46049
+        }
       ]
     },
     "site_20": {
       "field": "field_09",
-      "origin": [
+      "xy": [
         1190,
         438
       ],
       "code": "A",
-      "next_MAE": 24.0525,
-      "transform": [
-        true,
-        true,
-        true
+      "views": [
+        {
+          "op": [
+            false,
+            false,
+            false
+          ],
+          "runner": 14.703125,
+          "pixels": 50887
+        },
+        {
+          "op": [
+            true,
+            false,
+            true
+          ],
+          "runner": 17.468017578125,
+          "pixels": 44895
+        },
+        {
+          "op": [
+            false,
+            true,
+            true
+          ],
+          "runner": 16.74169921875,
+          "pixels": 41892
+        },
+        {
+          "op": [
+            true,
+            true,
+            false
+          ],
+          "runner": 11.56689453125,
+          "pixels": 46049
+        }
       ]
     },
     "site_21": {
       "field": "field_06",
-      "origin": [
+      "xy": [
         2736,
         1525
       ],
       "code": "F",
-      "next_MAE": 30.4895,
-      "transform": [
-        false,
-        true,
-        true
+      "views": [
+        {
+          "op": [
+            false,
+            false,
+            true
+          ],
+          "runner": 25.60009765625,
+          "pixels": 75328
+        },
+        {
+          "op": [
+            false,
+            true,
+            false
+          ],
+          "runner": 26.65625,
+          "pixels": 74835
+        },
+        {
+          "op": [
+            false,
+            false,
+            true
+          ],
+          "runner": 25.082275390625,
+          "pixels": 71528
+        },
+        {
+          "op": [
+            false,
+            true,
+            false
+          ],
+          "runner": 25.218017578125,
+          "pixels": 72163
+        }
       ]
     },
     "site_22": {
       "field": "field_10",
-      "origin": [
+      "xy": [
         2749,
         641
       ],
       "code": "A",
-      "next_MAE": 32.2437,
-      "transform": [
-        false,
-        true,
-        true
+      "views": [
+        {
+          "op": [
+            true,
+            true,
+            false
+          ],
+          "runner": 29.91650390625,
+          "pixels": 75328
+        },
+        {
+          "op": [
+            true,
+            false,
+            true
+          ],
+          "runner": 28.466796875,
+          "pixels": 74835
+        },
+        {
+          "op": [
+            true,
+            true,
+            false
+          ],
+          "runner": 29.19189453125,
+          "pixels": 71528
+        },
+        {
+          "op": [
+            true,
+            false,
+            true
+          ],
+          "runner": 29.70751953125,
+          "pixels": 72163
+        }
       ]
     }
-  },
-  "exact_pixels": 1681834,
-  "runnerup": 9.0444,
-  "radius_counts": {
-    "0": 46667,
-    "1": 3951,
-    "2": 2330,
-    "3": 1105,
-    "4": 1771,
-    "5": 1548,
-    "6": 1941,
-    "8": 3019,
-    "10": 2525,
-    "12": 2401,
-    "15": 2238,
-    "18": 1668,
-    "22": 2051,
-    "26": 1667,
-    "30": 1565,
-    "255": 26594
   }
 }

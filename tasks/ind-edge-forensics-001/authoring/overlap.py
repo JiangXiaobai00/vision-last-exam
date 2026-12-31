@@ -3,10 +3,11 @@ from pathlib import Path
 import itertools,json,numpy as np,cv2 as cv,collections
 from PIL import Image
 a=Path(__file__).resolve().parent.parent/'environment/assets'
-r=np.asarray(Image.open(a/'radius.png'))
-mask=cv.erode((r==0).astype('uint8'),np.ones((5,5),'uint8'),borderType=cv.BORDER_CONSTANT,borderValue=0)
+from align import combine
 def feature(f):
- z=np.asarray(Image.open(f))[:,:,0]
+ g,_=combine(np.asarray(Image.open(f).convert("RGB")))
+ z=np.maximum(0,g).astype("uint8")
+ mask=cv.erode((g>=0).astype('uint8'),np.ones((5,5),'uint8'),borderType=cv.BORDER_CONSTANT,borderValue=0)
  # canonical orientation via unique corners. No lossy descriptor is used for matching.
  yy,xx=np.where(mask)
  v=np.lib.stride_tricks.sliding_window_view(z,(5,5))[yy-2,xx-2]

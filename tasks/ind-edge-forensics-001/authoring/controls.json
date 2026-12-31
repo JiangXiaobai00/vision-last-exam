@@ -1,12 +1,72 @@
 {
+  "views": {
+    "raw_mask": {
+      "counts": [
+        {
+          "A": 6,
+          "P": 1,
+          "F": 3,
+          "C": 1
+        },
+        {
+          "A": 6,
+          "F": 3,
+          "C": 1,
+          "P": 1
+        }
+      ],
+      "majority_ceiling": 12,
+      "all_correct": 0
+    },
+    "aligned_mask": {
+      "counts": [
+        {
+          "A": 3,
+          "F": 2,
+          "C": 1
+        },
+        {
+          "A": 3,
+          "P": 1,
+          "F": 1
+        },
+        {
+          "F": 2,
+          "A": 3,
+          "P": 1
+        },
+        {
+          "A": 3,
+          "F": 1,
+          "C": 1
+        }
+      ],
+      "majority_ceiling": 12,
+      "all_correct": 0
+    },
+    "matched_turns": {
+      "counts": [
+        {
+          "F": 4,
+          "A": 6,
+          "C": 1,
+          "P": 1
+        },
+        {
+          "A": 6,
+          "F": 2,
+          "C": 1,
+          "P": 1
+        }
+      ],
+      "majority_ceiling": 12,
+      "all_correct": 0
+    }
+  },
   "sites": 22,
-  "mask_digests": 1,
-  "red_or_orange_pixels": 0,
-  "site_bytes": 309605,
-  "mask_pixels": 26594,
-  "direct_pixels": 46667,
-  "pooled_pixels": 29780,
-  "substitutions": 66,
+  "site_bytes": 413786,
+  "metadata_variants": 1,
+  "single_wrong": 66,
   "invalid": 220,
   "omitted": 22,
   "guesses": {
@@ -122,25 +182,5 @@
       4,
       0
     ]
-  },
-  "16": [
-    285,
-    399,
-    113
-  ],
-  "32": [
-    1234,
-    1834,
-    141
-  ],
-  "64": [
-    4361,
-    6636,
-    1856
-  ],
-  "128": [
-    23532,
-    16349,
-    11552
-  ]
+  }
 }

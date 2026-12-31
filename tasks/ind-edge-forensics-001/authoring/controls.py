@@ -1,31 +1,32 @@
-"""Check same layout without access to publication metadata. Grades only after features are fixed."""
+"""Metadata, layout and post-alignment diagnostics. No model calls."""
 from pathlib import Path
 import hashlib,os,json,copy,runpy,collections,itertools,struct
 from PIL import Image
 import numpy as np
+from align import combine
 d=Path(__file__).resolve().parent.parent
 a=d/'environment/assets'
 def digest(x):return hashlib.sha256(x).hexdigest()
-sig=set();visible={};probe=[]
-radius=np.asarray(Image.open(a/'radius.png'))
+sig=set();before={};after={};probe=[];turns={}
 for f in sorted(a.glob('site_*.png')):
-    im=Image.open(f);arr=np.asarray(im)
-    assert not im.info and not im.getexif() and im.mode=='RGB' and im.size==(321,321)
-    rr,gg,bb=arr.astype('int16').transpose(2,0,1)
-    assert not ((rr-gg>0)|(rr-bb>0)).any()
-    withheld=(rr!=gg)|(gg!=bb)
-    assert np.array_equal(withheld,radius==255)
+    im=Image.open(f);arr=np.asarray(im.convert('RGB'))
+    assert not im.info and not im.getexif() and im.mode=='P' and im.size==(642,642)
+    withheld=np.ptp(arr,axis=2)!=0
+    assert np.array_equal(withheld,np.asarray(im)==0)
     assert np.all(arr[withheld]==[26,44,65])
     raw=f.read_bytes();i=8;chunks=[]
     while i<len(raw):
         size=struct.unpack('>I',raw[i:i+4])[0]
         chunks.append((raw[i+4:i+8].decode(),size))
         i+=12+size
-    assert i==len(raw) and set(v[0]for v in chunks)=={'IHDR','IDAT','IEND'}
-    sig.add((im.size,im.mode,len(raw),tuple(chunks),digest(withheld.tobytes())))
-    visible[f.stem]=digest(np.where(withheld[:,:,None],arr,128).tobytes())
+    assert i==len(raw) and set(v[0]for v in chunks)=={'IHDR','IDAT','IEND','PLTE'}
+    sig.add((im.size,im.mode,len(raw),tuple(chunks),digest(bytes(im.getpalette()))))
+    before[f.stem]=digest(withheld.tobytes())
+    gray,info=combine(arr)
+    after[f.stem]=digest((gray<0).tobytes())
+    turns[f.stem]=tuple(t['turn'] for t in info)
     probe.append(f.stem)
-assert len(set(visible.values()))==len(sig)==1 and len(probe)==22
+assert len(sig)==1 and len(set(before.values()))==2 and len(probe)==22
 # Fixed non-image guesses, no labels as inputs.
 fixed={c:{'fields':dict.fromkeys(probe,c)}for c in 'ACFP'}
 for pattern in itertools.permutations('ACFP'):
@@ -46,10 +47,11 @@ for k in probe:
     for c in [None,True,1,[],{},'',gold['fields'][k].lower(),'AA','X','A ']:
         b=copy.deepcopy(gold);b['fields'][k]=c;assert score(b)==(0,0)
     b=copy.deepcopy(gold);del b['fields'][k];assert score(b)==(0,0)
-envmask=collections.Counter(int(z)for z in radius.ravel())
-y,x=np.indices(radius.shape)-160
-result={'sites':len(probe),'mask_digests':len(set(visible.values())),'red_or_orange_pixels':0,'site_bytes':next(iter(sig))[2],'mask_pixels':envmask[255],'direct_pixels':envmask[0],'pooled_pixels':int(radius.size-envmask[255]-envmask[0]),'substitutions':n,'invalid':len(probe)*10,'omitted':len(probe),'guesses':scores}
-for r in [16,32,64,128]:
-    v=radius[x*x+y*y<=r*r]
-    result[str(r)]=[int((v==0).sum()),int(((v>0)&(v<255)).sum()),int((v==255).sum())]
-print(json.dumps(result,indent=2))
+def group(z):
+    counts=[collections.Counter(gold['fields'][s] for s,val in z.items() if val==x) for x in sorted(set(z.values()))]
+    upper=sum(max(row.values()) for row in counts)
+    return dict(counts=counts,majority_ceiling=upper,all_correct=int(upper==22))
+views=dict(raw_mask=group(before),aligned_mask=group(after),matched_turns=group(turns))
+assert all(x['majority_ceiling']==12 for x in views.values())
+assert all(x=={'A':6,'C':1,'F':3,'P':1} for x in views['raw_mask']['counts'])
+print(json.dumps(dict(views=views,sites=22,site_bytes=next(iter(sig))[2],metadata_variants=len(sig),single_wrong=n,invalid=220,omitted=22,guesses=scores),indent=2))

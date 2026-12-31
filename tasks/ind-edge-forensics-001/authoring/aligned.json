@@ -1,0 +1,442 @@
+{
+  "site_01": {
+    "pixels": 69583,
+    "alignment": [
+      {
+        "turn": 3,
+        "overlap": 31077,
+        "runner_up_mismatches": 16056
+      },
+      {
+        "turn": 2,
+        "overlap": 25810,
+        "runner_up_mismatches": 17555
+      },
+      {
+        "turn": 1,
+        "overlap": 32802,
+        "runner_up_mismatches": 16802
+      }
+    ]
+  },
+  "site_02": {
+    "pixels": 86424,
+    "alignment": [
+      {
+        "turn": 3,
+        "overlap": 65339,
+        "runner_up_mismatches": 50319
+      },
+      {
+        "turn": 2,
+        "overlap": 60464,
+        "runner_up_mismatches": 50019
+      },
+      {
+        "turn": 1,
+        "overlap": 62762,
+        "runner_up_mismatches": 49718
+      }
+    ]
+  },
+  "site_03": {
+    "pixels": 67684,
+    "alignment": [
+      {
+        "turn": 2,
+        "overlap": 32995,
+        "runner_up_mismatches": 16266
+      },
+      {
+        "turn": 0,
+        "overlap": 32050,
+        "runner_up_mismatches": 17523
+      },
+      {
+        "turn": 2,
+        "overlap": 33376,
+        "runner_up_mismatches": 16938
+      }
+    ]
+  },
+  "site_04": {
+    "pixels": 69583,
+    "alignment": [
+      {
+        "turn": 3,
+        "overlap": 31077,
+        "runner_up_mismatches": 16067
+      },
+      {
+        "turn": 2,
+        "overlap": 25810,
+        "runner_up_mismatches": 17580
+      },
+      {
+        "turn": 1,
+        "overlap": 32802,
+        "runner_up_mismatches": 16834
+      }
+    ]
+  },
+  "site_05": {
+    "pixels": 69583,
+    "alignment": [
+      {
+        "turn": 3,
+        "overlap": 31077,
+        "runner_up_mismatches": 16066
+      },
+      {
+        "turn": 2,
+        "overlap": 25810,
+        "runner_up_mismatches": 17486
+      },
+      {
+        "turn": 1,
+        "overlap": 32802,
+        "runner_up_mismatches": 16736
+      }
+    ]
+  },
+  "site_06": {
+    "pixels": 67684,
+    "alignment": [
+      {
+        "turn": 2,
+        "overlap": 32995,
+        "runner_up_mismatches": 16187
+      },
+      {
+        "turn": 0,
+        "overlap": 32050,
+        "runner_up_mismatches": 17479
+      },
+      {
+        "turn": 2,
+        "overlap": 33376,
+        "runner_up_mismatches": 16846
+      }
+    ]
+  },
+  "site_07": {
+    "pixels": 87639,
+    "alignment": [
+      {
+        "turn": 2,
+        "overlap": 64106,
+        "runner_up_mismatches": 50021
+      },
+      {
+        "turn": 0,
+        "overlap": 59553,
+        "runner_up_mismatches": 49964
+      },
+      {
+        "turn": 2,
+        "overlap": 62680,
+        "runner_up_mismatches": 49739
+      }
+    ]
+  },
+  "site_08": {
+    "pixels": 86424,
+    "alignment": [
+      {
+        "turn": 3,
+        "overlap": 65339,
+        "runner_up_mismatches": 49327
+      },
+      {
+        "turn": 2,
+        "overlap": 60464,
+        "runner_up_mismatches": 49765
+      },
+      {
+        "turn": 1,
+        "overlap": 62762,
+        "runner_up_mismatches": 49426
+      }
+    ]
+  },
+  "site_09": {
+    "pixels": 67684,
+    "alignment": [
+      {
+        "turn": 2,
+        "overlap": 32995,
+        "runner_up_mismatches": 15839
+      },
+      {
+        "turn": 0,
+        "overlap": 32050,
+        "runner_up_mismatches": 17412
+      },
+      {
+        "turn": 2,
+        "overlap": 33376,
+        "runner_up_mismatches": 16461
+      }
+    ]
+  },
+  "site_10": {
+    "pixels": 86424,
+    "alignment": [
+      {
+        "turn": 3,
+        "overlap": 65339,
+        "runner_up_mismatches": 50002
+      },
+      {
+        "turn": 2,
+        "overlap": 60464,
+        "runner_up_mismatches": 49358
+      },
+      {
+        "turn": 1,
+        "overlap": 62762,
+        "runner_up_mismatches": 48925
+      }
+    ]
+  },
+  "site_11": {
+    "pixels": 87639,
+    "alignment": [
+      {
+        "turn": 2,
+        "overlap": 64106,
+        "runner_up_mismatches": 49698
+      },
+      {
+        "turn": 0,
+        "overlap": 59553,
+        "runner_up_mismatches": 49782
+      },
+      {
+        "turn": 2,
+        "overlap": 62680,
+        "runner_up_mismatches": 49852
+      }
+    ]
+  },
+  "site_12": {
+    "pixels": 69583,
+    "alignment": [
+      {
+        "turn": 3,
+        "overlap": 31077,
+        "runner_up_mismatches": 15960
+      },
+      {
+        "turn": 2,
+        "overlap": 25810,
+        "runner_up_mismatches": 17489
+      },
+      {
+        "turn": 1,
+        "overlap": 32802,
+        "runner_up_mismatches": 15737
+      }
+    ]
+  },
+  "site_13": {
+    "pixels": 86424,
+    "alignment": [
+      {
+        "turn": 3,
+        "overlap": 65339,
+        "runner_up_mismatches": 49285
+      },
+      {
+        "turn": 2,
+        "overlap": 60464,
+        "runner_up_mismatches": 48261
+      },
+      {
+        "turn": 1,
+        "overlap": 62762,
+        "runner_up_mismatches": 48125
+      }
+    ]
+  },
+  "site_14": {
+    "pixels": 67684,
+    "alignment": [
+      {
+        "turn": 2,
+        "overlap": 32995,
+        "runner_up_mismatches": 16040
+      },
+      {
+        "turn": 0,
+        "overlap": 32050,
+        "runner_up_mismatches": 17571
+      },
+      {
+        "turn": 2,
+        "overlap": 33376,
+        "runner_up_mismatches": 16725
+      }
+    ]
+  },
+  "site_15": {
+    "pixels": 86424,
+    "alignment": [
+      {
+        "turn": 3,
+        "overlap": 65339,
+        "runner_up_mismatches": 50263
+      },
+      {
+        "turn": 2,
+        "overlap": 60464,
+        "runner_up_mismatches": 50174
+      },
+      {
+        "turn": 1,
+        "overlap": 62762,
+        "runner_up_mismatches": 49903
+      }
+    ]
+  },
+  "site_16": {
+    "pixels": 87639,
+    "alignment": [
+      {
+        "turn": 2,
+        "overlap": 64106,
+        "runner_up_mismatches": 49725
+      },
+      {
+        "turn": 0,
+        "overlap": 59553,
+        "runner_up_mismatches": 49705
+      },
+      {
+        "turn": 2,
+        "overlap": 62680,
+        "runner_up_mismatches": 49402
+      }
+    ]
+  },
+  "site_17": {
+    "pixels": 87639,
+    "alignment": [
+      {
+        "turn": 2,
+        "overlap": 64106,
+        "runner_up_mismatches": 50258
+      },
+      {
+        "turn": 0,
+        "overlap": 59553,
+        "runner_up_mismatches": 50226
+      },
+      {
+        "turn": 2,
+        "overlap": 62680,
+        "runner_up_mismatches": 50270
+      }
+    ]
+  },
+  "site_18": {
+    "pixels": 67684,
+    "alignment": [
+      {
+        "turn": 2,
+        "overlap": 32995,
+        "runner_up_mismatches": 16207
+      },
+      {
+        "turn": 0,
+        "overlap": 32050,
+        "runner_up_mismatches": 17468
+      },
+      {
+        "turn": 2,
+        "overlap": 33376,
+        "runner_up_mismatches": 16855
+      }
+    ]
+  },
+  "site_19": {
+    "pixels": 67684,
+    "alignment": [
+      {
+        "turn": 2,
+        "overlap": 32995,
+        "runner_up_mismatches": 16195
+      },
+      {
+        "turn": 0,
+        "overlap": 32050,
+        "runner_up_mismatches": 17618
+      },
+      {
+        "turn": 2,
+        "overlap": 33376,
+        "runner_up_mismatches": 16875
+      }
+    ]
+  },
+  "site_20": {
+    "pixels": 69583,
+    "alignment": [
+      {
+        "turn": 3,
+        "overlap": 31077,
+        "runner_up_mismatches": 15918
+      },
+      {
+        "turn": 2,
+        "overlap": 25810,
+        "runner_up_mismatches": 17442
+      },
+      {
+        "turn": 1,
+        "overlap": 32802,
+        "runner_up_mismatches": 16460
+      }
+    ]
+  },
+  "site_21": {
+    "pixels": 87639,
+    "alignment": [
+      {
+        "turn": 2,
+        "overlap": 64106,
+        "runner_up_mismatches": 49950
+      },
+      {
+        "turn": 0,
+        "overlap": 59553,
+        "runner_up_mismatches": 50010
+      },
+      {
+        "turn": 2,
+        "overlap": 62680,
+        "runner_up_mismatches": 50143
+      }
+    ]
+  },
+  "site_22": {
+    "pixels": 87639,
+    "alignment": [
+      {
+        "turn": 2,
+        "overlap": 64106,
+        "runner_up_mismatches": 50039
+      },
+      {
+        "turn": 0,
+        "overlap": 59553,
+        "runner_up_mismatches": 50007
+      },
+      {
+        "turn": 2,
+        "overlap": 62680,
+        "runner_up_mismatches": 50051
+      }
+    ]
+  }
+}
