@@ -1434,6 +1434,32 @@ def auto_close_on_human_reject(
     return True
 
 
+def manual_pool_labels(repo: str, pr_number: int, labels: set[str]) -> set[str]:
+    """Only a current label last applied by a person can override computed status."""
+    pool = labels & {"v0.2-candidate", "v0.2-borderline"}
+    if not pool:
+        return set()
+    manual = set()
+    applied = set()
+    events = gh_api(f"repos/{repo}/issues/{pr_number}/events?per_page=100", paginate=True)
+    if not isinstance(events, list):
+        raise ValueError("Cannot determine pool label provenance")
+    for event in events:
+        name = (event.get("label") or {}).get("name")
+        if name not in pool or event.get("event") not in {"labeled", "unlabeled"}:
+            continue
+        actor = event.get("actor") or {}
+        manual.discard(name)
+        applied.discard(name)
+        if event["event"] == "labeled" and actor.get("login"):
+            applied.add(name)
+            if actor.get("type") == "User":
+                manual.add(name)
+    if applied != pool:
+        raise ValueError("Pool labels changed or their application events are unavailable")
+    return manual
+
+
 def handle_pr(
     repo: str,
     pr_number: int,
@@ -1603,15 +1629,16 @@ def handle_pr(
     if category_label == "new-task":
         missing_evidence = missing_new_task_evidence(str(current.get("body") or ""))
 
+    manual_pool = manual_pool_labels(repo, pr_number, current_labels) if category_label == "new-task" else set()
     manual_candidate_hold = (
         category_label == "new-task"
         and ci_conclusion == "success"
-        and "v0.2-candidate" in current_labels
+        and "v0.2-candidate" in manual_pool
         and verdict != "CHANGES_REQUESTED"
         and not stale_reviewers
         and event_kind != "review_requested"
     )
-    has_borderline_signal = ("v0.2-borderline" in current_labels) or bool(borderline_approvers)
+    has_borderline_signal = ("v0.2-borderline" in manual_pool) or bool(borderline_approvers)
     borderline = (
         ci_conclusion == "success"
         and (verdict == "APPROVED" or manual_candidate_hold)
@@ -1665,6 +1692,9 @@ def handle_pr(
     if category_label == "new-task" and target == "v0.2-candidate" and has_borderline_signal and "v0.2-borderline" not in extra_labels:
         extra_labels.append("v0.2-borderline")
 
+    if category_label == "new-task" and not has_borderline_signal:
+        # Remove the bot's old reservation after dismissal or an upgraded vote.
+        remove_cat.append("v0.2-borderline")
     remove_extra = list(remove_cat)
     if target in ("waiting-on-reviewer", "ready-to-merge", "v0.2-candidate") and "ai:needs-fix" in current_labels:
         remove_extra.append("ai:needs-fix")
@@ -1777,6 +1807,9 @@ def handle_pr(
                     "(check `.github/reviewers.toml` & repo collaborator access)"
                 )
             print(f"::warning::PR #{pr_number}: {capacity_warning}")
+
+    if manual_candidate_hold and target == "v0.2-candidate":
+        capacity_warning = "Maintainer placed this PR in the candidate pool manually. Approval counts reflect live votes."
 
     display_reviewers: list[str] = []
     seen_disp: set[str] = set()

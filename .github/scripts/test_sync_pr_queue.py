@@ -79,6 +79,8 @@ if args[0] == "api":
         emit_list(fixture["reviews"])
     elif "/contents/tasks/" in endpoint:
         print("{}")
+    elif endpoint.endswith("/issues/42/events?per_page=100"):
+        emit_list(fixture["label_events"])
     elif endpoint.endswith("/issues/42/comments?per_page=100"):
         emit_list(fixture.get("comments") or [])
     else:
@@ -168,7 +170,7 @@ class RoutingScriptTests(unittest.TestCase):
 class QueueWorkflowTests(unittest.TestCase):
     def execute(self, *, event="workflow_dispatch", wf_event="pull_request",
                 sha=HEAD, runs=(), reviews=(), comments=(), queue=(), initial_labels=("new-task",),
-                requested_reviewers=(), assignees=(), reject_reviewers=(), silent_drop_reviewers=(),
+                label_events=None, requested_reviewers=(), assignees=(), reject_reviewers=(), silent_drop_reviewers=(),
                 reviewers_toml='default = ["reviewer"]\n', registry_obj=None,
                 advanced_head=None, updated_labels=None, pr_body=DEFAULT_NEW_TASK_BODY, updated_body=None,
                 review_state="approved", review_action="submitted", trigger_reviewer="", pr_action="synchronize", base_ref="main",
@@ -208,6 +210,10 @@ class QueueWorkflowTests(unittest.TestCase):
                     "assignees": [{"login": u} for u in assignees],
                 },
                 "runs": list(runs), "reviews": list(reviews), "comments": list(comments),
+                "label_events": (list(label_events) if label_events is not None else [
+                    {"event": "labeled", "label": {"name": name}, "actor": {"login": "lead", "type": "User"}}
+                    for name in (updated_labels if updated_labels is not None else (*initial_labels, *queue))
+                ]),
                 "files": list(files),
                 "reject_reviewers": list(reject_reviewers),
                 "silent_drop_reviewers": list(silent_drop_reviewers),
@@ -383,6 +389,7 @@ class QueueWorkflowTests(unittest.TestCase):
         self.assertFalse(any(x["args"][0] == "api" and x["args"][1].endswith("/requested_reviewers") for x in m2))
         card2 = [x["payload"]["body"] for x in m2 if x["args"][0] == "api" and "comments" in x["args"][1]][-1]
         self.assertIn("| **Queue State** | `v0.2-candidate` |", card2)
+        self.assertIn("candidate pool manually", card2)
 
         # 3. A new CHANGES_REQUESTED review still moves the PR back to waiting-on-author
         m3 = self.execute(
@@ -394,6 +401,41 @@ class QueueWorkflowTests(unittest.TestCase):
             review_state="changes_requested",
         )
         self.assert_state(m3, "waiting-on-author", assigned=False, card_optional=True)
+
+    def test_recompute_automatic_pool_after_dismissal_or_upgrade(self):
+        pool = ("v0.2-candidate", "v0.2-borderline")
+        automatic = [{"event": "labeled", "label": {"name": name},
+                      "actor": {"login": "github-actions[bot]", "type": "Bot"}} for name in pool]
+        cfg = 'reviewers_per_pr = 2\nrequired_approvals = 2\ndefault = ["a", "b"]\n'
+        limit = review(user="a", body="[Borderline]")
+        yes = review(user="b", body="[Accept]")
+        clean = review(user="a", body="[Accept]")
+        for votes, target in [
+            ([limit, yes, review("DISMISSED", user="b")], "waiting-on-reviewer"),
+            ([limit, yes, clean], "ready-to-merge"),
+        ]:
+            ops = self.execute(reviews=votes, runs=[ci()], queue=pool,
+                               reviewers_toml=cfg, label_events=automatic)
+            edits, card = self.assert_state(ops, target, assigned=target == "waiting-on-reviewer")
+            self.assertTrue(any(e[-2:] == ["--remove-label", pool[0]] for e in edits))
+            if target == "ready-to-merge":
+                self.assertTrue(any(e[-2:] == ["--remove-label", pool[1]] for e in edits))
+            else:
+                self.assertIn("`1 / 2`", card)
+
+    def test_latest_label_actor_wins(self):
+        from unittest.mock import patch
+        import sync_pr_queue as queue
+
+        name = "v0.2-candidate"
+        person = dict(event="labeled", label={"name": name}, actor={"login": "lead", "type": "User"})
+        bot = dict(person, actor={"login": "github-actions[bot]", "type": "Bot"})
+        for history in ([], [person, dict(person, event="unlabeled")]):
+            with patch.object(queue, "gh_api", return_value=history), self.assertRaises(ValueError):
+                queue.manual_pool_labels(REPO, 42, {name})
+        for history, expected in [([person, bot], set()), ([bot, person], {name})]:
+            with patch.object(queue, "gh_api", return_value=history):
+                self.assertEqual(queue.manual_pool_labels(REPO, 42, {name}), expected)
 
     def test_frozen_task_pr_auto_labeled_task_fix_and_routed(self):
         reg = {"releases": {"v0.1": {"tasks": {TASK: {"git_tree": "1234567"}}}}}
