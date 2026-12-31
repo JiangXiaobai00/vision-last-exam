@@ -153,6 +153,34 @@ class RoutingScriptTests(unittest.TestCase):
     STEP = "  - name: Route PR queue state & reviewer\n"
     NEXT = "  - name: Notify (unrelated)\n    run: |\n      echo notify\n"
 
+    def test_all_screening_triggers_share_one_pr_queue(self):
+        import resolve_queue_pr
+        from unittest.mock import patch
+
+        workflow = (ROOT / ".github/workflows/pr-queue.yml").read_text()
+        self.assertIn("group: pr-queue-number-${{ needs.identify.outputs.number }}", workflow)
+        self.assertIn("queue: max", workflow)
+        self.assertIn('--prs "$QUEUE_PR" --require-green-ci', workflow)
+        with tempfile.TemporaryDirectory() as d:
+            context = Path(d) / "context.json"
+            context.write_text('{"pr_number": 42}')
+            bridge = dict(name="PR Event Bridge", event="pull_request", conclusion="success",
+                          path=".github/workflows/pr-sync-trigger.yml")
+            check = dict(ci(associated=42), name="ci")
+            def key(run):
+                return resolve_queue_pr.resolve("workflow_run", {"workflow_run": run}, context, REPO)
+
+            self.assertEqual(key(bridge), 42)
+            self.assertEqual(key(check), 42)
+            self.assertEqual(resolve_queue_pr.resolve("workflow_dispatch", {"inputs": {"pr_number": "042"}}, context, REPO), 42)
+            self.assertEqual(key(dict(ci(associated=43), name="ci")), 43)
+            with patch.object(resolve_queue_pr, "unique_open_pr", return_value=42):
+                self.assertEqual(key(dict(check, pull_requests=[])), 42)
+            self.assertIsNone(key(dict(check, pull_requests=[{"number": 42}, {"number": 43}])))
+            self.assertIsNone(key(dict(bridge, conclusion="failure")))
+            context.write_text('{"pr_number": true}')
+            self.assertIsNone(key(bridge))
+
     def test_only_routing_commands_reach_bash(self):
         route = self.STEP + "    run: |\n      if true; then\n\n        echo route\n      fi\n"
         for suffix in ("", self.NEXT, "    shell: bash\n" + self.NEXT):
@@ -238,6 +266,20 @@ class QueueWorkflowTests(unittest.TestCase):
                 env.update(EVENT_NAME="workflow_run", WF_EVENT="pull_request_review", WF_PATH=".github/workflows/review-trigger.yml")
             elif event == "pr_bridge":
                 env.update(EVENT_NAME="workflow_run", WF_NAME="PR Event Bridge", WF_EVENT="pull_request", WF_PATH=".github/workflows/pr-sync-trigger.yml")
+            # Resolve the same job key as the first, read-only workflow job.
+            import resolve_queue_pr
+            run = dict(name=env["WF_NAME"], event=env["WF_EVENT"], path=env["WF_PATH"],
+                       conclusion="success", pull_requests=json.loads(env["WF_PRS_JSON"]),
+                       head_repository={"full_name": env["WF_HEAD_REPO"]}, head_branch=env["WF_HEAD_REF"],
+                       head_sha=env["WF_HEAD_SHA"])
+            ctx = pr_meta_dir if event == "pr_bridge" else ctx_target.parent
+            from unittest.mock import patch
+            with patch.dict(os.environ, env):
+                number = resolve_queue_pr.resolve(env["EVENT_NAME"], {"workflow_run": run, "inputs": {"pr_number": "42"}},
+                                                  ctx / "context.json", REPO)
+            if not number:
+                return []
+            env["QUEUE_PR"] = str(number)
             proc = subprocess.run(["bash", "-c", script], cwd=root, env=env,
                                   capture_output=True, text=True, timeout=10)
             self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
