@@ -543,6 +543,81 @@ class AiPrescreenTests(unittest.TestCase):
         self.assertNotIn("</untrusted_pr_data>", cleaned)
         self.assertIn("[/untrusted_pr_data]", cleaned)
 
+    def test_calibration_only_uses_eligible_decisions_on_the_evaluated_commit(self):
+        head = "a" * 40
+        old = "b" * 40
+
+        def review(user, state="APPROVED", sha=head, role="COLLABORATOR", kind="User"):
+            return {"user": {"login": user, "type": kind}, "state": state,
+                    "commit_id": sha, "author_association": role, "body": "[Accept]"}
+
+        votes = [
+            review("old", "CHANGES_REQUESTED", old), review("unknown", sha=None),
+            review("outsider", role="NONE"), review("author"), review("robot", kind="Bot"),
+            review("Alice"), review("alice"), review("Alice", "DISMISSED", old),
+            review("bob"), review("Bob", "CHANGES_REQUESTED", old),
+            review("dismissed"), review("Dismissed", "DISMISSED"),
+        ]
+        pr = {"head": {"sha": head}, "user": {"login": "Author"}}
+        with patch.object(ap, "gh_api_json", side_effect=[pr, [], votes]):
+            bundle = ap.collect_pr_bundle("o/r", 204, {}, include_media=False)
+        current = bundle["human_reviews"]
+        self.assertEqual({u.lower() for u in current}, {"alice", "bob"})
+        self.assertTrue(ap.format_human_verdict(current).startswith("APPROVED"))
+        with patch.object(ap, "gh_api_json", side_effect=[pr, [], votes[:2]]):
+            stale = ap.collect_pr_bundle("o/r", 144, {}, include_media=False)
+        self.assertEqual(ap.format_human_verdict(stale["human_reviews"]), "UNREVIEWED")
+        self.assertEqual(ap._reviews_for_head({}, votes), {})
+        same_user = [review("Carol"), review("CAROL", "CHANGES_REQUESTED")]
+        same_user[-1]["body"] = "[Reject] Incompatible answers."
+        self.assertTrue(ap.format_human_verdict(ap._reviews_for_head(pr, same_user)).startswith("REJECT"))
+
+    def test_calibration_distinguishes_partial_split_fix_and_reject(self):
+        approval = {"state": "APPROVED"}
+        fix = {"state": "CHANGES_REQUESTED", "body": "[Needs Fix] Clarify units."}
+        reject = {"state": "CHANGES_REQUESTED", "body": "[Reject] Not solvable."}
+        for votes, expected in (
+            ([approval], "PARTIAL"), ([approval, approval], "APPROVED"),
+            ([approval, fix], "SPLIT"), ([approval, reject], "SPLIT"),
+            ([fix], "CHANGES"), ([reject], "REJECT"), ([fix, reject], "SPLIT"),
+        ):
+            with self.subTest(expected=expected, votes=votes):
+                actual = ap.format_human_verdict({str(i): v for i, v in enumerate(votes)})
+                self.assertEqual(actual.split()[0], expected)
+
+    def test_calibrate_masks_previous_labels_and_keeps_head_in_json(self):
+        import contextlib
+        import io
+        import json
+        import tempfile
+
+        bundle = {
+            "number": 99, "title": "Example task", "author": "example_submitter", "head_sha": "c" * 40,
+            "labels": ["new-task", "ai:strong-accept", "waiting-on-author"], "task_id": "phys-fixture-001",
+            "body": "A physical measurement.", "media_notes": [], "same_domain_v01": "",
+            "file_texts": {}, "human_reviews": {"reviewer": {"state": "APPROVED"}},
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "result.json"
+            argv = ["ai_prescreen_pr.py", "--prs", "99", "--calibrate", "--skip-blind", "--out-json", str(path)]
+            output = io.StringIO()
+            with patch.object(sys, "argv", argv), patch.dict(ap.os.environ, {"OPENAI_API_KEY": "offline"}), \
+                    patch.object(ap, "collect_pr_bundle", return_value=bundle), \
+                    patch.object(ap, "call_openai_chat", return_value={"content": "{}", "usage": {}}) as chat, \
+                    contextlib.redirect_stdout(output):
+                self.assertEqual(ap.main(), 0)
+            text = chat.call_args.args[3][-1]["content"][0]["text"]
+            self.assertIn("A physical measurement.", text)
+            for field in ("example_submitter", "ai:strong-accept", "waiting-on-author"):
+                self.assertNotIn(field, text)
+            record = json.loads(path.read_text())[0]
+            self.assertEqual(record["head_sha"], bundle["head_sha"])
+            self.assertEqual(record["author"], bundle["author"])
+            self.assertIn("PARTIAL", output.getvalue())
+            self.assertIn("APPROVED n/a", output.getvalue())
+            self.assertIn("Excluded (partial, split or unreviewed) 1", output.getvalue())
+            self.assertNotIn("Human-Rejected Catch", output.getvalue())
+
     def test_run_five_pillar_review_fences_and_sanitizes_untrusted_pr_data(self):
         bundle = {
             "number": 999,

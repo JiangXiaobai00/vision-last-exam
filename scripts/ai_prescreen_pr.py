@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import argparse
 import base64
+import functools
 import json
 import os
 import re
@@ -160,20 +161,23 @@ def lookup_unique_open_pr(repo: str, sha: str, head_repo: str, head_ref: str, en
     return matches[0] if len(matches) == 1 else None
 
 
-def _missing_pr_body_evidence(body: str) -> list[str]:
-    """Reuse sync_pr_queue.missing_new_task_evidence so zero-API gate stays single-source-of-truth."""
-    sync_path = REPO_ROOT / ".github" / "scripts" / "sync_pr_queue.py"
-    if sync_path.is_file():
-        import importlib.util
+@functools.cache
+def _queue_rules():
+    """Use the same reviewer eligibility, quorum and verdict rules as queue routing."""
+    import importlib.util
 
-        spec = importlib.util.spec_from_file_location("_vle_sync_pr_queue", sync_path)
-        if spec and spec.loader:
-            mod = importlib.util.module_from_spec(spec)
-            spec.loader.exec_module(mod)  # type: ignore[union-attr]
-            fn = getattr(mod, "missing_new_task_evidence", None)
-            if callable(fn):
-                return list(fn(body))
-    return []
+    path = REPO_ROOT / ".github" / "scripts" / "sync_pr_queue.py"
+    spec = importlib.util.spec_from_file_location("_vle_sync_pr_queue", path)
+    if not path.is_file() or not spec or not spec.loader:
+        return None
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def _missing_pr_body_evidence(body: str) -> list[str]:
+    rules = _queue_rules()
+    return list(rules.missing_new_task_evidence(body)) if rules else []
 
 
 def _has_green_pr_ci(repo: str, pr: dict, env: dict[str, str]) -> bool:
@@ -845,6 +849,37 @@ def same_domain_v02_and_open_prs(
     return "\n".join(lines) or "(no additional same-domain v0.2 tasks or open PRs found)"
 
 
+def _reviews_for_head(pr: dict, reviews: list[dict]) -> dict[str, dict]:
+    """Keep the latest eligible decision per account on the revision sent for scoring."""
+    head = (pr.get("head") or {}).get("sha")
+    rules = _queue_rules()
+    if not head or not rules:
+        return {}
+    roster = rules.configured_reviewer_logins()
+    author = ((pr.get("user") or {}).get("login") or "").lower()
+    result = {}
+    for review in reviews:
+        # Filter before collapsing, including dismissals on older revisions.
+        if review.get("commit_id") != head:
+            continue
+        user = review.get("user") or {}
+        login = (user.get("login") or "").lower()
+        if not login or login == author or login.endswith("[bot]") or user.get("type") == "Bot":
+            continue
+        if login not in roster and review.get("author_association") not in rules.ELIGIBLE_ASSOCIATIONS:
+            continue
+        state = review.get("state")
+        if state == "DISMISSED":
+            result.pop(login, None)
+        elif state in {"APPROVED", "CHANGES_REQUESTED"}:
+            body = review.get("body") or ""
+            result[login] = {
+                "state": state, "body": body[:300],
+                "reject": state == "CHANGES_REQUESTED" and rules.is_explicit_reject_review_body(body),
+            }
+    return result
+
+
 def collect_pr_bundle(repo: str, pr_number: int, env: dict[str, str], include_media: bool = True) -> dict:
     pr = gh_api_json(f"repos/{repo}/pulls/{pr_number}", env)
     assert isinstance(pr, dict), f"PR #{pr_number} not found"
@@ -855,19 +890,8 @@ def collect_pr_bundle(repo: str, pr_number: int, env: dict[str, str], include_me
     touched_tasks = sorted({fn.split("/")[1] for fn in filenames if fn.startswith("tasks/") and len(fn.split("/")) >= 3})
     task_id = touched_tasks[0] if len(touched_tasks) == 1 else ""
 
-    # Real human review summary (for calibration benchmarking)
     reviews = gh_api_json(f"repos/{repo}/pulls/{pr_number}/reviews?per_page=100", env, paginate=True) or []
-    author_low = ((pr.get("user") or {}).get("login") or "").lower()
-    human_reviews: dict[str, dict] = {}
-    for r in reviews:  # type: ignore[union-attr]
-        u = (r.get("user") or {}).get("login") or ""
-        st = r.get("state") or ""
-        if not u or u.lower() == author_low or u.endswith("[bot]"):
-            continue
-        if st in {"APPROVED", "CHANGES_REQUESTED"}:
-            human_reviews[u] = {"state": st, "body": (r.get("body") or "")[:300]}
-        elif st == "DISMISSED":
-            human_reviews.pop(u, None)
+    human_reviews = _reviews_for_head(pr, reviews)
 
     file_texts: dict[str, str] = {}
     media_notes: list[str] = []
@@ -1488,13 +1512,29 @@ def apply_fix_prescreen_result(
 def format_human_verdict(human_reviews: dict[str, dict]) -> str:
     if not human_reviews:
         return "UNREVIEWED"
-    states = [v["state"] for v in human_reviews.values()]
-    who = ", ".join(f"@{u}:{'✅' if v['state']=='APPROVED' else '❌'}" for u, v in human_reviews.items())
-    if "CHANGES_REQUESTED" in states:
-        return f"CHANGES ({who})"
-    if "APPROVED" in states:
-        return f"APPROVED ({who})"
-    return who
+    rules = _queue_rules()
+    if not rules:
+        return "UNREVIEWED"
+    _, required, _ = rules.reviewer_policy("new-task")
+    decisions = set()
+    for review in human_reviews.values():
+        if review["state"] == "APPROVED":
+            decisions.add("APPROVED")
+        else:
+            reject = review.get("reject")
+            if reject is None:
+                reject = rules.is_explicit_reject_review_body(review.get("body", ""))
+            decisions.add("REJECT" if reject else "CHANGES")
+    verdict = decisions.pop() if len(decisions) == 1 else "SPLIT"
+    if verdict == "APPROVED" and len(human_reviews) < required:
+        verdict = "PARTIAL"
+    who = ", ".join(f"@{u}:{v['state']}" for u, v in human_reviews.items())
+    return f"{verdict} ({who})"
+
+
+def _calibration_input(bundle: dict) -> dict:
+    """Withhold routing hints from the model and keep the original bundle for reporting."""
+    return {**bundle, "author": "withheld", "labels": [], "human_reviews": {}}
 
 
 def main() -> int:
@@ -1579,7 +1619,7 @@ def main() -> int:
                 if not is_authoring_only_fix(fix_bundle["filenames"]) and not api_key:
                     ap.error("OPENAI_API_KEY environment variable is required for non-authoring task-fix pre-screen.")
                 fix_verdict = run_fix_prescreen(
-                    fix_bundle,
+                    _calibration_input(fix_bundle) if args.calibrate else fix_bundle,
                     rubric_text,
                     api_key,
                     args.base_url,
@@ -1599,7 +1639,7 @@ def main() -> int:
         bundle = collect_pr_bundle(args.repo, num, env, include_media=not args.no_media)
         blind_out = "(skipped)" if skip_blind else run_blind_probe(bundle, api_key, args.base_url, args.blind_model, env)
         verdict = run_five_pillar_review(
-            bundle,
+            _calibration_input(bundle) if args.calibrate else bundle,
             rubric_text,
             blind_out,
             api_key,
@@ -1617,6 +1657,7 @@ def main() -> int:
                 "pr": num,
                 "task_id": bundle["task_id"],
                 "title": bundle["title"],
+                "head_sha": bundle["head_sha"],
                 "author": bundle["author"],
                 "human": format_human_verdict(bundle["human_reviews"]),
                 "human_raw": bundle["human_reviews"],
@@ -1632,26 +1673,27 @@ def main() -> int:
     if args.calibrate:
         print("\n| PR | Task | Human Verdict | AI Decision | AI Tier | Actionable Fixes |")
         print("| :--- | :--- | :--- | :--- | :--- | :--- |")
-        fp = 0
-        human_ok = 0
-        tp = 0
-        human_bad = 0
+        # A request for changes can be a repair. Report bounce counts per
+        # human outcome, excluding split and incomplete decisions from rates.
+        counts = {key: [0, 0] for key in ("APPROVED", "REJECT", "CHANGES")}
+        excluded = 0
         for r in results:
             ai = r["ai"]
             dec = ai.get("recommendation", "?")
             tier = ai.get("provisional_tier", "?")
             codes = [x.get("code", "?") for x in (ai.get("actionable_fixes") or [])]
-            h = r["human"]
-            if h.startswith("APPROVED"):
-                human_ok += 1
-                if dec == "BOUNCE_FOR_FIX":
-                    fp += 1
-            elif h.startswith("CHANGES"):
-                human_bad += 1
-                if dec == "BOUNCE_FOR_FIX":
-                    tp += 1
+            h = r.get("human", "UNREVIEWED")
+            outcome = h.split()[0]
+            if outcome in counts:
+                counts[outcome][0] += int(dec == "BOUNCE_FOR_FIX")
+                counts[outcome][1] += 1
+            else:
+                excluded += 1
             print(f"| #{r['pr']} | `{r['task_id']}` | {h} | `{dec}` | `{tier}` | {', '.join(codes) or 'none'} |")
-        print(f"\nCalibration Summary: Human-Approved FP={fp}/{human_ok} | Human-Rejected Catch={tp}/{human_bad}")
+        print("\nCalibration summary (AI bounces / same-commit human outcomes)")
+        for outcome, (bounces, total) in counts.items():
+            print(f"- {outcome} {bounces}/{total}" if total else f"- {outcome} n/a")
+        print(f"- Excluded (partial, split or unreviewed) {excluded}")
         print(f"Full JSON report saved to: {args.out_json}")
     else:
         print(json.dumps(results, ensure_ascii=False, indent=2))
