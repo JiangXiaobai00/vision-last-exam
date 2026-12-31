@@ -60,6 +60,34 @@ class AiPrescreenTests(unittest.TestCase):
         self.assertIn("12,000 in / 850 out (12,850 tok · $0.0421)", body)
         self.assertIn('<!-- vle-prescreen-usage: {"in":12000,"out":850,"total":12850,"usd":0.0421,"exact":true} -->', body)
 
+    def test_green_ci_needs_an_unambiguous_pr(self):
+        head = {"sha": "a" * 40, "ref": "topic", "repo": {"full_name": "fork/r"}}
+        pr = {"number": 42, "head": head, "state": "open"}
+        other = dict(pr, number=43)
+        run = {
+            "id": 1, "event": "pull_request", "path": ".github/workflows/ci.yml",
+            "head_sha": head["sha"], "head_branch": head["ref"], "head_repository": head["repo"],
+            "status": "completed", "conclusion": "success",
+        }
+        for links, prs, expected in [
+            ([], [], False), ([], [pr], True), ([], [pr, other], False),
+            ([42], [pr, other], True), ([43], [pr], False), ([42, 43], [pr], False),
+        ]:
+            run["pull_requests"] = [{"number": n} for n in links]
+            def api(endpoint, env, **kw):
+                if "/actions/" in endpoint:
+                    return {"workflow_runs": [run]}
+                self.assertIn("state=open&head=fork%3Atopic", endpoint)
+                self.assertTrue(kw["paginate"])
+                return prs
+
+            with self.subTest(links=links, count=len(prs)), patch.object(ap, "gh_api_json", side_effect=api):
+                self.assertEqual(ap._has_green_pr_ci("o/r", pr, {}), expected)
+        run["pull_requests"] = [{"number": 42}]
+        newer = dict(run, id=2, status="in_progress")
+        with patch.object(ap, "gh_api_json", return_value={"workflow_runs": [run, newer]}):
+            self.assertFalse(ap._has_green_pr_ci("o/r", pr, {}))
+
     def test_check_apply_eligibility_enforces_anti_loop_and_scope(self):
         good_body = (
             "- **Solvability Reason:** Frames 10–15 clearly show the reference marker and uniquely determine the 3D angle within 0.5 deg.\n"

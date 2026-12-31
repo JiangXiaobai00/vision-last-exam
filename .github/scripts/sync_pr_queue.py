@@ -731,13 +731,13 @@ def set_queue_state(
                 print(f"::warning::Failed to add label(s) {to_add} on PR #{pr_number}: {proc.stderr.strip()}")
 
 
-def unique_open_pr(repo: str, sha: str, head_repo: str, head_ref: str) -> int | None:
+def unique_open_pr(repo: str, sha: str, head_repo: str, head_ref: str, *, api=None) -> int | None:
     """Find a unique open PR for a fork CI run without a PR association."""
     if not sha or not head_repo or not head_ref or "/" not in head_repo:
         return None
     owner = head_repo.split("/", 1)[0]
     head_query = quote(f"{owner}:{head_ref}", safe="")
-    prs = gh_api(f"repos/{repo}/pulls?state=open&head={head_query}&per_page=100", paginate=True) or []
+    prs = (api or gh_api)(f"repos/{repo}/pulls?state=open&head={head_query}&per_page=100", paginate=True) or []
     if not isinstance(prs, list):
         return None
     matches = [
@@ -750,7 +750,7 @@ def unique_open_pr(repo: str, sha: str, head_repo: str, head_ref: str) -> int | 
     return matches[0] if len(matches) == 1 else None
 
 
-def latest_pr_ci(repo: str, pr: dict) -> tuple[str | None, str]:
+def latest_pr_ci(repo: str, pr: dict, *, api=None) -> tuple[str | None, str]:
     """Return the newest PR CI for this head, never a push or manual run."""
     head = pr.get("head") or {}
     sha = head.get("sha")
@@ -758,13 +758,13 @@ def latest_pr_ci(repo: str, pr: dict) -> tuple[str | None, str]:
     head_ref = head.get("ref")
     if not sha or not head_repo or not head_ref:
         return None, ""
-    response = gh_api(
+    response = (api or gh_api)(
         f"repos/{repo}/actions/workflows/ci.yml/runs?event=pull_request&head_sha={sha}&per_page=100"
     )
     runs = (response or {}).get("workflow_runs", [])
     unique = None
     if any(not run.get("pull_requests") for run in runs):
-        unique = unique_open_pr(repo, sha, head_repo, head_ref)
+        unique = unique_open_pr(repo, sha, head_repo, head_ref, api=api)
     matches = [
         run for run in runs
         if run.get("event") == "pull_request"
@@ -774,7 +774,7 @@ def latest_pr_ci(repo: str, pr: dict) -> tuple[str | None, str]:
         and run.get("head_branch") == head_ref
         and (
             (not run.get("pull_requests") and unique == pr["number"])
-            or any(p.get("number") == pr["number"] for p in (run.get("pull_requests") or []))
+            or [p.get("number") for p in (run.get("pull_requests") or [])] == [pr["number"]]
         )
     ]
     if not matches:

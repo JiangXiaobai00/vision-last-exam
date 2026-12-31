@@ -177,35 +177,20 @@ def _missing_pr_body_evidence(body: str) -> list[str]:
 
 
 def _has_green_pr_ci(repo: str, pr: dict, env: dict[str, str]) -> bool:
-    """Return True iff the newest pull_request ci.yml run for this exact PR head completed with success."""
-    head = pr.get("head") or {}
-    sha = head.get("sha") or ""
-    head_repo = (head.get("repo") or {}).get("full_name") or ""
-    head_ref = head.get("ref") or ""
-    pr_num = pr.get("number")
-    if not sha or not head_repo or not head_ref:
+    """Apply the routing step's exact same run association and freshness rules."""
+    if not pr.get("number"):
         return False
-    resp = gh_api_json(
-        f"repos/{repo}/actions/workflows/ci.yml/runs?event=pull_request&head_sha={sha}&per_page=30",
-        env,
-    )
-    runs = (resp or {}).get("workflow_runs", []) if isinstance(resp, dict) else []
-    matches = [
-        r for r in runs
-        if r.get("event") == "pull_request"
-        and (r.get("path") or "").split("@", 1)[0] == ".github/workflows/ci.yml"
-        and r.get("head_sha") == sha
-        and (r.get("head_repository") or {}).get("full_name") == head_repo
-        and r.get("head_branch") == head_ref
-        and (
-            not r.get("pull_requests")
-            or any(p.get("number") == pr_num for p in (r.get("pull_requests") or []))
-        )
-    ]
-    if not matches:
-        return False
-    latest = max(matches, key=lambda r: (r.get("created_at", ""), r["id"]))
-    return latest.get("status") == "completed" and latest.get("conclusion") == "success"
+
+    def api(endpoint, **kwargs):
+        return gh_api_json(endpoint, env, **kwargs)
+
+    queue_dir = str(REPO_ROOT / ".github" / "scripts")
+    if queue_dir not in sys.path:
+        sys.path.insert(0, queue_dir)
+    from sync_pr_queue import latest_pr_ci
+
+    conclusion, _ = latest_pr_ci(repo, pr, api=api)
+    return conclusion == "success"
 
 
 def is_authoring_only_fix(filenames: list[str]) -> bool:
