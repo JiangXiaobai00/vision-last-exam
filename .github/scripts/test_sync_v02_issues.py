@@ -20,6 +20,22 @@ class SyncV02IssuesTest(unittest.TestCase):
         )
         self.assertEqual(nums, [47, 50, 57])
 
+    def test_discussion_and_examples_do_not_close_or_unassign(self):
+        issue = dict(number=47, labels=["task-fix"], assignees=[{"login": "dev"}])
+        for text in [
+            "Does not fix #47.", "Fixes #47 only in the example", "Part of #47",
+            "> Fixes #47", "`Fixes #47`", "    Fixes #47", "\tFixes #47",
+            "```md\nFixes #47\n```", "~~~~txt\n~~~\nFixes #47\n~~~~",
+            "<!-- Fixes #47 -->", "<!--\nFixes #47\n-->", "Fixes owner/other#47",
+        ]:
+            with self.subTest(text=text):
+                pr = dict(number=48, labels=["task-fix"], body=text)
+                self.assertEqual(svi.plan_issue_actions([issue], [dict(pr, merged_at="today")], [pr]), ([], []))
+
+    def test_directives_resume_after_examples(self):
+        body = "<!--\nCloses #2\n-->\n~~~md\nCloses #3\n~~~\n- Fixes #4, resolves: #5.\n* Closes #6"
+        self.assertEqual(svi.extract_closing_issue_numbers("Does not fix #1", body), [4, 5, 6])
+
     def test_closes_v02_fixed_issues_but_protects_design_todo(self) -> None:
         open_issues = [
             {"number": 47, "state": "open", "labels": [{"name": "task-fix"}], "assignees": [{"login": "lijm48"}]},

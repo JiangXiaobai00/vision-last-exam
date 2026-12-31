@@ -25,15 +25,40 @@ import urllib.request
 
 DEFAULT_REPO = "vision-last-exam/vision-last-exam"
 CLOSING_REF_RE = re.compile(
-    r"\b(?:close[sd]?|fix(?:e[sd])?|resolve[sd]?)\s*:?\s*#(\d+)\b",
-    re.I,
+    r"(?:close[sd]?|fix(?:e[sd])?|resolve[sd]?)[ \t]*:?[ \t]*#([1-9][0-9]*)", re.I
 )
 
 
+def _directives(text: str):
+    """Yield explicit closing lines, not examples or quoted discussion."""
+    fence = ""
+    comment = False
+    for line in text.splitlines():
+        if fence:
+            if re.fullmatch(r" {0,3}" + fence[0] + "{" + str(len(fence)) + r",}\s*", line):
+                fence = ""
+            continue
+        if comment or "<!--" in line:
+            comment = line.rfind("<!--") > line.rfind("-->") or (comment and "-->" not in line)
+            continue
+        marker = re.match(r" {0,3}(`{3,}|~{3,})", line)
+        if marker:
+            fence = marker[1]
+            continue
+        # Deliberately require the whole line, optionally a Markdown list item.
+        line = re.sub(r"^ {0,3}(?:[-*+]\s+)?", "", line).rstrip().removesuffix(".")
+        parts = re.split(r"\s*(?:[,;]|\band\b)\s*", line, flags=re.I)
+        matches = [CLOSING_REF_RE.fullmatch(part) for part in parts]
+        if all(matches):
+            yield from (int(m[1]) for m in matches)
+
+
 def extract_closing_issue_numbers(title: str, body: str, *, pr_number: int | None = None) -> list[int]:
-    """Return sorted unique issue numbers referenced by closing keywords."""
-    text = f"{title or ''}\n{body or ''}"
-    nums = {int(m) for m in CLOSING_REF_RE.findall(text)}
+    """Allow standalone directives and an explicit parenthesized title suffix."""
+    nums = set(_directives(body or "")) | set(_directives(title or ""))
+    suffix = re.search(r"\(([^()\n]+)\)\s*$", title or "")
+    if suffix and (title or "").lstrip().lower().startswith("[fix]"):
+        nums.update(_directives(suffix[1]))
     if pr_number is not None:
         nums.discard(pr_number)
     return sorted(nums)
