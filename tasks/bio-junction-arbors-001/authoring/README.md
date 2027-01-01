@@ -1,0 +1,11 @@
+## Source and reproduction
+
+Use FISBe (Mais et al., DOI 10.5281/zenodo.10875063), completely labelled training volume VT047848-20171020_66_I5. Keep each expert instance separate even when masks overlap.
+
+Access the cited completely labelled archive. Read volumes/raw and volumes/gt_instances in completely/train/VT047848-20171020_66_I5.zarr as channel,z,row,column. Pass a list of np.array(np.nonzero(mask)) for each binary instance mask, and np.stack([raw[:,i:i+10].max(axis=1).transpose(1,2,0) for i in range(0,401,10)]) to fullarbor.make in Python with NumPy, OpenCV and Pillow. It returns the slab images for JPEG export at quality 96, subsampling 0, the probes, and the canonical answer. The optional trace.local helper reads those arrays if already exported.
+
+For the delivered task use monopack.create(raw) in this directory. First store `np.savez('gt.npz', *[np.array(np.nonzero(m)) for m in masks])` and `np.save('p%03d.npy' % i, raw[:, i:i+10].max(axis=1))` for i in range(0,401,10). Export the returned five-section images at JPEG quality 96, without chroma subsampling, and use the first three coordinates of each returned probe. The fourth coordinate is the source instance, never a model input. The ten-section colour images are not part of the task.
+
+Run arbors_check.py, crossing.py and arbor_gap.py from this folder, each with arguments TASK_ROOT gt.npz. The scripts independently intersect all 83 site columns with the expert masks, then check connectivity and intensities along shortest paths. A 26-neighbour graph connects 82 sites to another probe on their cell. Site 70 is across a one-pixel break in the expert mask on section 286. Its two components reach (238,601) and (236,600) in slab 57 with intervening intensities 91 and 87, above the stack's 99th percentile of 28.
+
+For the two extra images run supply.from_volume(raw, destination), where raw follows the channel, depth, row, column convention. Each window is an axis-aligned rectangle at the survey resolution. The display curve is monotone, so taking a maximum after the per-section display mapping gives the same pixels. The detector renderer uses no instance label or cell-dependent mapping. Sites, survey images and target partition are those of the earlier grayscale trial.

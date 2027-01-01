@@ -1,0 +1,4 @@
+Lisa Mais, Peter Hirsch, Claire Managan, Ramya Kandarpa, Josef Lorenz Rumberger, Annika Reinke, Lena Maier-Hein, Gudrun Ihrke and Dagmar Kainmueller. FISBe, https://doi.org/10.5281/zenodo.10875063 . Source images from the Janelia FlyLight project, https://www.janelia.org/project-team/flylight . CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ .
+Changed by slab maximum projection, channel display mapping and JPEG export. Sample memberships derived from expert instance annotations.
+
+The survey sums all channels before maximum projection. Two registered supplemental sheets show separate detector maxima at the same slab spacing in limited fields of view. The same display transform is applied to each detector. No annotation has been composited into the images.
